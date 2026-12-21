@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>7호선 승무 도우미 v1.24 — 지정근무 · 연간 96일 · 휴가 계산</title>
+  <title>7호선 승무 도우미 v1.26 — 지정근무 · 연간 96일 · 휴가 계산</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
@@ -85,7 +85,7 @@
         <div class="min-w-0">
           <h1 class="text-sm sm:text-base font-bold tracking-tight leading-tight flex items-center gap-1.5 truncate">
             7호선 승무 도우미
-            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md whitespace-nowrap bg-lime-500/25 text-lime-200 border border-lime-400/40">v1.24</span>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md whitespace-nowrap bg-lime-500/25 text-lime-200 border border-lime-400/40">v1.26</span>
           </h1>
           <p class="text-[10px] sm:text-xs text-slate-300 truncate">지정근무 · 연간 96일 · 청원·연차·장기재직</p>
         </div>
@@ -257,6 +257,13 @@
               <option value="2026">2026년</option>
               <option value="2027" selected>2027년</option>
               <option value="2028">2028년</option>
+              <option value="2029">2029년</option>
+              <option value="2030">2030년</option>
+              <option value="2031">2031년</option>
+              <option value="2032">2032년</option>
+              <option value="2033">2033년</option>
+              <option value="2034">2034년</option>
+              <option value="2035">2035년</option>
             </select>
             <select id="selectMonth" aria-label="월" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs sm:text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
               <option value="1">1월</option><option value="2">2월</option><option value="3">3월</option>
@@ -394,6 +401,13 @@
             <option value="2026">2026년</option>
             <option value="2027" selected>2027년</option>
             <option value="2028">2028년</option>
+              <option value="2029">2029년</option>
+              <option value="2030">2030년</option>
+              <option value="2031">2031년</option>
+              <option value="2032">2032년</option>
+              <option value="2033">2033년</option>
+              <option value="2034">2034년</option>
+              <option value="2035">2035년</option>
           </select>
         </div>
 
@@ -481,12 +495,12 @@
     <div id="viewLeave" class="hidden space-y-2.5">
       <!-- Sub-tab Switcher -->
       <div class="grid grid-cols-2 gap-1 p-1 bg-slate-200/70 rounded-xl">
-        <button id="subTabSpecial" type="button" class="py-1.5 px-2.5 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-sm transition whitespace-nowrap">
-          청원휴가 계산기
-        </button>
-        <button id="subTabCareer" type="button" class="py-1.5 px-2.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition flex items-center justify-center gap-1.5 whitespace-nowrap">
+        <button id="subTabCareer" type="button" class="py-1.5 px-2.5 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-sm transition flex items-center justify-center gap-1.5 whitespace-nowrap">
           <span>연차 · 장기재직</span>
           <span id="subTabCareerBadge" class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700">입사일</span>
+        </button>
+        <button id="subTabSpecial" type="button" class="py-1.5 px-2.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition whitespace-nowrap">
+          청원휴가 계산기
         </button>
       </div>
 
@@ -537,6 +551,13 @@
               </div>
               <select id="leaveYear" aria-label="연도" class="rounded-md border border-slate-300 bg-white px-1.5 py-0.5 text-[11px] font-bold text-slate-800">
                 <option value="2026">2026년</option><option value="2027" selected>2027년</option><option value="2028">2028년</option>
+              <option value="2029">2029년</option>
+              <option value="2030">2030년</option>
+              <option value="2031">2031년</option>
+              <option value="2032">2032년</option>
+              <option value="2033">2033년</option>
+              <option value="2034">2034년</option>
+              <option value="2035">2035년</option>
               </select>
               <select id="leaveMonth" aria-label="월" class="rounded-md border border-slate-300 bg-white px-1.5 py-0.5 text-[11px] font-bold text-slate-800">
                 <option value="1">1월</option><option value="2">2월</option><option value="3">3월</option>
@@ -707,7 +728,7 @@
               <span id="careerKpiDays" class="mt-0.5 text-[9px] text-slate-400 truncate">0일째</span>
             </div>
             <div class="bg-emerald-50/80 rounded-xl p-2.5 border border-emerald-200 shadow-sm flex flex-col justify-between">
-              <span class="text-[10px] font-bold text-emerald-800">현재 연차</span>
+              <span class="text-[10px] font-bold text-emerald-800">남은 연차</span>
               <div class="mt-0.5 flex items-baseline gap-0.5">
                 <span id="careerKpiAnnual" class="text-lg sm:text-2xl font-extrabold text-emerald-700 leading-none">0</span>
                 <span class="text-[10px] font-semibold text-emerald-700">일</span>
@@ -873,13 +894,19 @@
     <div id="autoFillSheet" class="w-full sm:max-w-md bg-white rounded-t-2xl sm:rounded-2xl shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto">
       <div class="sticky top-0 bg-white/95 backdrop-blur px-4 py-3 border-b border-slate-100 flex items-center justify-between gap-2">
         <div>
-          <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-1.5">⚡ 114일 교번 자동 채우기</h3>
+          <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-1.5">⚡ 교번 자동 채우기 <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800">본선 114일 · 도봉 41일</span></h3>
           <p class="text-[11px] text-slate-500">한 달치 사진이나 기준일 1개로 원하는 기간을 자동 생성합니다.</p>
         </div>
         <button id="btnCloseAutoFill" type="button" aria-label="닫기" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-sm flex items-center justify-center shrink-0">✕</button>
       </div>
 
       <div class="p-4 space-y-3">
+        <!-- Cycle Selector: 본선 114일 vs 도봉 41일 -->
+        <div class="grid grid-cols-2 gap-1 p-1 bg-slate-100 rounded-xl">
+          <button id="btnAfModeMain" type="button" class="py-1.5 px-2 rounded-lg text-xs font-extrabold bg-white text-emerald-700 shadow-sm transition">본선 (114일 교번)</button>
+          <button id="btnAfModeDobong" type="button" class="py-1.5 px-2 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">도봉 (41일 교번)</button>
+        </div>
+
         <!-- Auto Match Banner -->
         <div id="afDetectBanner" class="rounded-xl px-3 py-2 text-[11px] font-semibold bg-emerald-50 border border-emerald-200 text-emerald-800 leading-snug">
           저장된 근무표를 분석 중입니다...
@@ -889,7 +916,7 @@
         <div class="space-y-1.5">
           <p class="text-[11px] font-bold text-slate-700">1. 기준 날짜 &amp; 다이아 <span class="font-normal text-slate-400">(사진 올리면 자동 입력)</span></p>
           <div class="grid grid-cols-12 gap-1.5">
-            <input id="afRefDate" type="date" min="2026-01-01" max="2028-12-31" class="col-span-7 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <input id="afRefDate" type="date" min="2026-01-01" max="2035-12-31" class="col-span-7 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500">
             <select id="afRefDia" aria-label="기준 다이아" class="col-span-5 rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"></select>
           </div>
         </div>
@@ -909,6 +936,13 @@
               <option value="2026">2026년</option>
               <option value="2027" selected>2027년</option>
               <option value="2028">2028년</option>
+              <option value="2029">2029년</option>
+              <option value="2030">2030년</option>
+              <option value="2031">2031년</option>
+              <option value="2032">2032년</option>
+              <option value="2033">2033년</option>
+              <option value="2034">2034년</option>
+              <option value="2035">2035년</option>
             </select>
             <select id="afStartMonth" aria-label="시작 월" class="rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500">
               <option value="1">1월부터</option><option value="2">2월부터</option><option value="3">3월부터</option>
@@ -1440,8 +1474,13 @@
       return new Date(year, month, 0).getDate();
     }
 
+    const FIXED_HOLIDAYS_MD = new Set(['01-01', '03-01', '05-01', '05-05', '06-06', '07-17', '08-15', '10-03', '10-09', '12-25']);
     function isHolidayDate(year, month, day) {
-      return HOLIDAYS_KR.has(`${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`);
+      const mm = String(month).padStart(2, '0');
+      const dd = String(day).padStart(2, '0');
+      if (HOLIDAYS_KR.has(`${year}-${mm}-${dd}`)) return true;
+      if (year >= 2029 && FIXED_HOLIDAYS_MD.has(`${mm}-${dd}`)) return true;
+      return false;
     }
 
     function initEmptyMonth(year, month) {
@@ -3469,7 +3508,7 @@
     // HIRE-DATE ANNUAL & LONG-SERVICE CALCULATOR (HORIZONTAL CAROUSEL)
     // =========================================================================
     const CAREER_STORAGE_KEY = 'calc7lines_career_v1';
-    const careerState = { subTab: 'special', hireDate: '', refDate: '', legacyLine: '58', isImpi: false, perfectAttendanceDays: 1, childCount: 0, childBonus: false, longStageIdx: 0 };
+    const careerState = { subTab: 'career', hireDate: '', refDate: '', legacyLine: '58', isImpi: false, perfectAttendanceDays: 1, childCount: 0, childBonus: false, longStageIdx: 0 };
     window.__careerReady = true;
 
     function syncUploadZoneCompact() {
@@ -3641,7 +3680,7 @@
       const extraBadge = document.getElementById('careerExtraTotalBadge');
       if (extraBadge) extraBadge.textContent = `기타 ${extraDays}일 · 연차 포함 총 ${curAnnualCountForTotal + extraDays}일`;
       const auEl = document.getElementById('careerAnnualUsageText');
-      if (auEl) auEl.textContent = `연차 사용 ${used.annual} · 촉진 사용 ${used.promo}`;
+      if (auEl) auEl.textContent = `${usageYear}년 기준 · 연차 ${used.annual} · 촉진 ${used.promo} 사용`;
       const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
       setTxt('subLeaveUsedText', `사용 ${used.sub}`);
       setTxt('subLeaveRemain', String(Math.max(0, 5 - used.sub)));
@@ -3677,8 +3716,9 @@
 
       if (years < 1) {
         const earnedMonthly = Math.min(11, months);
-        document.getElementById('careerKpiAnnual').textContent = String(earnedMonthly);
-        document.getElementById('careerKpiAnnualSub').textContent = '월차(최대 11)';
+        const remMonthly = Math.max(0, earnedMonthly - used.annual);
+        document.getElementById('careerKpiAnnual').textContent = String(remMonthly);
+        document.getElementById('careerKpiAnnualSub').textContent = `월차 ${remMonthly}/${earnedMonthly} (사용 ${used.annual})`;
         document.getElementById('careerKpiNextDday').textContent = fmtDday(nextAnnivDday);
         document.getElementById('careerKpiNextDate').textContent = `${fmtKoDate(nextAnniv)} (15일)`;
         if (ruleBadgeEl) ruleBadgeEl.textContent = '1년 미만';
@@ -3702,9 +3742,12 @@
         const curExpireDate = addDays(nextAnniv, -1);
         const promoDays = Math.min(curAnnual.total, promoTarget);
         const freeDays = Math.max(0, curAnnual.total - promoDays);
+        const remPromo = Math.max(0, promoDays - used.promo);
+        const remFree = Math.max(0, freeDays - used.annual);
+        const remAnnualTotal = remPromo + remFree;
 
-        document.getElementById('careerKpiAnnual').textContent = String(curAnnual.total);
-        document.getElementById('careerKpiAnnualSub').textContent = `촉진 ${promoDays} · 자유 ${freeDays}`;
+        document.getElementById('careerKpiAnnual').textContent = String(remAnnualTotal);
+        document.getElementById('careerKpiAnnualSub').textContent = `총 ${curAnnual.total} · 촉진 ${remPromo}/${promoDays} · 자유 ${remFree}/${freeDays}`;
         document.getElementById('careerKpiNextDday').textContent = fmtDday(nextAnnivDday);
         document.getElementById('careerKpiNextDate').textContent = `${fmtKoDate(nextAnniv)} (${nextAnnualInfo.total}일)`;
         if (ruleBadgeEl) ruleBadgeEl.textContent = curAnnual.bonus > 0 ? `기본 15 + 가산 ${curAnnual.bonus}` : '기본 15일';
@@ -3732,14 +3775,20 @@
         annualDetailEl.innerHTML = `
           <div class="grid grid-cols-2 gap-1.5">
             <div class="rounded-lg bg-slate-50 border border-slate-200 p-2">
-              <div class="text-[10px] font-semibold text-slate-500">자유연차(${freeDays}일) 사용기간</div>
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-[10px] font-bold text-slate-700">자유연차</span>
+                <span class="text-[10px] font-extrabold text-emerald-700">잔여 ${remFree}/${freeDays}일</span>
+              </div>
               <div class="font-bold text-slate-900 text-[11px] mt-0.5">${fmtKoDate(curGrantDate)}~${fmtKoDate(curExpireDate)}</div>
-              <div class="text-[9px] text-slate-500 mt-0.5">발생일로부터 1년(미사용 시 소멸)</div>
+              <div class="text-[9px] text-slate-500 mt-0.5">사용 ${used.annual}일 · 발생일로부터 1년</div>
             </div>
             <div class="rounded-lg bg-amber-50/80 border border-amber-200 p-2">
-              <div class="text-[10px] font-bold text-amber-900">촉진(${promoDays}일) 사용기간</div>
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-[10px] font-bold text-amber-900">촉진연차</span>
+                <span class="text-[10px] font-extrabold text-amber-800">잔여 ${remPromo}/${promoDays}일</span>
+              </div>
               <div class="font-extrabold text-amber-950 text-[11px] mt-0.5">${promoPeriodText}</div>
-              <div class="text-[9px] text-amber-800 mt-0.5">매년 1월 1일 사용 시작</div>
+              <div class="text-[9px] text-amber-800 mt-0.5">사용 ${used.promo}일 · 매년 1.1. 시작</div>
             </div>
           </div>
           <div class="rounded-lg bg-indigo-50/70 border border-indigo-200 px-2.5 py-2 flex flex-wrap items-center justify-between gap-1">
@@ -3920,6 +3969,85 @@
       '74','~','휴'
     ];
 
+    const LINE7_CYCLE_DOBONG_41 = [
+      '31','36','휴','30','84','~','휴','대8','82','~','휴',
+      '38','대66','~','휴','33','83','~','휴','39','81','~','휴',
+      '32','휴','40','85','~','휴','35','86','~','휴','34','87','~','휴',
+      '37','대65','~','휴'
+    ];
+
+    let afCycleMode = 'main'; // 'main' (114일 본선) | 'dobong' (41일 도봉)
+
+    function getActiveCycleSpec(mode) {
+      if (mode === 'dobong') {
+        return {
+          mode: 'dobong',
+          label: '도봉 41일 교번',
+          arr: LINE7_CYCLE_DOBONG_41,
+          len: 41,
+          defaultDayUnhyu: '40',
+          defaultNightUnhyu: '',
+          dayLabel: '도봉 주간 (30~40)',
+          nightLabel: '도봉 야간 (81~87)'
+        };
+      }
+      return {
+        mode: 'main',
+        label: '본선 114일 교번',
+        arr: LINE7_CYCLE_114,
+        len: 114,
+        defaultDayUnhyu: '26, 27, 28, 29',
+        defaultNightUnhyu: '61, 62, 63, 64',
+        dayLabel: '본선 주간 (1~29)',
+        nightLabel: '본선 야간 (61~80)'
+      };
+    }
+
+    function populateAfDiaSelect(mode) {
+      const selDia = document.getElementById('afRefDia');
+      if (!selDia) return;
+      const spec = getActiveCycleSpec(mode);
+      selDia.innerHTML = '';
+      const named = spec.arr.filter(c => c !== '휴' && c !== '~');
+      const days = named.filter(c => /^\d+$/.test(c) && parseInt(c, 10) < 60).sort((a, b) => parseInt(a, 10) - parseInt(b, 10));
+      const nights = named.filter(c => /^\d+$/.test(c) && parseInt(c, 10) >= 60).sort((a, b) => parseInt(a, 10) - parseInt(b, 10));
+      const subs = named.filter(c => c.startsWith('대')).sort((a, b) => parseInt(a.slice(1), 10) - parseInt(b.slice(1), 10));
+      const addGroup = (label, arr, suffix) => {
+        if (!arr.length) return;
+        const og = document.createElement('optgroup');
+        og.label = label;
+        arr.forEach(c => {
+          const opt = document.createElement('option');
+          opt.value = c;
+          opt.textContent = `${c}${suffix}`;
+          og.appendChild(opt);
+        });
+        selDia.appendChild(og);
+      };
+      addGroup(spec.dayLabel, days, ' (주간)');
+      addGroup(spec.nightLabel, nights, ' (야간)');
+      addGroup('대기 다이아', subs, ' (대기)');
+    }
+
+    function setAfCycleMode(mode, resetUnhyuDefaults) {
+      afCycleMode = (mode === 'dobong') ? 'dobong' : 'main';
+      const spec = getActiveCycleSpec(afCycleMode);
+      const bMain = document.getElementById('btnAfModeMain');
+      const bDob = document.getElementById('btnAfModeDobong');
+      const actCls = 'py-1.5 px-2 rounded-lg text-xs font-extrabold bg-white text-emerald-700 shadow-sm transition';
+      const inactCls = 'py-1.5 px-2 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
+      if (bMain) bMain.className = afCycleMode === 'main' ? actCls : inactCls;
+      if (bDob) bDob.className = afCycleMode === 'dobong' ? actCls : inactCls;
+      populateAfDiaSelect(afCycleMode);
+      if (resetUnhyuDefaults) {
+        const dIn = document.getElementById('afDayUnhyu');
+        const nIn = document.getElementById('afNightUnhyu');
+        if (dIn) dIn.value = spec.defaultDayUnhyu;
+        if (nIn) nIn.value = spec.defaultNightUnhyu;
+      }
+      updateAutoFillPreview();
+    }
+
     function toUtcDayNumber(y, m, d) {
       return Math.floor(Date.UTC(y, m - 1, d) / 86400000);
     }
@@ -3980,31 +4108,38 @@
       }
       if (obs.length < 3) return null;
 
-      let bestOffset = 0, bestScore = -1, bestNamedHits = 0, totalNamed = obs.filter(o => o.isNamed).length;
-      for (let off = 0; off < 114; off++) {
-        let score = 0, namedHits = 0;
-        for (const o of obs) {
-          const expected = LINE7_CYCLE_114[(off + o.day - 1) % 114];
-          if (expected === o.code) {
-            score += o.isNamed ? 4 : 1;
-            if (o.isNamed) namedHits++;
+      const totalNamed = obs.filter(o => o.isNamed).length;
+      let bestMode = 'main', bestOffset = 0, bestScore = -1, bestNamedHits = 0;
+      for (const mKey of ['main', 'dobong']) {
+        const sp = getActiveCycleSpec(mKey);
+        for (let off = 0; off < sp.len; off++) {
+          let score = 0, namedHits = 0;
+          for (const o of obs) {
+            const expected = sp.arr[(off + o.day - 1) % sp.len];
+            if (expected === o.code) {
+              score += o.isNamed ? 4 : 1;
+              if (o.isNamed) namedHits++;
+            }
           }
-        }
-        if (score > bestScore) {
-          bestScore = score;
-          bestOffset = off;
-          bestNamedHits = namedHits;
+          if (score > bestScore) {
+            bestScore = score;
+            bestOffset = off;
+            bestNamedHits = namedHits;
+            bestMode = mKey;
+          }
         }
       }
 
-      // Find first named dia in that month for clean display as reference date
-      let refDay = 1, refDia = LINE7_CYCLE_114[bestOffset];
+      const winSpec = getActiveCycleSpec(bestMode);
+      let refDay = 1, refDia = winSpec.arr[bestOffset];
       for (let d = 1; d <= total; d++) {
-        const c = LINE7_CYCLE_114[(bestOffset + d - 1) % 114];
+        const c = winSpec.arr[(bestOffset + d - 1) % winSpec.len];
         if (c !== '휴' && c !== '~') { refDay = d; refDia = c; break; }
       }
       const pct = totalNamed > 0 ? Math.round((bestNamedHits / totalNamed) * 100) : 0;
       return {
+        mode: bestMode,
+        cycleLabel: winSpec.label,
         sourceKey: targetKey,
         sourceYear: ty,
         sourceMonth: tm,
@@ -4047,7 +4182,8 @@
 
       if (!refDateStr || !refDia) return null;
       const [ry, rm, rd] = refDateStr.split('-').map(Number);
-      const refIdx = LINE7_CYCLE_114.indexOf(refDia);
+      const spec = getActiveCycleSpec(afCycleMode);
+      const refIdx = spec.arr.indexOf(refDia);
       if (refIdx < 0) return null;
       const refDayNum = toUtcDayNumber(ry, rm, rd);
 
@@ -4058,15 +4194,15 @@
       for (let i = 0; i < count; i++) {
         const dt = new Date(startY, startM - 1 + i, 1);
         const y = dt.getFullYear(), m = dt.getMonth() + 1;
-        if (y < 2026 || y > 2028) continue;
+        if (y < 2026 || y > 2035) continue;
         const total = getDaysInMonth(y, m);
         const daysObj = {};
         let baseRest = 0;
 
         for (let d = 1; d <= total; d++) {
           const diff = toUtcDayNumber(y, m, d) - refDayNum;
-          const idx = ((refIdx + diff) % 114 + 114) % 114;
-          const code = LINE7_CYCLE_114[idx];
+          const idx = ((refIdx + diff) % spec.len + spec.len) % spec.len;
+          const code = spec.arr[idx];
           const cell = codeToCell(code, y, m, d, applyUnhyu, dayUnhyuSet, nightUnhyuSet);
           daysObj[d] = cell;
           if (cell.baseType === 'rest') baseRest++;
@@ -4115,43 +4251,25 @@
 
     function openAutoFillModal() {
       const modal = document.getElementById('autoFillModal');
-      const selDia = document.getElementById('afRefDia');
-      if (selDia && selDia.options.length === 0) {
-        const named = LINE7_CYCLE_114.filter(c => c !== '휴' && c !== '~');
-        const days = named.filter(c => /^\d+$/.test(c) && parseInt(c, 10) < 60).sort((a, b) => parseInt(a, 10) - parseInt(b, 10));
-        const nights = named.filter(c => /^\d+$/.test(c) && parseInt(c, 10) >= 60).sort((a, b) => parseInt(a, 10) - parseInt(b, 10));
-        const subs = named.filter(c => c.startsWith('대')).sort((a, b) => parseInt(a.slice(1), 10) - parseInt(b.slice(1), 10));
-        const addGroup = (label, arr, suffix) => {
-          const og = document.createElement('optgroup');
-          og.label = label;
-          arr.forEach(c => {
-            const opt = document.createElement('option');
-            opt.value = c;
-            opt.textContent = `${c}${suffix}`;
-            og.appendChild(opt);
-          });
-          selDia.appendChild(og);
-        };
-        addGroup('주간 다이아 (1~29)', days, ' (주간)');
-        addGroup('야간 다이아 (61~80)', nights, ' (야간)');
-        addGroup('대기 다이아', subs, ' (대기)');
-      }
-
       const cfg = loadAutoFillCfg();
+      const detected = detectCycleAnchorFromRecords();
+      const initMode = (detected && detected.matchPct >= 40) ? detected.mode : (cfg.cycleMode || 'main');
+      const initSpec = getActiveCycleSpec(initMode);
+      setAfCycleMode(initMode, false);
+
       document.getElementById('afApplyUnhyu').checked = cfg.applyUnhyu !== false;
-      document.getElementById('afDayUnhyu').value = cfg.dayUnhyu || '26, 27, 28, 29';
-      document.getElementById('afNightUnhyu').value = cfg.nightUnhyu || '61, 62, 63, 64';
+      document.getElementById('afDayUnhyu').value = (cfg.cycleMode === initMode && cfg.dayUnhyu !== undefined) ? cfg.dayUnhyu : initSpec.defaultDayUnhyu;
+      document.getElementById('afNightUnhyu').value = (cfg.cycleMode === initMode && cfg.nightUnhyu !== undefined) ? cfg.nightUnhyu : initSpec.defaultNightUnhyu;
       document.getElementById('afMonthCount').value = String(cfg.monthCount || 6);
 
       const banner = document.getElementById('afDetectBanner');
-      const detected = detectCycleAnchorFromRecords();
       if (detected && detected.matchPct >= 40) {
         document.getElementById('afRefDate').value = detected.refDateStr;
         document.getElementById('afRefDia').value = detected.refDia;
         document.getElementById('afStartYear').value = String(detected.sourceYear);
         document.getElementById('afStartMonth').value = String(detected.sourceMonth);
         banner.className = 'rounded-xl px-3 py-2 text-[11px] font-semibold bg-emerald-50 border border-emerald-200 text-emerald-800 leading-snug';
-        banner.textContent = `✓ ${detected.sourceYear}년 ${detected.sourceMonth}월 근무표에서 114일 교번 패턴을 자동 매칭했어요 (일치율 ${detected.matchPct}% · 기준 ${detected.refDateStr} = ${detected.refDia}).`;
+        banner.textContent = `✓ ${detected.sourceYear}년 ${detected.sourceMonth}월 근무표에서 ${detected.cycleLabel} 패턴을 자동 매칭했어요 (일치율 ${detected.matchPct}% · 기준 ${detected.refDateStr} = ${detected.refDia}).`;
       } else {
         document.getElementById('afRefDate').value = `${state.year}-${String(state.month).padStart(2, '0')}-01`;
         document.getElementById('afRefDia').value = '13';
@@ -4223,6 +4341,10 @@
       const btnApply = document.getElementById('btnApplyAutoFill');
       const modal = document.getElementById('autoFillModal');
       if (btnOpen) btnOpen.addEventListener('click', openAutoFillModal);
+      const bAfMain = document.getElementById('btnAfModeMain');
+      const bAfDob = document.getElementById('btnAfModeDobong');
+      if (bAfMain) bAfMain.addEventListener('click', () => setAfCycleMode('main', true));
+      if (bAfDob) bAfDob.addEventListener('click', () => setAfCycleMode('dobong', true));
       if (btnClose) btnClose.addEventListener('click', closeAutoFillModal);
       if (btnCancel) btnCancel.addEventListener('click', closeAutoFillModal);
       if (btnApply) btnApply.addEventListener('click', applyAutoFillPlan);
@@ -4565,6 +4687,6 @@
 
 
 
-  <datalist id="diaPresetList"><option value="1"></option><option value="2"></option><option value="3"></option><option value="4"></option><option value="5"></option><option value="6"></option><option value="7"></option><option value="8"></option><option value="9"></option><option value="10"></option><option value="11"></option><option value="12"></option><option value="13"></option><option value="14"></option><option value="15"></option><option value="16"></option><option value="17"></option><option value="18"></option><option value="19"></option><option value="20"></option><option value="21"></option><option value="22"></option><option value="23"></option><option value="24"></option><option value="25"></option><option value="26"></option><option value="27"></option><option value="28"></option><option value="29"></option><option value="대1"></option><option value="대2"></option><option value="대3"></option><option value="대4"></option><option value="대5"></option><option value="대6"></option><option value="대7"></option><option value="61"></option><option value="62"></option><option value="63"></option><option value="64"></option><option value="65"></option><option value="66"></option><option value="67"></option><option value="68"></option><option value="69"></option><option value="70"></option><option value="71"></option><option value="72"></option><option value="73"></option><option value="74"></option><option value="75"></option><option value="76"></option><option value="77"></option><option value="78"></option><option value="79"></option><option value="80"></option><option value="대62"></option><option value="대63"></option><option value="대64"></option></datalist>
+  <datalist id="diaPresetList"><option value="1"></option><option value="2"></option><option value="3"></option><option value="4"></option><option value="5"></option><option value="6"></option><option value="7"></option><option value="8"></option><option value="9"></option><option value="10"></option><option value="11"></option><option value="12"></option><option value="13"></option><option value="14"></option><option value="15"></option><option value="16"></option><option value="17"></option><option value="18"></option><option value="19"></option><option value="20"></option><option value="21"></option><option value="22"></option><option value="23"></option><option value="24"></option><option value="25"></option><option value="26"></option><option value="27"></option><option value="28"></option><option value="29"></option><option value="대1"></option><option value="대2"></option><option value="대3"></option><option value="대4"></option><option value="대5"></option><option value="대6"></option><option value="대7"></option><option value="61"></option><option value="62"></option><option value="63"></option><option value="64"></option><option value="65"></option><option value="66"></option><option value="67"></option><option value="68"></option><option value="69"></option><option value="70"></option><option value="71"></option><option value="72"></option><option value="73"></option><option value="74"></option><option value="75"></option><option value="76"></option><option value="77"></option><option value="78"></option><option value="79"></option><option value="80"></option><option value="대62"></option><option value="대63"></option><option value="대64"></option><option value="30"></option><option value="31"></option><option value="32"></option><option value="33"></option><option value="34"></option><option value="35"></option><option value="36"></option><option value="37"></option><option value="38"></option><option value="39"></option><option value="40"></option><option value="대8"></option><option value="51"></option><option value="52"></option><option value="53"></option><option value="54"></option><option value="81"></option><option value="82"></option><option value="83"></option><option value="84"></option><option value="85"></option><option value="86"></option><option value="87"></option><option value="대65"></option><option value="대66"></option></datalist>
 </body>
 </html>
