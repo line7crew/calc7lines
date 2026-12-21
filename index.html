@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>7호선 승무 도우미 v1.27 — 지정근무 · 연간 96일 · 휴가 계산</title>
+  <title>7호선 승무 도우미 v1.28 — 지정근무 · 연간 96일 · 휴가 계산</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
@@ -85,7 +85,7 @@
         <div class="min-w-0">
           <h1 class="text-sm sm:text-base font-bold tracking-tight leading-tight flex items-center gap-1.5 truncate">
             7호선 승무 도우미
-            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md whitespace-nowrap bg-lime-500/25 text-lime-200 border border-lime-400/40">v1.27</span>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md whitespace-nowrap bg-lime-500/25 text-lime-200 border border-lime-400/40">v1.28</span>
           </h1>
           <p class="text-[10px] sm:text-xs text-slate-300 truncate">지정근무 · 연간 96일 · 청원·연차·장기재직</p>
         </div>
@@ -290,6 +290,7 @@
             <button id="btnAssignNightHalf" type="button" class="py-1.5 px-1 rounded-lg text-[11px] font-bold bg-amber-600 hover:bg-amber-500 text-white shadow-sm transition whitespace-nowrap">월경계(-1)</button>
             <button id="btnAssignClear" type="button" class="py-1.5 px-1 rounded-lg text-[11px] font-bold bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 transition whitespace-nowrap">해제</button>
           </div>
+          <div id="dayAssignNotice" class="hidden text-[10px] font-bold text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2 py-1">원래 근무일은 지근 입력 불가 (휴무·운휴만 가능) · 아래 교번변경·충당·휴가·공가를 이용하세요.</div>
           <div id="shiftDiaRow" class="hidden items-center gap-1.5 bg-white rounded-lg border border-indigo-200 p-1.5">
             <span class="text-[10px] font-extrabold text-indigo-800 shrink-0">지근 다이아</span>
             <input id="shiftDiaInput" type="text" list="diaPresetList" placeholder="예: 1, 2, 3... / 61, 62..." class="flex-1 min-w-0 rounded-md border border-slate-300 px-2 py-1 text-xs font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
@@ -505,7 +506,7 @@
       </div>
 
       <!-- SUB-VIEW 3A: SPECIAL LEAVE (청원휴가) -->
-      <div id="subViewSpecial" class="space-y-2.5">
+      <div id="subViewSpecial" class="hidden space-y-2.5">
         <!-- Slim 1-line Sync Banner -->
         <section id="leaveSyncBanner" class="rounded-xl px-3 py-2 border shadow-sm transition"></section>
 
@@ -680,7 +681,7 @@
       </div> <!-- /subViewSpecial -->
 
       <!-- SUB-VIEW 3B: ANNUAL & LONG-SERVICE LEAVE (COMPACT + HORIZONTAL CAROUSEL) -->
-      <div id="subViewCareer" class="hidden space-y-2.5">
+      <div id="subViewCareer" class="space-y-2.5">
         <!-- Compact Hire Date Input Card (Always 2-Col Even on Mobile!) -->
         <section class="bg-white rounded-2xl p-3 border border-slate-200 shadow-sm space-y-2">
           <div class="grid grid-cols-2 gap-2">
@@ -813,22 +814,6 @@
             </div>
           </section>
 
-          <!-- Compact Sick Leave Strip (low-key, expandable) -->
-          <details class="bg-slate-50/90 rounded-xl px-3 py-2 border border-slate-200/90 text-[11px]">
-            <summary class="flex items-center justify-between gap-2 cursor-pointer select-none list-none text-slate-600">
-              <span class="font-bold text-slate-600">병가 <span id="sickYearBadge" class="text-[10px] font-normal text-slate-400">2026년</span></span>
-              <span class="text-[10px] font-bold text-slate-700 whitespace-nowrap">
-                사상 <span id="sickRemain" class="text-rose-700 font-extrabold">60</span>/60일(<span id="sickUsedText" class="font-normal text-slate-500">0</span>)
-                · 공상 <span id="compRemain" class="text-purple-700 font-extrabold">180</span>/180일(<span id="compUsedText" class="font-normal text-slate-500">0</span>)
-              </span>
-            </summary>
-            <div class="mt-2 pt-2 border-t border-slate-200/80 text-[10px] text-slate-500 space-y-1 leading-snug">
-              <p>• <b>사상병가</b>: 연 60일(진단서 필수, 2일 이내 진료영수증 가능 · 사용 시 익년 만근휴가 제외)</p>
-              <p>• <b>공상병가</b>: 산재 건별 180일(요양결정통지서 · 사상병가와 별개 · 만근휴가 유지)</p>
-              <p>• 연속된 병가 기간 중 휴일(휴무)은 병가일수에 산입됩니다.</p>
-            </div>
-          </details>
-
           <!-- Horizontal Snap Carousel for Long-Service Leave (5 / 10 / 20 / 30 yr) -->
           <section class="bg-white rounded-2xl p-3 border border-slate-200 shadow-sm space-y-2">
             <div class="flex items-center justify-between gap-2">
@@ -873,6 +858,23 @@
               <p class="text-[10px] text-slate-500">• (촉진)연차 야간 단독 사용 시 익일 비번 인정 · 가연차 최대 10일 · 주간 반차(0.5일) 가능</p>
             </div>
           </details>
+
+          <!-- Compact Sick Leave Strip (low-key, expandable) -->
+          <details class="bg-slate-50/80 rounded-lg px-2.5 py-1.5 border border-slate-200/80 text-[10px]">
+            <summary class="flex items-center justify-between gap-2 cursor-pointer select-none list-none text-slate-600">
+              <span class="font-semibold text-slate-500">병가 <span id="sickYearBadge" class="text-[10px] font-normal text-slate-400">2026년</span></span>
+              <span class="text-[10px] font-semibold text-slate-500 whitespace-nowrap">
+                사상 <span id="sickRemain" class="text-rose-700 font-extrabold">60</span>/60일(<span id="sickUsedText" class="font-normal text-slate-500">0</span>)
+                · 공상 <span id="compRemain" class="text-purple-700 font-extrabold">180</span>/180일(<span id="compUsedText" class="font-normal text-slate-500">0</span>)
+              </span>
+            </summary>
+            <div class="mt-2 pt-2 border-t border-slate-200/80 text-[10px] text-slate-500 space-y-1 leading-snug">
+              <p>• <b>사상병가</b>: 연 60일(진단서 필수, 2일 이내 진료영수증 가능 · 사용 시 익년 만근휴가 제외)</p>
+              <p>• <b>공상병가</b>: 산재 건별 180일(요양결정통지서 · 사상병가와 별개 · 만근휴가 유지)</p>
+              <p>• 연속된 병가 기간 중 휴일(휴무)은 병가일수에 산입됩니다.</p>
+            </div>
+          </details>
+
         </div>
       </div> <!-- /subViewCareer -->
     </div>
@@ -1663,7 +1665,19 @@
       };
     }
 
+    function isDesignatableCell(cell) {
+      if (!cell || cell.baseType === 'empty') return true;
+      return cell.baseType === 'rest' || cell.baseType === 'unhyu' || cell.baseType === 'unhyu_night';
+    }
+
     function setDesignatedShift(year, month, day, type) {
+      if (type) {
+        const cell = getRecordDayCell(year, month, day);
+        if (!isDesignatableCell(cell)) {
+          showToast('지정근무는 휴무(휴)·운휴 날에만 입력할 수 있습니다.');
+          return;
+        }
+      }
       const rec = ensureRecord(year, month);
       const dKey = String(day);
       if (!type) {
@@ -1882,6 +1896,24 @@
           sDiaRow.classList.remove('flex');
           sDiaInp.value = '';
         }
+      }
+      const canDesignate = isDesignatableCell(cell);
+      ['btnAssignDay', 'btnAssignNight', 'btnAssignNightHalf'].forEach((id) => {
+        const btn = document.getElementById(id);
+        if (!btn) return;
+        btn.disabled = !canDesignate;
+        btn.classList.toggle('opacity-40', !canDesignate);
+        btn.classList.toggle('cursor-not-allowed', !canDesignate);
+      });
+      const btnAssignClr = document.getElementById('btnAssignClear');
+      if (btnAssignClr) {
+        const allowClr = canDesignate || !!curShift;
+        btnAssignClr.disabled = !allowClr;
+        btnAssignClr.classList.toggle('opacity-40', !allowClr);
+      }
+      const assignNotice = document.getElementById('dayAssignNotice');
+      if (assignNotice) {
+        assignNotice.classList.toggle('hidden', canDesignate);
       }
       bar.classList.remove('hidden');
     }
