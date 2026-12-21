@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>7호선 승무 도우미 v1.28 — 지정근무 · 연간 96일 · 휴가 계산</title>
+  <title>7호선 승무 도우미 v1.29 — 지정근무 · 연간 96일 · 휴가 계산</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
@@ -85,7 +85,7 @@
         <div class="min-w-0">
           <h1 class="text-sm sm:text-base font-bold tracking-tight leading-tight flex items-center gap-1.5 truncate">
             7호선 승무 도우미
-            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md whitespace-nowrap bg-lime-500/25 text-lime-200 border border-lime-400/40">v1.28</span>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md whitespace-nowrap bg-lime-500/25 text-lime-200 border border-lime-400/40">v1.29</span>
           </h1>
           <p class="text-[10px] sm:text-xs text-slate-300 truncate">지정근무 · 연간 96일 · 청원·연차·장기재직</p>
         </div>
@@ -319,13 +319,14 @@
                 <span class="font-extrabold text-teal-800">휴가 종류 선택 (선택 시 잔여 1일씩 자동 차감)</span>
                 <button id="btnCloseLeaveKind" type="button" class="text-slate-400 hover:text-slate-700 font-bold">닫기</button>
               </div>
-              <div class="grid grid-cols-4 gap-1">
+              <div class="grid grid-cols-3 gap-1">
                 <button type="button" data-leave-kind="annual" class="py-1.5 px-1 rounded-md text-[11px] font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 whitespace-nowrap">연차</button>
                 <button type="button" data-leave-kind="promo" class="py-1.5 px-1 rounded-md text-[11px] font-bold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 whitespace-nowrap">촉진</button>
                 <button type="button" data-leave-kind="sub" class="py-1.5 px-1 rounded-md text-[11px] font-bold bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 whitespace-nowrap">대체</button>
                 <button type="button" data-leave-kind="study" class="py-1.5 px-1 rounded-md text-[11px] font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-900 border border-indigo-200 whitespace-nowrap">학습</button>
                 <button type="button" data-leave-kind="perfect" class="py-1.5 px-1 rounded-md text-[11px] font-bold bg-lime-50 hover:bg-lime-100 text-lime-900 border border-lime-200 whitespace-nowrap">만근</button>
                 <button type="button" data-leave-kind="childcare" class="py-1.5 px-1 rounded-md text-[11px] font-bold bg-pink-50 hover:bg-pink-100 text-pink-900 border border-pink-200 whitespace-nowrap">자녀돌봄</button>
+                <button type="button" data-leave-kind="longservice" class="py-1.5 px-1 rounded-md text-[11px] font-bold bg-teal-50 hover:bg-teal-100 text-teal-900 border border-teal-200 whitespace-nowrap">장기재직</button>
                 <button type="button" data-leave-kind="sick" class="py-1.5 px-1 rounded-md text-[11px] font-bold bg-rose-50 hover:bg-rose-100 text-rose-900 border border-rose-200 whitespace-nowrap">사상병가</button>
                 <button type="button" data-leave-kind="comp" class="py-1.5 px-1 rounded-md text-[11px] font-bold bg-purple-50 hover:bg-purple-100 text-purple-900 border border-purple-200 whitespace-nowrap">공상병가</button>
               </div>
@@ -859,16 +860,21 @@
             </div>
           </details>
 
-          <!-- Compact Sick Leave Strip (low-key, expandable) -->
-          <details class="bg-slate-50/80 rounded-lg px-2.5 py-1.5 border border-slate-200/80 text-[10px]">
-            <summary class="flex items-center justify-between gap-2 cursor-pointer select-none list-none text-slate-600">
-              <span class="font-semibold text-slate-500">병가 <span id="sickYearBadge" class="text-[10px] font-normal text-slate-400">2026년</span></span>
-              <span class="text-[10px] font-semibold text-slate-500 whitespace-nowrap">
-                사상 <span id="sickRemain" class="text-rose-700 font-extrabold">60</span>/60일(<span id="sickUsedText" class="font-normal text-slate-500">0</span>)
-                · 공상 <span id="compRemain" class="text-purple-700 font-extrabold">180</span>/180일(<span id="compUsedText" class="font-normal text-slate-500">0</span>)
+          <!-- Sick Leave Accordion (matches Yearly Fixed Leaves card size) -->
+          <details class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+            <summary class="px-3 py-2.5 flex items-center justify-between gap-2 select-none hover:bg-slate-50 transition cursor-pointer list-none">
+              <span class="text-xs font-bold text-slate-900 shrink-0">병가 현황 <span id="sickYearBadge" class="text-[11px] font-semibold text-slate-500">2026년</span></span>
+              <span class="flex items-center gap-1.5 min-w-0">
+                <span class="text-[11px] font-bold text-slate-700 whitespace-nowrap">
+                  사상 <span id="sickRemain" class="text-rose-700 font-extrabold">60</span>/60(<span id="sickUsedText" class="font-normal text-slate-500">0</span>)
+                  · 공상 <span id="compRemain" class="text-purple-700 font-extrabold">180</span>/180(<span id="compUsedText" class="font-normal text-slate-500">0</span>)
+                </span>
+                <svg class="chev w-3.5 h-3.5 text-slate-400 transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+                </svg>
               </span>
             </summary>
-            <div class="mt-2 pt-2 border-t border-slate-200/80 text-[10px] text-slate-500 space-y-1 leading-snug">
+            <div class="px-3 pb-3 pt-2 border-t border-slate-100 text-[11px] text-slate-600 space-y-1 leading-snug">
               <p>• <b>사상병가</b>: 연 60일(진단서 필수, 2일 이내 진료영수증 가능 · 사용 시 익년 만근휴가 제외)</p>
               <p>• <b>공상병가</b>: 산재 건별 180일(요양결정통지서 · 사상병가와 별개 · 만근휴가 유지)</p>
               <p>• 연속된 병가 기간 중 휴일(휴무)은 병가일수에 산입됩니다.</p>
@@ -1313,7 +1319,8 @@
       perfect: { label: '만근휴가', short: '만근', pillClass: 'bg-lime-600 text-white', badgeClass: 'bg-lime-50 text-lime-900 border-lime-300' },
       childcare: { label: '자녀돌봄', short: '돌봄', pillClass: 'bg-pink-600 text-white', badgeClass: 'bg-pink-50 text-pink-900 border-pink-300' },
       sick: { label: '사상병가', short: '사상', pillClass: 'bg-rose-600 text-white', badgeClass: 'bg-rose-50 text-rose-900 border-rose-300' },
-      comp: { label: '공상병가', short: '공상', pillClass: 'bg-purple-600 text-white', badgeClass: 'bg-purple-50 text-purple-900 border-purple-300' }
+      comp: { label: '공상병가', short: '공상', pillClass: 'bg-purple-600 text-white', badgeClass: 'bg-purple-50 text-purple-900 border-purple-300' },
+      longservice: { label: '장기재직', short: '장기', pillClass: 'bg-teal-700 text-white', badgeClass: 'bg-teal-50 text-teal-900 border-teal-300' }
     };
 
     function isNightCellOrCode(cell, origCode) {
@@ -1368,8 +1375,30 @@
       return { days: 2, isNight: true, reason: '야간근무(연차·촉진 외 휴가) → 2일 차감' };
     }
 
+
+    function getLongServiceUsedInRange(startDt, endDt) {
+      let used = 0;
+      const startMs = new Date(startDt.getFullYear(), startDt.getMonth(), startDt.getDate()).getTime();
+      const endMs = endDt ? new Date(endDt.getFullYear(), endDt.getMonth(), endDt.getDate()).getTime() : Infinity;
+      for (const [k, rec] of Object.entries(state.records || {})) {
+        if (!rec || !rec.changes) continue;
+        const [ry, rm] = k.split('-').map(Number);
+        if (!ry || !rm) continue;
+        for (const [dKey, ch] of Object.entries(rec.changes)) {
+          if (ch && ch.type === 'leave' && ch.leaveKind === 'longservice') {
+            const dNum = parseInt(dKey, 10);
+            const dtMs = new Date(ry, rm - 1, dNum).getTime();
+            if (dtMs >= startMs && dtMs <= endMs) {
+              used += calcLeaveDeductInfo(ry, rm, dNum, 'longservice').days;
+            }
+          }
+        }
+      }
+      return used;
+    }
+
     function getYearLeaveUsage(year) {
-      const counts = { annual: 0, promo: 0, sub: 0, study: 0, perfect: 0, childcare: 0, sick: 0, comp: 0, other: 0 };
+      const counts = { annual: 0, promo: 0, sub: 0, study: 0, perfect: 0, childcare: 0, sick: 0, comp: 0, longservice: 0, other: 0 };
       const prefix = `${year}-`;
       for (const [k, rec] of Object.entries(state.records || {})) {
         if (!k.startsWith(prefix) || !rec || !rec.changes) continue;
@@ -3903,14 +3932,16 @@
         const isActive = (refLocal >= startDt) && (!endDt || refLocal <= endDt);
         const isUpcoming = refLocal < startDt;
 
-        if (isActive) { activeStageLabel = `현재 ${st.days}일 구간`; focusIdx = idx; }
+        const usedDays = getLongServiceUsedInRange(startDt, endDt);
+        const remainDays = Math.max(0, st.days - usedDays);
 
-        let cardCls = 'bg-slate-50 border-slate-200', statusPill = '', actionBtn = '';
+        if (isActive) { activeStageLabel = `잔여 ${remainDays}/${st.days}일`; focusIdx = idx; }
+
+        let cardCls = 'bg-slate-50 border-slate-200', statusPill = '';
         if (isActive) {
           cardCls = 'bg-emerald-50/70 border-emerald-300';
           const remainText = endDt ? `소멸 ${fmtDday(diffDays(refLocal, endDt))}` : '퇴직 전일까지';
           statusPill = `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-600 text-white whitespace-nowrap">사용 가능 · ${remainText}</span>`;
-          actionBtn = `<button type="button" data-sim-long="${st.days}" class="btn-sim-long mt-2 w-full py-1.5 px-2.5 rounded-lg text-[11px] font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition">달력에서 장기재직 ${st.days}일 시뮬레이션 →</button>`;
         } else if (isUpcoming) {
           cardCls = 'bg-white border-slate-200';
           statusPill = `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 whitespace-nowrap">예정 · ${fmtDday(diffDays(refLocal, startDt))}</span>`;
@@ -3919,19 +3950,30 @@
           statusPill = `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-600 whitespace-nowrap">기간 종료</span>`;
         }
 
-        const periodStr = endDt ? `${fmtKoDate(startDt)} ~ ${fmtKoDate(endDt)}` : `${fmtKoDate(startDt)} ~ 퇴직일 전날`;
+        const grantStr = fmtKoDate(startDt);
+        const deadlineStr = endDt ? `${fmtKoDate(endDt)}까지` : '퇴직일 전날까지';
+        const periodStr = endDt ? `${grantStr} ~ ${fmtKoDate(endDt)}` : `${grantStr} ~ 퇴직일 전날`;
+        const remainColor = isActive ? (remainDays > 0 ? 'text-emerald-700' : 'text-slate-400') : (isUpcoming ? 'text-indigo-700' : 'text-slate-500');
+
         return `
           <div class="snap-slide px-0.5">
-            <div class="rounded-xl p-2.5 border ${cardCls}">
+            <div class="rounded-xl p-2.5 border ${cardCls} space-y-1.5">
               <div class="flex items-center justify-between gap-1.5">
-                <div class="flex items-center gap-1.5">
-                  <span class="text-xs font-extrabold text-slate-900">${st.title}</span>
-                  <span class="text-[11px] font-extrabold text-indigo-700 bg-indigo-50 px-1.5 py-0.5 rounded border border-indigo-100">${st.days}일</span>
-                </div>
+                <span class="text-xs font-extrabold text-slate-900">${st.title}</span>
                 ${statusPill}
               </div>
-              <div class="mt-1 text-[11px] text-slate-600">사용기한: <strong>${periodStr}</strong></div>
-              ${actionBtn}
+              <div class="flex items-baseline justify-between gap-2">
+                <div class="flex items-baseline gap-1">
+                  <span class="text-[11px] font-bold text-slate-600">잔여</span>
+                  <span class="text-2xl font-black leading-none ${remainColor}">${remainDays}</span>
+                  <span class="text-xs font-bold text-slate-500">/ ${st.days}일</span>
+                </div>
+                <span class="text-[11px] font-semibold text-slate-500">사용 ${usedDays}일</span>
+              </div>
+              <div class="text-[11px] text-slate-600 leading-snug pt-1 border-t border-slate-200/70">
+                <div>부여일(들어온 시기): <strong>${grantStr}</strong></div>
+                <div>사용기한: <strong>${periodStr}</strong> (${deadlineStr})</div>
+              </div>
             </div>
           </div>
         `;
