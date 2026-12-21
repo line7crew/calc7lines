@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>7호선 승무 도우미 v1.26 — 지정근무 · 연간 96일 · 휴가 계산</title>
+  <title>7호선 승무 도우미 v1.27 — 지정근무 · 연간 96일 · 휴가 계산</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
@@ -85,7 +85,7 @@
         <div class="min-w-0">
           <h1 class="text-sm sm:text-base font-bold tracking-tight leading-tight flex items-center gap-1.5 truncate">
             7호선 승무 도우미
-            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md whitespace-nowrap bg-lime-500/25 text-lime-200 border border-lime-400/40">v1.26</span>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md whitespace-nowrap bg-lime-500/25 text-lime-200 border border-lime-400/40">v1.27</span>
           </h1>
           <p class="text-[10px] sm:text-xs text-slate-300 truncate">지정근무 · 연간 96일 · 청원·연차·장기재직</p>
         </div>
@@ -813,32 +813,21 @@
             </div>
           </section>
 
-          <!-- Sick Leave Status Card (사상병가 연 60일 / 공상병가 건별 180일) -->
-          <section class="bg-white rounded-2xl p-3 border border-slate-200 shadow-sm space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-xs sm:text-sm font-bold text-slate-900">병가 현황 <span class="text-[10px] font-normal text-slate-500">(26년 근태관리지침 기준)</span></h3>
-              <span id="sickYearBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200">2026년</span>
+          <!-- Compact Sick Leave Strip (low-key, expandable) -->
+          <details class="bg-slate-50/90 rounded-xl px-3 py-2 border border-slate-200/90 text-[11px]">
+            <summary class="flex items-center justify-between gap-2 cursor-pointer select-none list-none text-slate-600">
+              <span class="font-bold text-slate-600">병가 <span id="sickYearBadge" class="text-[10px] font-normal text-slate-400">2026년</span></span>
+              <span class="text-[10px] font-bold text-slate-700 whitespace-nowrap">
+                사상 <span id="sickRemain" class="text-rose-700 font-extrabold">60</span>/60일(<span id="sickUsedText" class="font-normal text-slate-500">0</span>)
+                · 공상 <span id="compRemain" class="text-purple-700 font-extrabold">180</span>/180일(<span id="compUsedText" class="font-normal text-slate-500">0</span>)
+              </span>
+            </summary>
+            <div class="mt-2 pt-2 border-t border-slate-200/80 text-[10px] text-slate-500 space-y-1 leading-snug">
+              <p>• <b>사상병가</b>: 연 60일(진단서 필수, 2일 이내 진료영수증 가능 · 사용 시 익년 만근휴가 제외)</p>
+              <p>• <b>공상병가</b>: 산재 건별 180일(요양결정통지서 · 사상병가와 별개 · 만근휴가 유지)</p>
+              <p>• 연속된 병가 기간 중 휴일(휴무)은 병가일수에 산입됩니다.</p>
             </div>
-            <div class="grid grid-cols-2 gap-1.5">
-              <div class="rounded-xl bg-rose-50/60 border border-rose-200 p-2.5 space-y-0.5">
-                <div class="flex items-center justify-between">
-                  <span class="text-[11px] font-extrabold text-rose-900">사상병가</span>
-                  <span id="sickUsedText" class="text-[10px] font-bold text-rose-700">사용 0일</span>
-                </div>
-                <div class="text-lg font-extrabold text-slate-900"><span id="sickRemain">60</span><span class="text-[11px] font-semibold text-slate-500 ml-0.5">/ 연 60일</span></div>
-                <p class="text-[9px] text-slate-600 leading-snug">진단서 필수(2일 이내 진료영수증 가능) · 사용 시 익년 만근휴가 제외</p>
-              </div>
-              <div class="rounded-xl bg-purple-50/60 border border-purple-200 p-2.5 space-y-0.5">
-                <div class="flex items-center justify-between">
-                  <span class="text-[11px] font-extrabold text-purple-900">공상병가</span>
-                  <span id="compUsedText" class="text-[10px] font-bold text-purple-700">사용 0일</span>
-                </div>
-                <div class="text-lg font-extrabold text-slate-900"><span id="compRemain">180</span><span class="text-[11px] font-semibold text-slate-500 ml-0.5">/ 건별 180일</span></div>
-                <p class="text-[9px] text-slate-600 leading-snug">산재 승인(요양결정통지서) · 사상병가와 별개 · 만근휴가 유지</p>
-              </div>
-            </div>
-            <p class="text-[9px] text-slate-500 leading-snug">• 연속된 병가 기간 중 휴일(휴무)은 병가일수에 산입됩니다. 달력에서 <b>휴가 → 사상병가 / 공상병가</b>를 선택하면 자동 차감됩니다.</p>
-          </section>
+          </details>
 
           <!-- Horizontal Snap Carousel for Long-Service Leave (5 / 10 / 20 / 30 yr) -->
           <section class="bg-white rounded-2xl p-3 border border-slate-200 shadow-sm space-y-2">
@@ -1325,15 +1314,70 @@
       comp: { label: '공상병가', short: '공상', pillClass: 'bg-purple-600 text-white', badgeClass: 'bg-purple-50 text-purple-900 border-purple-300' }
     };
 
+    function isNightCellOrCode(cell, origCode) {
+      if (cell && (cell.baseType === 'night' || cell.baseType === 'unhyu_night')) return true;
+      if (cell && cell.baseType === 'standby' && isNightDiaCode(cell.note)) return true;
+      return isNightDiaCode(origCode);
+    }
+
+    function getRecordDayCell(year, month, day) {
+      const rec = state.records[ymKey(year, month)];
+      if (rec && rec.days && rec.days[day]) return rec.days[day];
+      if (state.year === year && state.month === month && state.days && state.days[day]) return state.days[day];
+      return null;
+    }
+
+    function getRecordDayChange(year, month, day) {
+      const rec = state.records[ymKey(year, month)];
+      if (!rec || !rec.changes) return null;
+      return rec.changes[String(day)] || null;
+    }
+
+    // 야간 휴가 차감 계산 (실제 7호선 승무 기준):
+    // - 야간근무에 연차/촉진: 비번(~)·휴무(휴) 건너뛴 다음 근무일 출근하면 1일(비번인정), 뒷근무도 휴가면 2일(비번 미인정)
+    // - 야간근무에 그 외 휴가(대체·학습·만근·자녀돌봄·사상병가·공상병가): 항상 2일 차감
+    // - 주간근무 등 비야간: 1일 차감
+    function calcLeaveDeductInfo(year, month, day, leaveKind) {
+      const cell = getRecordDayCell(year, month, day);
+      const ch = getRecordDayChange(year, month, day);
+      const isNight = isNightCellOrCode(cell, ch ? ch.orig : '');
+      if (!isNight) return { days: 1, isNight: false, reason: '' };
+
+      if (leaveKind === 'annual' || leaveKind === 'promo') {
+        // Walk forward up to 7 days past off(~) and rest/unhyu days to find next work day
+        let dt = new Date(year, month - 1, day);
+        for (let step = 1; step <= 7; step++) {
+          dt = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() + 1);
+          const ny = dt.getFullYear(), nm = dt.getMonth() + 1, nd = dt.getDate();
+          const nCell = getRecordDayCell(ny, nm, nd);
+          const nCh = getRecordDayChange(ny, nm, nd);
+          if (nCell && (nCell.baseType === 'off' || nCell.baseType === 'rest' || nCell.baseType === 'unhyu')) {
+            continue;
+          }
+          // Next work day found (or unknown/empty)
+          if (nCh && nCh.type === 'leave') {
+            return { days: 2, isNight: true, reason: `뒷근무(${nm}/${nd}) 연속 휴가로 비번 미인정 → 2일 차감` };
+          }
+          return { days: 1, isNight: true, reason: '야간 비번인정(다음 근무 출근) → 1일 차감' };
+        }
+        return { days: 1, isNight: true, reason: '야간 비번인정 → 1일 차감' };
+      }
+
+      return { days: 2, isNight: true, reason: '야간근무(연차·촉진 외 휴가) → 2일 차감' };
+    }
+
     function getYearLeaveUsage(year) {
       const counts = { annual: 0, promo: 0, sub: 0, study: 0, perfect: 0, childcare: 0, sick: 0, comp: 0, other: 0 };
       const prefix = `${year}-`;
       for (const [k, rec] of Object.entries(state.records || {})) {
         if (!k.startsWith(prefix) || !rec || !rec.changes) continue;
-        for (const ch of Object.values(rec.changes)) {
+        const [ry, rm] = k.split('-').map(Number);
+        for (const [dKey, ch] of Object.entries(rec.changes)) {
           if (ch && ch.type === 'leave') {
-            if (ch.leaveKind && Object.prototype.hasOwnProperty.call(counts, ch.leaveKind)) counts[ch.leaveKind]++;
-            else counts.other++;
+            const dNum = parseInt(dKey, 10);
+            const info = calcLeaveDeductInfo(ry, rm, dNum, ch.leaveKind);
+            if (ch.leaveKind && Object.prototype.hasOwnProperty.call(counts, ch.leaveKind)) counts[ch.leaveKind] += info.days;
+            else counts.other += info.days;
           }
         }
       }
@@ -1382,7 +1426,12 @@
       saveRecords();
       renderAll();
       const lkLabel = (type === 'leave' && leaveKind && LEAVE_KIND_META[leaveKind]) ? LEAVE_KIND_META[leaveKind].label : CHANGE_META[type].label;
-      showToast(`${month}월 ${day}일 ${lkLabel}: ${orig}→${next}${extra}${type === 'leave' && leaveKind ? ' (잔여 1일 차감)' : ''}`);
+      let lkNote = '';
+      if (type === 'leave' && leaveKind) {
+        const dInfo = calcLeaveDeductInfo(year, month, day, leaveKind);
+        lkNote = dInfo.reason ? ` (${dInfo.reason})` : ` (잔여 ${dInfo.days}일 차감)`;
+      }
+      showToast(`${month}월 ${day}일 ${lkLabel}: ${orig}→${next}${extra}${lkNote}`);
     }
 
     function getShiftStatsForRecord(rec) {
@@ -1757,7 +1806,8 @@
           const cm = CHANGE_META[change.type];
           const lk = (change.type === 'leave' && change.leaveKind && LEAVE_KIND_META[change.leaveKind]) ? LEAVE_KIND_META[change.leaveKind] : null;
           const pillCls = lk ? lk.pillClass : cm.pillClass;
-          const compactArrow = lk ? lk.short : ((change.type === 'swap' || change.type === 'cover') ? `${cm.short} ${change.next}` : cm.short);
+          const dInfoCal = lk ? calcLeaveDeductInfo(state.year, state.month, d, change.leaveKind) : null;
+          const compactArrow = lk ? (dInfoCal && dInfoCal.days === 2 ? `${lk.short}-2` : lk.short) : ((change.type === 'swap' || change.type === 'cover') ? `${cm.short} ${change.next}` : cm.short);
           shiftPill = `<span class="w-full text-center text-[9px] font-bold px-0.5 py-0.5 rounded ${pillCls} leading-none whitespace-nowrap truncate">${compactArrow}</span>`;
         } else if (shift && SHIFT_META[shift.type]) {
           const meta = SHIFT_META[shift.type];
@@ -1868,7 +1918,8 @@
         const dow = DOW_KO[new Date(state.year, state.month - 1, ch.day).getDay()];
         const cm = CHANGE_META[ch.type];
         const lk = (ch.type === 'leave' && ch.leaveKind && LEAVE_KIND_META[ch.leaveKind]) ? LEAVE_KIND_META[ch.leaveKind] : null;
-        const tag = lk ? `${lk.label}(${ch.orig}→${ch.next})` : (ch.type === 'cover' ? `충당(${ch.orig}→${ch.next} · 미차감)` : `${cm.label}(${ch.orig}→${ch.next})`);
+        const dInfoChip = lk ? calcLeaveDeductInfo(state.year, state.month, ch.day, ch.leaveKind) : null;
+        const tag = lk ? `${lk.label}(${ch.orig}→${ch.next} · -${dInfoChip.days}일)` : (ch.type === 'cover' ? `충당(${ch.orig}→${ch.next} · 미차감)` : `${cm.label}(${ch.orig}→${ch.next})`);
         return `
           <span class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-bold ${cm.badgeClass}">
             <span>${state.month}/${ch.day}(${dow}) ${tag}</span>
@@ -3696,9 +3747,9 @@
       const chkChildB = document.getElementById('careerChildBonus');
       if (chkChildB) chkChildB.checked = Boolean(careerState.childBonus);
       setTxt('sickYearBadge', `${usageYear}년`);
-      setTxt('sickUsedText', `사용 ${used.sick}일`);
+      setTxt('sickUsedText', `사용 ${used.sick}`);
       setTxt('sickRemain', String(Math.max(0, 60 - used.sick)));
-      setTxt('compUsedText', `사용 ${used.comp}일`);
+      setTxt('compUsedText', `사용 ${used.comp}`);
       setTxt('compRemain', String(Math.max(0, 180 - used.comp)));
       const btnP0 = document.getElementById('btnPerfect0'), btnP1 = document.getElementById('btnPerfect1');
       if (btnP0 && btnP1) {
@@ -3747,7 +3798,7 @@
         const remAnnualTotal = remPromo + remFree;
 
         document.getElementById('careerKpiAnnual').textContent = String(remAnnualTotal);
-        document.getElementById('careerKpiAnnualSub').textContent = `총 ${curAnnual.total} · 촉진 ${remPromo}/${promoDays} · 자유 ${remFree}/${freeDays}`;
+        document.getElementById('careerKpiAnnualSub').textContent = `촉진 ${remPromo}/${promoDays} · 자유 ${remFree}/${freeDays}`;
         document.getElementById('careerKpiNextDday').textContent = fmtDday(nextAnnivDday);
         document.getElementById('careerKpiNextDate').textContent = `${fmtKoDate(nextAnniv)} (${nextAnnualInfo.total}일)`;
         if (ruleBadgeEl) ruleBadgeEl.textContent = curAnnual.bonus > 0 ? `기본 15 + 가산 ${curAnnual.bonus}` : '기본 15일';
@@ -3773,22 +3824,28 @@
 
         const isNextUpgrade = nextAnnualInfo.total > curAnnual.total;
         annualDetailEl.innerHTML = `
-          <div class="grid grid-cols-2 gap-1.5">
-            <div class="rounded-lg bg-slate-50 border border-slate-200 p-2">
+          <div class="grid grid-cols-2 gap-2">
+            <div class="rounded-xl bg-emerald-50/80 border-2 border-emerald-300 p-2.5 flex flex-col justify-between">
               <div class="flex items-center justify-between gap-1">
-                <span class="text-[10px] font-bold text-slate-700">자유연차</span>
-                <span class="text-[10px] font-extrabold text-emerald-700">잔여 ${remFree}/${freeDays}일</span>
+                <span class="text-[11px] font-extrabold text-emerald-900">자유연차</span>
+                <span class="text-[9px] font-bold text-emerald-700">사용 ${used.annual}일</span>
               </div>
-              <div class="font-bold text-slate-900 text-[11px] mt-0.5">${fmtKoDate(curGrantDate)}~${fmtKoDate(curExpireDate)}</div>
-              <div class="text-[9px] text-slate-500 mt-0.5">사용 ${used.annual}일 · 발생일로부터 1년</div>
+              <div class="mt-1 flex items-baseline gap-1">
+                <span class="text-2xl font-black text-emerald-700 leading-none">${remFree}</span>
+                <span class="text-xs font-bold text-emerald-900/70">/ ${freeDays}일 남음</span>
+              </div>
+              <div class="text-[9px] text-emerald-900/75 mt-1 leading-tight">${fmtKoDate(curGrantDate)}~${fmtKoDate(curExpireDate)}</div>
             </div>
-            <div class="rounded-lg bg-amber-50/80 border border-amber-200 p-2">
+            <div class="rounded-xl bg-amber-50 border-2 border-amber-300 p-2.5 flex flex-col justify-between">
               <div class="flex items-center justify-between gap-1">
-                <span class="text-[10px] font-bold text-amber-900">촉진연차</span>
-                <span class="text-[10px] font-extrabold text-amber-800">잔여 ${remPromo}/${promoDays}일</span>
+                <span class="text-[11px] font-extrabold text-amber-900">촉진연차</span>
+                <span class="text-[9px] font-bold text-amber-800">사용 ${used.promo}일</span>
               </div>
-              <div class="font-extrabold text-amber-950 text-[11px] mt-0.5">${promoPeriodText}</div>
-              <div class="text-[9px] text-amber-800 mt-0.5">사용 ${used.promo}일 · 매년 1.1. 시작</div>
+              <div class="mt-1 flex items-baseline gap-1">
+                <span class="text-2xl font-black text-amber-700 leading-none">${remPromo}</span>
+                <span class="text-xs font-bold text-amber-900/70">/ ${promoDays}일 남음</span>
+              </div>
+              <div class="text-[9px] text-amber-900/75 mt-1 leading-tight">${promoPeriodText}</div>
             </div>
           </div>
           <div class="rounded-lg bg-indigo-50/70 border border-indigo-200 px-2.5 py-2 flex flex-wrap items-center justify-between gap-1">
