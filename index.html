@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>7호선 승무 도우미 v1.39 — 지정근무 · 연간 96일 · 휴가 계산</title>
+  <title>7호선 승무 도우미 v1.40 — 지정근무 · 연간 96일 · 휴가 계산</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
@@ -85,7 +85,7 @@
         <div class="min-w-0">
           <h1 class="text-sm sm:text-base font-bold tracking-tight leading-tight flex items-center gap-1.5 truncate">
             7호선 승무 도우미
-            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md whitespace-nowrap bg-lime-500/25 text-lime-200 border border-lime-400/40">v1.39</span>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md whitespace-nowrap bg-lime-500/25 text-lime-200 border border-lime-400/40">v1.40</span>
           </h1>
           <p class="text-[10px] sm:text-xs text-slate-300 truncate">지정근무 · 연간 96일 · 청원·연차·장기재직</p>
         </div>
@@ -1354,9 +1354,10 @@
       if (!cell) return '';
       if (cell.baseType === 'rest') return '휴';
       if (cell.baseType === 'off') return '~';
-      if (cell.baseType === 'unhyu') return cell.note ? `주운(${cell.note})` : '주운';
-      if (cell.baseType === 'unhyu_night') return cell.note ? `야운(${cell.note})` : '야운';
-      return (cell.note || '').trim() || '-';
+      const cleanNote = String(cell.note || '').replace(/\s*\((?:주간|야간)운휴\)/g, '').trim();
+      if (cell.baseType === 'unhyu') return cleanNote ? `주운(${cleanNote})` : '주운';
+      if (cell.baseType === 'unhyu_night') return cleanNote ? `야운(${cleanNote})` : '야운';
+      return cleanNote || '-';
     }
 
     function getChangeStatsForRecord(rec) {
@@ -1675,7 +1676,15 @@
     }
 
     function isNightUnhyuFollowOff(d) {
-      return d > 1 && state.days[d] && state.days[d].baseType === 'off' && state.days[d - 1] && state.days[d - 1].baseType === 'unhyu_night';
+      if (!state.days[d] || state.days[d].baseType !== 'off') return false;
+      if (d > 1) {
+        return Boolean(state.days[d - 1] && state.days[d - 1].baseType === 'unhyu_night');
+      }
+      const prevY = state.month === 1 ? state.year - 1 : state.year;
+      const prevM = state.month === 1 ? 12 : state.month - 1;
+      const prevLastDay = getDaysInMonth(prevY, prevM);
+      const prevCell = getRecordDayCell(prevY, prevM, prevLastDay);
+      return Boolean(prevCell && prevCell.baseType === 'unhyu_night');
     }
 
     function getDiaNum(dayObj) {
@@ -1826,7 +1835,7 @@
         const rec = state.records[k];
         if (rec) {
           rec.baseRest = null;
-          if (!rec.days && Object.keys(rec.shifts || {}).length === 0) delete state.records[k];
+          if (!rec.days && Object.keys(rec.shifts || {}).length === 0 && Object.keys(rec.changes || {}).length === 0) delete state.records[k];
           saveRecords();
         }
       } else {
@@ -2096,7 +2105,7 @@
         const dInfoChip = lk ? calcLeaveDeductInfo(state.year, state.month, ch.day, ch.leaveKind) : null;
         const tag = lk ? `${lk.label}(${ch.orig}→${ch.next} · -${dInfoChip.days}일)` : (ch.type === 'cover' ? `충당(${ch.orig}→${ch.next} · 미차감)` : `${cm.label}(${ch.orig}→${ch.next})`);
         return `
-          <span class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-bold ${cm.badgeClass}">
+          <span class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-bold ${lk ? lk.badgeClass : cm.badgeClass}">
             <span>${state.month}/${ch.day}(${dow}) ${tag}</span>
             <button type="button" data-del-chg="${ch.day}" class="w-4 h-4 rounded-full bg-white/80 hover:bg-white text-slate-600 flex items-center justify-center text-[10px] leading-none">×</button>
           </span>
@@ -2998,7 +3007,15 @@
             const pureNumM = bottomLine.match(/^\D{0,1}(\d{1,2})\D{0,1}$/) || bottomLine.match(/\b(\d{1,2})\b/) || joined.match(/\b(\d{1,2})\b/);
             if (isHol && pureNumM && !/[가-힣]/.test(bottomLine)) {
               const diaNum = parseInt(pureNumM[1], 10);
-              state.days[d] = diaNum >= 60 ? { baseType: 'unhyu_night', note: `${diaNum} (야간운휴)` } : { baseType: 'unhyu', note: `${diaNum} (주간운휴)` };
+              const isN = diaNum >= 60;
+              const mode = getShiftDayMode(targetYear, targetMonth, d, isN);
+              if (isN && mode === 'holhol') {
+                state.days[d] = { baseType: 'unhyu_night', note: String(diaNum) };
+              } else if (!isN && mode === 'hol') {
+                state.days[d] = { baseType: 'unhyu', note: String(diaNum) };
+              } else {
+                state.days[d] = { baseType: isN ? 'night' : 'day', note: String(diaNum) };
+              }
             } else {
               state.days[d] = { baseType: 'standby', note: pureNumM ? `대${pureNumM[1]}` : '대기(확인)' };
             }
@@ -3045,6 +3062,9 @@
           ]);
           const cycMatch = inferCycleForMonthDays(state.days, changedEx, totalDays);
           if (cycMatch && cycMatch.score >= 12) {
+            const repairSpec = getActiveCycleSpec(cycMatch.name === 'dobong41' ? 'dobong' : 'main');
+            const repairDayUnhyu = parseNumSet(repairSpec.defaultDayUnhyu);
+            const repairNightUnhyu = parseNumSet(repairSpec.defaultNightUnhyu);
             for (let d = 1; d <= totalDays; d++) {
               if (changedEx.has(d)) continue;
               const c = state.days[d];
@@ -3054,22 +3074,13 @@
               const isMissingWorkDia = c && (c.baseType === 'day' || c.baseType === 'night') && !c.note;
               const isEmptyCell = !c || c.baseType === 'empty';
               if (isGenericStandby) {
-                if (/^대\d{1,2}$/.test(inf)) {
-                  c.note = inf;
-                } else {
-                  // Was actually unhyu on holiday or normal dia
-                  const isHolDay = isHolidayOrWeekend(targetYear, targetMonth, d);
-                  const nInf = parseInt(inf, 10);
-                  if (isHolDay && !isNaN(nInf)) {
-                    state.days[d] = nInf >= 60 ? { baseType: 'unhyu_night', note: `${nInf} (야간운휴)` } : { baseType: 'unhyu', note: `${nInf} (주간운휴)` };
-                  } else {
-                    state.days[d] = ocrTokenToBaseCell(inf, isHolDay);
-                  }
-                }
+                state.days[d] = codeToCell(inf, targetYear, targetMonth, d, true, repairDayUnhyu, repairNightUnhyu);
               } else if (isMissingWorkDia) {
-                if (inf !== '휴' && inf !== '~') c.note = inf;
+                if (inf !== '휴' && inf !== '~') {
+                  state.days[d] = codeToCell(inf, targetYear, targetMonth, d, true, repairDayUnhyu, repairNightUnhyu);
+                }
               } else if (isEmptyCell) {
-                state.days[d] = ocrTokenToBaseCell(inf, isHolidayOrWeekend(targetYear, targetMonth, d));
+                state.days[d] = codeToCell(inf, targetYear, targetMonth, d, true, repairDayUnhyu, repairNightUnhyu);
               }
             }
           }
@@ -3321,7 +3332,20 @@
       document.getElementById('btnClearYearData').addEventListener('click', () => {
         const y = state.annualYear;
         if (!btnClearYearDataConfirmGuard()) return;
-        for (let m = 1; m <= 12; m++) delete state.records[ymKey(y, m)];
+        for (let m = 1; m <= 12; m++) {
+          const mk = ymKey(y, m);
+          delete state.records[mk];
+          delete state.monthImages[mk];
+        }
+        if (state.year === y) {
+          state.uploadedImageDataUrl = null;
+          const fi = document.getElementById('fileInput');
+          if (fi) fi.value = '';
+          const pc = document.getElementById('previewContainer');
+          if (pc) pc.classList.add('hidden');
+          const tb = document.getElementById('btnTogglePreview');
+          if (tb && Object.keys(state.monthImages).length === 0) tb.classList.add('hidden');
+        }
         saveRecords();
         loadMonthIntoState(state.year, state.month);
         renderAll();
@@ -3352,7 +3376,7 @@
     (function initApp() {
       const now = new Date();
       let y = now.getFullYear();
-      if (y < 2026 || y > 2028) y = 2027;
+      if (y < 2026 || y > 2035) y = 2027;
       const m = now.getMonth() + 1;
       state.annualYear = y;
       state.annualQuarter = Math.floor((m - 1) / 3);
@@ -3452,7 +3476,7 @@
       let y = state.year, m = state.month + delta;
       if (m < 1) { m = 12; y -= 1; }
       if (m > 12) { m = 1; y += 1; }
-      if (y < 2026 || y > 2028) { showToast('2026년~2028년 범위 내에서 이동할 수 있습니다.'); return; }
+      if (y < 2026 || y > 2035) { showToast('2026년~2035년 범위 내에서 이동할 수 있습니다.'); return; }
       loadMonthIntoState(y, m);
       renderAll();
       if (state.activeTab === 'leave') renderLeaveView();
@@ -3543,12 +3567,8 @@
         return { kind: 'off', short: '~', note: '지근비번', fromSchedule: true, fromDesignated: true };
       }
 
-      let cell = null, prevCell = null;
-      if (y === state.year && m === state.month) {
-        cell = state.days[d]; prevCell = d > 1 ? state.days[d - 1] : null;
-      } else if (curRec && curRec.days) {
-        cell = curRec.days[d]; prevCell = d > 1 ? curRec.days[d - 1] : null;
-      }
+      const cell = getRecordDayCell(y, m, d);
+      const prevCell = getRecordDayCell(prevDt.getFullYear(), prevDt.getMonth() + 1, prevDt.getDate());
 
       if (cell && cell.baseType && cell.baseType !== 'empty') {
         const bt = cell.baseType;
@@ -3560,7 +3580,10 @@
           return { kind: 'off', short: '~', note: cell.note || '', fromSchedule: true };
         }
         if (bt === 'night') return { kind: 'night', short: '야', note: cell.note || '', fromSchedule: true };
-        if (bt === 'standby') return { kind: 'day', short: '대', note: cell.note || '', fromSchedule: true };
+        if (bt === 'standby') {
+          const isNightSub = isNightDiaCode(cell.note);
+          return { kind: isNightSub ? 'night' : 'day', short: isNightSub ? '야대' : '대', note: cell.note || '', fromSchedule: true };
+        }
         return { kind: 'day', short: '주', note: cell.note || '', fromSchedule: true };
       }
 
@@ -3779,7 +3802,7 @@
         lMonthSel.innerHTML = monthsForY.map(m => `<option value="${m}">${m}월</option>`).join('');
         lMonthSel.value = String(state.month);
       } else {
-        lYearSel.innerHTML = [2026, 2027, 2028].map(y => `<option value="${y}">${y}년</option>`).join('');
+        lYearSel.innerHTML = Array.from({ length: 10 }, (_, i) => 2026 + i).map(y => `<option value="${y}">${y}년</option>`).join('');
         lYearSel.value = String(state.year);
         lMonthSel.innerHTML = Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}">${i + 1}월</option>`).join('');
         lMonthSel.value = String(state.month);
@@ -4168,22 +4191,29 @@
           if (parsed.legacyLine === '14' || parsed.legacyLine === '58') careerState.legacyLine = parsed.legacyLine;
           careerState.isImpi = Boolean(parsed.isImpi);
           if (parsed.perfectAttendanceDays === 0 || parsed.perfectAttendanceDays === 1) careerState.perfectAttendanceDays = parsed.perfectAttendanceDays;
+          if (typeof parsed.childCount === 'number' && parsed.childCount >= 0) careerState.childCount = Math.floor(parsed.childCount);
+          careerState.childBonus = Boolean(parsed.childBonus);
         }
       } catch (e) {}
       careerState.refDate = toIsoDate(new Date());
       const hireInp = document.getElementById('careerHireDate'), refInp = document.getElementById('careerRefDate');
       const legSel = document.getElementById('careerLegacyLine'), impiChk = document.getElementById('chkCareerImpi');
+      const childSel = document.getElementById('careerChildCount'), childBonusChk = document.getElementById('careerChildBonus');
       if (hireInp) hireInp.value = careerState.hireDate;
       if (refInp) refInp.value = careerState.refDate;
       if (legSel) legSel.value = careerState.legacyLine;
       if (impiChk) impiChk.checked = careerState.isImpi;
+      if (childSel) childSel.value = String(careerState.childCount);
+      if (childBonusChk) childBonusChk.checked = careerState.childBonus;
     }
 
     function saveCareerProfile() {
       try {
         localStorage.setItem(CAREER_STORAGE_KEY, JSON.stringify({
           hireDate: careerState.hireDate, legacyLine: careerState.legacyLine, isImpi: careerState.isImpi,
-          perfectAttendanceDays: careerState.perfectAttendanceDays
+          perfectAttendanceDays: careerState.perfectAttendanceDays,
+          childCount: careerState.childCount,
+          childBonus: careerState.childBonus
         }));
       } catch (e) {}
     }
@@ -4554,8 +4584,17 @@
     function getDiaScheduleInfo(y, m, d, cell) {
       if (!cell || !cell.note) return '';
       const raw = String(cell.note).trim();
-      if (!/^\d+$/.test(raw)) return '';
-      const num = parseInt(raw, 10);
+      const subM = raw.match(/^대\s*(\d{1,2})$/);
+      if (subM) {
+        const subCode = `대${parseInt(subM[1], 10)}`;
+        const isNight = isNightDiaCode(subCode);
+        const mode = getShiftDayMode(y, m, d, isNight);
+        const modeLabel = MODE_KO[mode] || mode;
+        return `${subCode} [${modeLabel}·${isNight ? '야간대기' : '주간대기'}]`;
+      }
+      const numM = raw.match(/^(\d{1,2})(?:\b|\s|\(|$)/);
+      if (!numM) return '';
+      const num = parseInt(numM[1], 10);
       const isNight = num >= 60 || cell.baseType === 'night' || cell.baseType === 'unhyu_night';
       const mode = getShiftDayMode(y, m, d, isNight);
       const modeLabel = MODE_KO[mode] || mode;
@@ -4694,7 +4733,7 @@
       if (note) {
         const mSub = note.match(/대(\d{1,2})/);
         if (mSub) return '대' + parseInt(mSub[1], 10);
-        const mNum = note.match(/^(\d{1,2})$/);
+        const mNum = note.match(/^(\d{1,2})(?:\(|$)/);
         if (mNum) return String(parseInt(mNum[1], 10));
       }
       return null;
@@ -4829,6 +4868,14 @@
         for (let d = 2; d <= total; d++) {
           if (daysObj[d].baseType === 'off' && daysObj[d - 1].baseType === 'unhyu_night') baseRest++;
         }
+        if (daysObj[1] && daysObj[1].baseType === 'off') {
+          const prevDt = new Date(y, m - 1, 0);
+          const py = prevDt.getFullYear(), pm = prevDt.getMonth() + 1, pd = prevDt.getDate();
+          const pDiff = toUtcDayNumber(py, pm, pd) - refDayNum;
+          const pIdx = ((refIdx + pDiff) % spec.len + spec.len) % spec.len;
+          const pCell = codeToCell(spec.arr[pIdx], py, pm, pd, applyUnhyu, dayUnhyuSet, nightUnhyuSet);
+          if (pCell.baseType === 'unhyu_night') baseRest++;
+        }
         months.push({ year: y, month: m, days: daysObj, baseRest });
       }
       return { months, totalDayUnhyu, totalNightUnhyu, unhyuSamples };
@@ -4884,7 +4931,8 @@
         banner.textContent = `✓ ${detected.sourceYear}년 ${detected.sourceMonth}월 근무표에서 ${detected.cycleLabel} 패턴을 자동 매칭했어요 (일치율 ${detected.matchPct}% · 기준 ${detected.refDateStr} = ${detected.refDia}).`;
       } else {
         document.getElementById('afRefDate').value = `${state.year}-${String(state.month).padStart(2, '0')}-01`;
-        document.getElementById('afRefDia').value = '13';
+        const defaultDia = initSpec.arr.find(c => c !== '휴' && c !== '~') || '13';
+        document.getElementById('afRefDia').value = defaultDia;
         document.getElementById('afStartYear').value = String(state.year);
         document.getElementById('afStartMonth').value = String(state.month);
         banner.className = 'rounded-xl px-3 py-2 text-[11px] font-semibold bg-indigo-50 border border-indigo-200 text-indigo-800 leading-snug';
@@ -4908,6 +4956,7 @@
       }
       const keepShifts = document.getElementById('afKeepShifts').checked;
       saveAutoFillCfg({
+        cycleMode: afCycleMode,
         applyUnhyu: document.getElementById('afApplyUnhyu').checked,
         dayUnhyu: document.getElementById('afDayUnhyu').value.trim(),
         nightUnhyu: document.getElementById('afNightUnhyu').value.trim(),
@@ -4915,13 +4964,21 @@
       });
 
       const prevSnapshot = JSON.parse(JSON.stringify(state.records));
+      const nowIso = new Date().toISOString();
       for (const item of plan.months) {
         const k = ymKey(item.year, item.month);
-        const existingShifts = (keepShifts && state.records[k] && state.records[k].shifts) ? state.records[k].shifts : {};
+        const existingRec = state.records[k];
+        const existingShifts = (keepShifts && existingRec && existingRec.shifts) ? existingRec.shifts : {};
+        const existingChanges = (keepShifts && existingRec && existingRec.changes) ? existingRec.changes : {};
         state.records[k] = {
+          year: item.year,
+          month: item.month,
           baseRest: item.baseRest,
+          source: 'autofill',
           days: item.days,
-          shifts: existingShifts
+          shifts: existingShifts,
+          changes: existingChanges,
+          updatedAt: nowIso
         };
       }
       saveRecords();
@@ -5035,7 +5092,7 @@
       ];
 
       const closingsPlain = [
-        `이번 ${nounAct}을 통해 ${cat} 역량을 한층 다지고 지친 마음도 건강하게 재충전할 수 있었다. 앞으로도 현업에서 안전과 기본에 충실하면서도 동료와 승객을 배려하는 성실한 자세를 꾸준히 실천해 나가고자 한다.`,
+        `이번 ${nounAct}을(를) 통해 ${cat} 역량을 한층 다지고 지친 마음도 건강하게 재충전할 수 있었다. 앞으로도 현업에서 안전과 기본에 충실하면서도 동료와 승객을 배려하는 성실한 자세를 꾸준히 실천해 나가고자 한다.`,
         `잠시 일상에서 한 발짝 떨어져 시야를 넓힌 덕분에 새로운 활력과 긍정적인 에너지를 얻었다. 이번 학습에서 얻은 깨달음을 ${cat}과(와) 건강한 직장 생활의 밑거름으로 삼아 하루하루를 더욱 성실히 채워나가겠다.`,
         `휴가를 알차게 활용해 마음을 환기하고 스스로를 돌아볼 수 있었던 값진 시간이었다. 오늘 정리한 생각들이 일회성 다짐에 그치지 않도록, 앞으로도 꾸준한 학습과 건강한 생활 습관으로 직무 완성도를 높여가고자 한다.`,
         `바쁜 교번 일정 속에서도 이러한 재충전과 학습의 시간이 결국 더 안전하고 침착한 근무로 이어진다는 확신이 들었다. 앞으로도 열린 마음으로 배우고 성장하며 맡은 바 역할에 책임을 다하는 직원이 되겠다.`,
@@ -5043,7 +5100,7 @@
         `작품이 던져준 메시지를 곱씹으며 앞으로의 업무 태도와 자기계발 방향을 차분히 정돈했다. 배운 내용을 일상 속 작은 실천으로 옮기며 ${cat} 향상에 꾸준히 힘쓰겠다.`
       ];
       const closingsPolite = [
-        `이번 ${nounAct}을 통해 ${cat} 역량을 다지고 마음의 여유도 충분히 재충전할 수 있었습니다. 앞으로도 현장에서 기본과 안전을 철저히 지키며 성실하고 책임감 있는 자세로 임하겠습니다.`,
+        `이번 ${nounAct}을(를) 통해 ${cat} 역량을 다지고 마음의 여유도 충분히 재충전할 수 있었습니다. 앞으로도 현장에서 기본과 안전을 철저히 지키며 성실하고 책임감 있는 자세로 임하겠습니다.`,
         `잠시 일상에서 벗어나 넓은 시선으로 스스로를 돌아본 매우 유익한 시간이었습니다. 오늘 얻은 통찰을 ${cat}과(와) 건강한 직장 생활의 밑거름으로 삼아 꾸준히 실천해 나가겠습니다.`,
         `휴가를 알차게 활용하여 지식과 감성을 함께 채울 수 있었습니다. 앞으로도 꾸준한 학습과 자기 관리를 통해 더욱 신뢰받는 구성원이 되도록 노력하겠습니다.`
       ];
@@ -5111,7 +5168,8 @@
       let pool = list.filter(w => !used.has(`${studyState.kind}:${w[0]}`) && `${studyState.kind}:${w[0]}` !== studyState.currentTitleKey);
       if (!pool.length) {
         pool = list.filter(w => `${studyState.kind}:${w[0]}` !== studyState.currentTitleKey);
-        if (used.size >= list.length) showToast('100개 작품을 모두 사용했습니다. 초기화하거나 새 제목을 입력해 보세요!');
+        const kindUsedCount = list.filter(w => used.has(`${studyState.kind}:${w[0]}`)).length;
+        if (kindUsedCount >= list.length) showToast('100개 작품을 모두 사용했습니다. 초기화하거나 새 제목을 입력해 보세요!');
       }
       const picked = pool[Math.floor(Math.random() * pool.length)] || list[0];
       applyStudyWork(picked);
@@ -5164,7 +5222,9 @@
       document.getElementById('studyLeaveModal').classList.remove('hidden');
     }
 
+    let _pendingPrintTitleRestore = null;
     function closeStudyModal() {
+      if (typeof _pendingPrintTitleRestore === 'function') _pendingPrintTitleRestore();
       const m = document.getElementById('studyLeaveModal');
       if (m) m.classList.add('hidden');
     }
@@ -5183,13 +5243,15 @@
         }
         return '';
       }
-      return String(text).replace(/(.{0,16})(을\(를\)|은\(는\)|이\(가\))/g, (_, pre, pair) => {
+      return String(text).replace(/(을\(를\)|은\(는\)|이\(가\)|과\(와\))/g, (match, pair, offset, fullStr) => {
+        const pre = fullStr.slice(Math.max(0, offset - 16), offset);
         const ch = prevCharForJosa(pre);
         const b = hasBatchim(ch);
-        if (pair === '을(를)') return pre + (b ? '을' : '를');
-        if (pair === '은(는)') return pre + (b ? '은' : '는');
-        if (pair === '이(가)') return pre + (b ? '이' : '가');
-        return pre + pair;
+        if (pair === '을(를)') return b ? '을' : '를';
+        if (pair === '은(는)') return b ? '은' : '는';
+        if (pair === '이(가)') return b ? '이' : '가';
+        if (pair === '과(와)') return b ? '과' : '와';
+        return pair;
       });
     }
 
@@ -5202,7 +5264,7 @@
       const dateStr = document.getElementById('stDate').value;
       const mat = document.getElementById('stMaterial').value.trim();
       const cat = document.getElementById('stCategory').value;
-      const content = document.getElementById('stContent').value.trim();
+      const content = fixKoParticles(document.getElementById('stContent').value.trim());
 
       saveStudyProfile({ dept, rank, name, reviewer, font: fontChoice });
 
@@ -5230,6 +5292,7 @@
       document.getElementById('prContent').textContent = content;
 
       // Set clean document.title so browser saves PDF with the document title (no dots to avoid Android truncation)
+      if (typeof _pendingPrintTitleRestore === 'function') _pendingPrintTitleRestore();
       const prevTitle = document.title;
       const cleanDate = (dateStr || '').replace(/[^0-9]/g, '');
       const safeName = name.replace(/[\\/:*?"<>|.]/g, '').trim();
@@ -5243,11 +5306,26 @@
         if (restored) return;
         restored = true;
         document.title = prevTitle;
+        _pendingPrintTitleRestore = null;
         window.removeEventListener('afterprint', restoreTitle);
+        document.removeEventListener('visibilitychange', onVisChange);
+        window.removeEventListener('focus', onReturnFocus);
       };
+      const onVisChange = () => {
+        if (document.visibilityState === 'visible') setTimeout(restoreTitle, 800);
+      };
+      const onReturnFocus = () => {
+        setTimeout(restoreTitle, 800);
+      };
+      _pendingPrintTitleRestore = restoreTitle;
       window.addEventListener('afterprint', restoreTitle);
+      setTimeout(() => {
+        if (!restored) {
+          document.addEventListener('visibilitychange', onVisChange);
+          window.addEventListener('focus', onReturnFocus);
+        }
+      }, 1200);
       window.print();
-      setTimeout(restoreTitle, 1500);
     }
 
     (function bindStudyLeaveEvents() {
