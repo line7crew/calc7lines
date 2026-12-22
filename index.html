@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>7호선 승무 도우미 v1.35 — 지정근무 · 연간 96일 · 휴가 계산</title>
+  <title>7호선 승무 도우미 v1.38 — 지정근무 · 연간 96일 · 휴가 계산</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
@@ -85,7 +85,7 @@
         <div class="min-w-0">
           <h1 class="text-sm sm:text-base font-bold tracking-tight leading-tight flex items-center gap-1.5 truncate">
             7호선 승무 도우미
-            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md whitespace-nowrap bg-lime-500/25 text-lime-200 border border-lime-400/40">v1.35</span>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md whitespace-nowrap bg-lime-500/25 text-lime-200 border border-lime-400/40">v1.38</span>
           </h1>
           <p class="text-[10px] sm:text-xs text-slate-300 truncate">지정근무 · 연간 96일 · 청원·연차·장기재직</p>
         </div>
@@ -682,6 +682,41 @@
             </div>
           </details>
         </div>
+
+        <!-- Required Documents Guide per Leave Category -->
+        <section id="specialLeaveDocsGuide" class="bg-white rounded-2xl p-3 border border-slate-200 shadow-sm space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-xs font-bold text-slate-900">각종 휴가별 필요 서류 안내</h3>
+            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">26년 근태관리지침</span>
+          </div>
+          <div class="space-y-1.5 text-[11px] text-slate-700 leading-snug">
+            <div class="rounded-lg bg-slate-50 px-2.5 py-2 border border-slate-200/80">
+              <div class="font-bold text-slate-900">결혼 <span class="font-normal text-[10px] text-slate-500">(본인 5일 · 자녀 1일 · 본인/배우자 형제자매 1일)</span></div>
+              <p class="mt-0.5">가족관계증명서 등 제출이 원칙이며, <strong>소속장(허가권자) 확인 + 청첩장(알림장)</strong>으로 대체할 수 있습니다.</p>
+            </div>
+            <div class="rounded-lg bg-slate-50 px-2.5 py-2 border border-slate-200/80">
+              <div class="font-bold text-slate-900">사망 <span class="font-normal text-[10px] text-slate-500">(배우자·부모·자녀 5일 · (외)조부모·형제자매 3일 · 기타 1일)</span></div>
+              <p class="mt-0.5">가족관계증명서, 사망진단서 등 제출이 원칙이며, <strong>소속장(허가권자) 확인 + 부고장(알림장)</strong>으로 대체할 수 있습니다.</p>
+            </div>
+            <div class="rounded-lg bg-slate-50 px-2.5 py-2 border border-slate-200/80">
+              <div class="font-bold text-slate-900">출산 <span class="font-normal text-[10px] text-slate-500">(배우자 출산 20~30일 · 자녀/자녀배우자 출산 1일)</span></div>
+              <p class="mt-0.5"><strong>출생증명서, 가족관계증명서, 진료확인서(출산 증빙)</strong> 등 출산 사실을 확인할 수 있는 서류를 첨부합니다.</p>
+            </div>
+            <div class="rounded-lg bg-slate-50 px-2.5 py-2 border border-slate-200/80">
+              <div class="font-bold text-slate-900">자녀 입양 <span class="font-normal text-[10px] text-slate-500">(20일)</span></div>
+              <p class="mt-0.5"><strong>입양관계증명서</strong> 등 자녀 입양 사실을 확인할 수 있는 증빙서류를 첨부합니다.</p>
+            </div>
+            <div class="rounded-lg bg-slate-50 px-2.5 py-2 border border-slate-200/80">
+              <div class="font-bold text-slate-900">심리안정휴가 <span class="font-normal text-[10px] text-slate-500">(4일 · 사상사고 전문의 소견 시 +3일)</span></div>
+              <p class="mt-0.5"><strong>상황보고, 고소사실 확인</strong> 등 사유 관련 증빙자료를 첨부합니다. (추가 3일은 마음건강센터 전문의 소견 필요)</p>
+            </div>
+            <div class="rounded-lg bg-slate-50 px-2.5 py-2 border border-slate-200/80">
+              <div class="font-bold text-slate-900">장기재직휴가 <span class="font-normal text-[10px] text-slate-500">(5·15·25일)</span></div>
+              <p class="mt-0.5">별도 증빙서류 없이 e-HR 근태계로 신청합니다. (사용 전 운용 선문의 권장)</p>
+            </div>
+          </div>
+          <p class="text-[10px] text-slate-500 bg-indigo-50/60 border border-indigo-100 rounded-lg px-2.5 py-1.5 leading-snug">• <strong>제출 기한:</strong> 근태계(e-HR) 신청 시 사전 첨부가 원칙이며, 부득이한 경우 <strong>휴가 종료 후 1주일 이내</strong> 제출 및 ERP(ZHHRR1720)에 첨부합니다.</p>
+        </section>
       </div> <!-- /subViewSpecial -->
 
       <!-- SUB-VIEW 3B: ANNUAL & LONG-SERVICE LEAVE (COMPACT + HORIZONTAL CAROUSEL) -->
@@ -858,6 +893,19 @@
                   <div class="font-bold text-slate-900">자녀돌봄 · 자녀+1일</div>
                   <div class="text-[10px]">유급(가족돌봄 10일 한도)</div>
                 </div>
+              </div>
+              <div id="childcareDocsGuide" class="rounded-lg bg-pink-50/70 border border-pink-200/80 p-2.5 space-y-1.5 text-[11px] text-slate-700 leading-snug">
+                <div class="font-bold text-pink-900 flex items-center justify-between gap-1">
+                  <span>자녀돌봄휴가 필요 서류</span>
+                  <span class="text-[10px] font-semibold text-pink-700">26년 근태관리지침</span>
+                </div>
+                <ul class="space-y-1 list-disc pl-4">
+                  <li><strong>공통 필수:</strong> 가족관계증명서 등 돌봄 대상과의 관계 확인 서류 <span class="text-slate-500">(장애인 자녀는 장애인증명서 등 추가)</span></li>
+                  <li><strong>휴원·휴교·방학·단축수업·공식행사·상담:</strong> 가정통신문, 학부모 알림장, 휴업·휴원·휴교·온라인수업·공식행사 증빙서류 등 확인서 <span class="text-slate-500">(단순 주말·수능 당일 자체 불가, 수능 휴교 돌봄은 가능)</span></li>
+                  <li><strong>병원진료·건강검진·예방접종 동행:</strong> 진료확인서, 진료비세부내역서, 진료비계산서(영수증), 처방전, 예방접종증명서, 영유아건강검진결과통보서 등 당일 진료 확인 서류</li>
+                  <li><strong>질병·사고·노령 돌봄:</strong> 진단서, 소견서, 확인서 등 돌봄 필요 기간 확인 서류</li>
+                </ul>
+                <p class="text-[10px] text-pink-900/90 bg-white/80 rounded-md px-2 py-1 border border-pink-200/70">• <strong>연속 2일 이내 특례:</strong> 당일 병원진료 확인 서류 첨부 시 <strong>진료일 전날 ~ 진료 2일 후</strong> 범위 내에서 2일 사용 가능 (예: 1/3 진료영수증 → 1/2~1/5 중 2일)</p>
               </div>
               <p class="text-[10px] text-slate-500">• (촉진)연차 야간 단독 사용 시 익일 비번 인정 · 가연차 최대 10일 · 주간 반차(0.5일) 가능</p>
             </div>
@@ -2537,13 +2585,23 @@
       const hasLeaveKw = /휴가|연차|촉진|대체|학습|만근|돌봄|병가|장기/.test(joined);
       const hasSwapKw = /교번|변경|교대/.test(joined);
 
-      const cleanBottom = (bottomLine || '').replace(/[<(]?\d{1,2}\s*[:;.,°oO]\s*\d{2}[>)]?/g, ' ').replace(/[<(]\s*확인\s*[>)]/g, ' ').trim();
-      const cleanAll = (joined || '').replace(/[<(]?\d{1,2}\s*[:;.,°oO]\s*\d{2}[>)]?/g, ' ').replace(/[<(]\s*확인\s*[>)]/g, ' ').trim();
+      const stripMeta = (s) => (s || '')
+        .replace(/<[^>]*>/g, ' ')
+        .replace(/\([^)]*\)/g, ' ')
+        .replace(/\d{1,2}\s*[:;.,°oO]\s*\d{2}/g, ' ')
+        .trim();
+      const cleanBottom = stripMeta(bottomLine);
+      const cleanAll = stripMeta(joined);
+      const hasAnyKw = hasCoverKw || hasOfficialKw || hasLeaveKw || hasSwapKw;
 
-      const arrowRe = /(휴|~|∼|[대데다태더]\s*\d{1,2}|\d{1,2})\s*(?:→|->|=>|⇒|➔|➡|›|>|―|—|-)\s*(휴|~|∼|[대데다태더]\s*\d{1,2}|\d{1,2})/;
-      let m = cleanBottom.match(arrowRe) || cleanAll.match(arrowRe);
-
-      if (!m && (hasCoverKw || hasOfficialKw || hasLeaveKw || hasSwapKw)) {
+      // Strict arrow without keyword (never bare '>' which comes from web <7:01>!)
+      const strictArrowRe = /(휴|~|∼|[대데다태더]\s*\d{1,2}|\d{1,2})\s*(?:→|->|=>|⇒|➔|➡)\s*(휴|~|∼|[대데다태더]\s*\d{1,2}|\d{1,2})/;
+      const looseArrowRe = /(휴|~|∼|[대데다태더]\s*\d{1,2}|\d{1,2})\s*(?:→|->|=>|⇒|➔|➡|›|>|―|—|-)\s*(휴|~|∼|[대데다태더]\s*\d{1,2}|\d{1,2})/;
+      let m = cleanBottom.match(strictArrowRe) || cleanAll.match(strictArrowRe);
+      if (!m && hasAnyKw) {
+        m = cleanBottom.match(looseArrowRe) || cleanAll.match(looseArrowRe);
+      }
+      if (!m && hasAnyKw) {
         const pairRe = /(휴|~|∼|[대데다태더]\s*\d{1,2}|\d{1,2})\s+(휴|~|∼|[대데다태더]\s*\d{1,2}|\d{1,2})/;
         m = cleanBottom.match(pairRe);
       }
@@ -2587,15 +2645,14 @@
 
     // 웹버전(seoulmetroline7.co) 교번변경 별표(*77, *69, *1, *대2, *휴 등) 파싱
     function parseOcrWebStarCell(joined, bottomLine, timeMatch, isWebLayout) {
-      const stripTime = (s) => (s || '').replace(/[<(]?\d{1,2}\s*[:;.,°oO]\s*\d{2}[>)]?/g, ' ').replace(/[<(]\s*확인\s*[>)]/g, ' ').trim();
+      const stripTime = (s) => (s || '')
+        .replace(/<[^>]*>/g, ' ')
+        .replace(/\([^)]*\)/g, ' ')
+        .replace(/\d{1,2}\s*[:;.,°oO]\s*\d{2}/g, ' ')
+        .trim();
       const cleanBottom = stripTime(bottomLine);
-      const cleanAll = stripTime(joined);
-      const starRe = /[*∗＊※×•·'‘’+^]\s*(휴|~|∼|[대데다태더]\s*\d{1,2}|\d{1,2})/;
-      const webMisreadStarRe = /(?:^|\s)[a-zA-Z]\s*([대데다태더]\s*\d{1,2}|\d{1,2})(?:\s|$)/;
-      let m = cleanBottom.match(starRe) || cleanAll.match(starRe);
-      if (!m && isWebLayout) {
-        m = cleanBottom.match(webMisreadStarRe) || cleanAll.match(webMisreadStarRe);
-      }
+      const starRe = /[*∗＊※]\s*(휴|~|∼|[대데다태더]\s*\d{1,2}|\d{1,2})/;
+      const m = cleanBottom.match(starRe);
       if (!m) return null;
       const next = normalizeOcrDiaToken(m[1]);
       if (!next) return null;
@@ -2653,6 +2710,9 @@
           // 원래 근무가 *휴 로 바뀐 경우 -> 휴가 자동 반영
           daysMap[d] = ocrTokenToBaseCell(orig, isHol);
           ocrDetectedChanges[String(d)] = { type: 'leave', orig, next: '휴', leaveKind: 'annual' };
+        } else if (orig && orig === next) {
+          // 원래 교번과 동일하면 변경이 아니므로 정상 근무로 유지
+          daysMap[d] = ocrTokenToBaseCell(orig, isHol);
         } else {
           // 일반 교번변경 (*77, *69 등): 원래 교번이 추정되면 orig에 넣고, 아니면 '기존'으로 표시
           const origLabel = orig || '기존';
@@ -2943,23 +3003,73 @@
               state.days[d] = { baseType: 'standby', note: pureNumM ? `대${pureNumM[1]}` : '대기(확인)' };
             }
           } else {
-            const numM = bottomLine.match(/\b(\d{1,2})\b/) || joined.match(/\b(\d{1,2})\b/);
-            if (numM) { const n = parseInt(numM[1], 10); state.days[d] = { baseType: n >= 60 ? 'night' : 'day', note: String(n) }; }
+            const cleanElseBot = bottomLine.replace(/<[^>]*>/g, ' ').replace(/\([^)]*\)/g, ' ').trim();
+            let numM = cleanElseBot.match(/\b(\d{1,2})\b/);
+            let starElse = parseOcrWebStarCell(cleanElseBot, cleanElseBot, timeMatch, isWebLayout);
+            if (!numM && !starElse) {
+              const botY0 = cy0 + Math.round((cy1 - cy0) * 0.48);
+              if (cy1 - botY0 >= 10) {
+                const botGeom = analyzeCellPixels(gray, W, cx0, botY0, cx1, cy1);
+                if (!botGeom.empty) {
+                  const botCanvas = buildHighContrastCrop(gray, W, cx0, botY0, cx1, cy1, botGeom.bg, 3, 16);
+                  await worker.setParameters({ tessedit_pageseg_mode: '7' });
+                  const botRes = await worker.recognize(botCanvas);
+                  await worker.setParameters({ tessedit_pageseg_mode: '6' });
+                  const botTxt = (botRes && botRes.data && botRes.data.text) ? botRes.data.text.trim() : '';
+                  starElse = parseOcrWebStarCell(botTxt, botTxt, timeMatch, isWebLayout);
+                  if (!starElse) {
+                    const cb = botTxt.replace(/<[^>]*>/g, ' ').replace(/\([^)]*\)/g, ' ').trim();
+                    numM = cb.match(/\b(\d{1,2})\b/) || cb.match(/(\d{1,2})/);
+                  }
+                }
+              }
+            }
+            if (starElse) {
+              ocrWebStarred[String(d)] = starElse;
+              state.days[d] = ocrTokenToBaseCell(starElse.next, isHol);
+            } else if (numM) {
+              const n = parseInt(numM[1], 10);
+              state.days[d] = { baseType: n >= 60 ? 'night' : 'day', note: String(n) };
+            }
           }
         }
 
         if (worker) { await worker.terminate(); worker = null; }
         resolveWebStarredCells(state.days, ocrWebStarred, ocrDetectedShifts, ocrDetectedChanges, totalDays, isHolidayOrWeekend, targetYear, targetMonth);
-        // Fill any missing dia note on normal work cells using matched cycle (never leaving blank or time)
+        // Auto-repair OCR-missed cells ('대기(확인)'/'대기', missing dia, or empty) using matched 114d/41d cycle
         {
-          const starEx = new Set(Object.keys(ocrWebStarred).map(k => parseInt(k, 10)));
-          const cycMatch = inferCycleForMonthDays(state.days, starEx, totalDays);
-          if (cycMatch) {
+          const changedEx = new Set([
+            ...Object.keys(ocrWebStarred).map(k => parseInt(k, 10)),
+            ...Object.keys(ocrDetectedShifts).map(k => parseInt(k, 10)),
+            ...Object.keys(ocrDetectedChanges).map(k => parseInt(k, 10))
+          ]);
+          const cycMatch = inferCycleForMonthDays(state.days, changedEx, totalDays);
+          if (cycMatch && cycMatch.score >= 12) {
             for (let d = 1; d <= totalDays; d++) {
+              if (changedEx.has(d)) continue;
               const c = state.days[d];
-              if (c && (c.baseType === 'day' || c.baseType === 'night') && !c.note) {
-                const inf = cycMatch.arr[(cycMatch.off + d - 1) % cycMatch.arr.length];
-                if (inf && inf !== '휴' && inf !== '~') c.note = inf;
+              const inf = cycMatch.arr[(cycMatch.off + d - 1) % cycMatch.arr.length];
+              if (!inf) continue;
+              const isGenericStandby = c && c.baseType === 'standby' && (!c.note || c.note === '대기' || c.note === '대기(확인)');
+              const isMissingWorkDia = c && (c.baseType === 'day' || c.baseType === 'night') && !c.note;
+              const isEmptyCell = !c || c.baseType === 'empty';
+              if (isGenericStandby) {
+                if (/^대\d{1,2}$/.test(inf)) {
+                  c.note = inf;
+                } else {
+                  // Was actually unhyu on holiday or normal dia
+                  const isHolDay = isHolidayOrWeekend(targetYear, targetMonth, d);
+                  const nInf = parseInt(inf, 10);
+                  if (isHolDay && !isNaN(nInf)) {
+                    state.days[d] = nInf >= 60 ? { baseType: 'unhyu_night', note: `${nInf} (야간운휴)` } : { baseType: 'unhyu', note: `${nInf} (주간운휴)` };
+                  } else {
+                    state.days[d] = ocrTokenToBaseCell(inf, isHolDay);
+                  }
+                }
+              } else if (isMissingWorkDia) {
+                if (inf !== '휴' && inf !== '~') c.note = inf;
+              } else if (isEmptyCell) {
+                state.days[d] = ocrTokenToBaseCell(inf, isHolidayOrWeekend(targetYear, targetMonth, d));
               }
             }
           }
