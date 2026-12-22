@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>7호선 승무 도우미 v1.34 — 지정근무 · 연간 96일 · 휴가 계산</title>
+  <title>7호선 승무 도우미 v1.35 — 지정근무 · 연간 96일 · 휴가 계산</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
@@ -85,7 +85,7 @@
         <div class="min-w-0">
           <h1 class="text-sm sm:text-base font-bold tracking-tight leading-tight flex items-center gap-1.5 truncate">
             7호선 승무 도우미
-            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md whitespace-nowrap bg-lime-500/25 text-lime-200 border border-lime-400/40">v1.34</span>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md whitespace-nowrap bg-lime-500/25 text-lime-200 border border-lime-400/40">v1.35</span>
           </h1>
           <p class="text-[10px] sm:text-xs text-slate-300 truncate">지정근무 · 연간 96일 · 청원·연차·장기재직</p>
         </div>
@@ -117,7 +117,7 @@
     <div id="viewCalc" class="space-y-2.5">
       <!-- 1. Compact Image Upload & OCR -->
       <section class="bg-white rounded-2xl p-2.5 sm:p-3 border border-slate-200 shadow-sm space-y-2">
-        <div class="flex items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center justify-between gap-1.5">
           <div class="min-w-0 flex items-center gap-1.5">
             <h2 class="text-xs sm:text-sm font-bold text-slate-900 whitespace-nowrap">근무표 사진</h2>
             <p id="uploadSubHint" class="text-[10px] sm:text-xs text-slate-500 truncate">여러 달 동시 선택 · 자동 인식</p>
@@ -132,7 +132,7 @@
         </div>
 
         <label id="dropZone" for="fileInput" class="flex items-center justify-center gap-2.5 border-2 border-dashed border-slate-300 hover:border-indigo-400 hover:bg-indigo-50/40 rounded-xl px-3 py-2.5 cursor-pointer transition">
-          <input id="fileInput" type="file" accept="image/*" multiple class="hidden">
+          <input id="fileInput" type="file" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" multiple class="hidden">
           <div class="w-7 h-7 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
@@ -2662,6 +2662,25 @@
       }
     }
 
+    // 근무표(달력) 사진인지 판별하는 검증 함수 (일반 문서·안내문 오인식 차단)
+    function validateOcrScheduleResult(hasGrid, ocrMonthFound, daysMap, totalDays) {
+      let validDays = 0, restOrOff = 0, workDays = 0;
+      for (let d = 1; d <= totalDays; d++) {
+        const c = daysMap[d];
+        if (!c || !c.baseType || c.baseType === 'empty') continue;
+        validDays++;
+        if (c.baseType === 'rest' || c.baseType === 'off') restOrOff++;
+        else workDays++;
+      }
+      if (!hasGrid && !ocrMonthFound) {
+        return { ok: false, reason: '근무표 달력 격자와 연·월이 확인되지 않았습니다.' };
+      }
+      if (validDays < 18 || restOrOff < 3 || workDays < 5) {
+        return { ok: false, reason: `근무표 형식이 아닙니다 (인식 ${validDays}일 · 휴/비 ${restOrOff} · 근무 ${workDays}).` };
+      }
+      return { ok: true, validDays, restOrOff, workDays };
+    }
+
     async function runOcrOnImage(dataUrl) {
       if (typeof Tesseract === 'undefined') {
         showToast('인식 엔진을 불러오지 못했습니다. 새로고침 후 다시 시도해 주세요.');
@@ -2766,6 +2785,22 @@
             }
           }
         }
+
+        const hasDetectedGrid = Boolean(detectedRows && detectedRows.length >= 5 && detectedCols && detectedCols.length === 8);
+        if (!hasDetectedGrid && !ocrMonthFound) {
+          if (worker) { await worker.terminate(); worker = null; }
+          progressWrap.classList.add('hidden');
+          document.getElementById('ocrSummaryNote').textContent = '근무표 사진이 아닙니다 (달력 격자·연월 미감지)';
+          showToast('근무표 사진이 아닙니다. 7호선 근무표 앱·웹 캡처 사진을 올려주세요.');
+          return;
+        }
+
+        const prevSnapshot = {
+          year: state.year,
+          month: state.month,
+          hasData: state.hasData,
+          days: JSON.parse(JSON.stringify(state.days || {}))
+        };
 
         document.getElementById('selectYear').value = String(targetYear);
         document.getElementById('selectMonth').value = String(targetMonth);
@@ -2929,6 +2964,21 @@
             }
           }
         }
+        const checkRes = validateOcrScheduleResult(hasDetectedGrid, ocrMonthFound, state.days, totalDays);
+        if (!checkRes.ok) {
+          state.year = prevSnapshot.year;
+          state.month = prevSnapshot.month;
+          state.hasData = prevSnapshot.hasData;
+          state.days = prevSnapshot.days;
+          document.getElementById('selectYear').value = String(prevSnapshot.year);
+          document.getElementById('selectMonth').value = String(prevSnapshot.month);
+          progressWrap.classList.add('hidden');
+          document.getElementById('ocrSummaryNote').textContent = '근무표 사진이 아닙니다 (저장 취소됨)';
+          renderAll();
+          showToast('근무표 사진이 아닙니다. 7호선 근무표 앱·웹 캡처 사진을 올려주세요.');
+          return;
+        }
+
         const analysis = analyzeMonth();
         const rec = ensureRecord(targetYear, targetMonth);
         rec.baseRest = analysis.totalRest;
