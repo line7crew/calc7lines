@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>7호선 승무 도우미 v1.29 — 지정근무 · 연간 96일 · 휴가 계산</title>
+  <title>7호선 승무 도우미 v1.31 — 지정근무 · 연간 96일 · 휴가 계산</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
@@ -85,7 +85,7 @@
         <div class="min-w-0">
           <h1 class="text-sm sm:text-base font-bold tracking-tight leading-tight flex items-center gap-1.5 truncate">
             7호선 승무 도우미
-            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md whitespace-nowrap bg-lime-500/25 text-lime-200 border border-lime-400/40">v1.29</span>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md whitespace-nowrap bg-lime-500/25 text-lime-200 border border-lime-400/40">v1.31</span>
           </h1>
           <p class="text-[10px] sm:text-xs text-slate-300 truncate">지정근무 · 연간 96일 · 청원·연차·장기재직</p>
         </div>
@@ -357,6 +357,8 @@
             </div>
             <span id="monthShiftDeductBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 whitespace-nowrap">0건 · 0일 차감</span>
           </div>
+
+          <div id="monthActivitySummary" class="grid grid-cols-5 gap-1"></div>
 
           <div id="calcBottomDeck" class="snap-deck no-scrollbar">
             <!-- Slide 0: Saved Shifts as Horizontal Chips -->
@@ -1958,6 +1960,30 @@
       if (cStats.official > 0) badgeParts.push(`공가 ${cStats.official}`);
       document.getElementById('monthShiftDeductBadge').textContent = badgeParts.join(' · ');
 
+      const sumEl = document.getElementById('monthActivitySummary');
+      if (sumEl) {
+        let leaveDeductSum = 0;
+        for (const ch of cStats.list) {
+          if (ch.type === 'leave') {
+            leaveDeductSum += calcLeaveDeductInfo(state.year, state.month, ch.day, ch.leaveKind || 'annual').days;
+          }
+        }
+        const pill = (label, val, sub, activeCls) => {
+          const on = val > 0;
+          return `<div class="rounded-lg border px-1 py-1 text-center ${on ? activeCls : 'bg-slate-50 border-slate-200/80 text-slate-400'}">
+            <div class="text-[9px] font-bold leading-tight whitespace-nowrap">${label}</div>
+            <div class="text-[11px] font-extrabold leading-tight mt-0.5 whitespace-nowrap">${val}건${sub ? `<span class="text-[9px] font-bold">(${sub})</span>` : ''}</div>
+          </div>`;
+        };
+        sumEl.innerHTML = [
+          pill('지근', sStats.count, sStats.deduct > 0 ? `-${sStats.deduct}` : '', 'bg-emerald-50 border-emerald-200 text-emerald-900'),
+          pill('교번변경', cStats.swap, '', 'bg-sky-50 border-sky-200 text-sky-900'),
+          pill('충당', cStats.cover, '', 'bg-orange-50 border-orange-200 text-orange-900'),
+          pill('휴가', cStats.leave, leaveDeductSum > 0 ? `-${leaveDeductSum}` : '', 'bg-teal-50 border-teal-200 text-teal-900'),
+          pill('공가', cStats.official, '', 'bg-violet-50 border-violet-200 text-violet-900')
+        ].join('');
+      }
+
       const listEl = document.getElementById('monthShiftList');
       if (sStats.count === 0 && cStats.count === 0) {
         listEl.innerHTML = `<span class="text-[11px] text-slate-400 py-1">날짜를 터치해 지정근무나 교번변경·충당·휴가·공가를 입력하세요.</span>`;
@@ -2439,6 +2465,158 @@
       return up;
     }
 
+    function normalizeOcrDiaToken(tok) {
+      if (!tok) return '';
+      let s = String(tok).trim().replace(/[\s.,;:()\[\]<>]/g, '');
+      if (!s) return '';
+      if (/휴/.test(s)) return '휴';
+      if (/[~∼]/.test(s)) return '~';
+      const dm = s.match(/[대데다태더](\d{1,2})/);
+      if (dm) return `대${dm[1]}`;
+      const nm = s.match(/(\d{1,2})/);
+      if (nm) return String(parseInt(nm[1], 10));
+      return '';
+    }
+
+    function ocrTokenToBaseCell(tok, isHol) {
+      if (tok === '휴') return { baseType: 'rest', note: '휴' };
+      if (tok === '~') return { baseType: 'off', note: '~' };
+      if (/^대\d{1,2}$/.test(tok)) return { baseType: 'standby', note: tok };
+      const n = parseInt(tok, 10);
+      if (!isNaN(n)) {
+        if (n >= 60) return { baseType: 'night', note: String(n) };
+        return { baseType: 'day', note: String(n) };
+      }
+      return { baseType: 'day', note: tok || '' };
+    }
+
+    // 근무표 스크린샷에서 교번변경 / 충당 / 휴가 / 공가 셀 자동 파싱
+    function parseOcrChangeCell(joined, bottomLine, topLine, timeMatch, isHol, day, totalDays) {
+      const hasCoverKw = /충당/.test(joined);
+      const hasOfficialKw = /공가/.test(joined);
+      const hasLeaveKw = /휴가|연차|촉진|대체|학습|만근|돌봄|병가|장기/.test(joined);
+      const hasSwapKw = /교번|변경|교대/.test(joined);
+
+      const cleanBottom = (bottomLine || '').replace(/\(?\d{1,2}\s*[:;.,]\s*\d{2}\)?/g, ' ').trim();
+      const cleanAll = (joined || '').replace(/\(?\d{1,2}\s*[:;.,]\s*\d{2}\)?/g, ' ').trim();
+
+      const arrowRe = /(휴|~|∼|[대데다태더]\s*\d{1,2}|\d{1,2})\s*(?:→|->|=>|⇒|➔|➡|›|>|―|—|-)\s*(휴|~|∼|[대데다태더]\s*\d{1,2}|\d{1,2})/;
+      let m = cleanBottom.match(arrowRe) || cleanAll.match(arrowRe);
+
+      if (!m && (hasCoverKw || hasOfficialKw || hasLeaveKw || hasSwapKw)) {
+        const pairRe = /(휴|~|∼|[대데다태더]\s*\d{1,2}|\d{1,2})\s+(휴|~|∼|[대데다태더]\s*\d{1,2}|\d{1,2})/;
+        m = cleanBottom.match(pairRe);
+      }
+
+      if (!m) return null;
+      const orig = normalizeOcrDiaToken(m[1]);
+      const next = normalizeOcrDiaToken(m[2]);
+      if (!orig || !next) return null;
+
+      const baseCell = ocrTokenToBaseCell(orig, isHol);
+
+      if (hasCoverKw) {
+        return { baseCell, change: { type: 'cover', orig, next } };
+      }
+      if (hasOfficialKw) {
+        return { baseCell, change: { type: 'official', orig, next: next || '휴' } };
+      }
+      if (hasLeaveKw || (orig !== '휴' && orig !== '~' && next === '휴')) {
+        let leaveKind = 'annual';
+        if (/촉진/.test(joined)) leaveKind = 'promo';
+        else if (/대체/.test(joined)) leaveKind = 'sub';
+        else if (/학습/.test(joined)) leaveKind = 'study';
+        else if (/만근/.test(joined)) leaveKind = 'perfect';
+        else if (/돌봄/.test(joined)) leaveKind = 'childcare';
+        else if (/공상/.test(joined)) leaveKind = 'comp';
+        else if (/병가|사상/.test(joined)) leaveKind = 'sick';
+        else if (/장기/.test(joined)) leaveKind = 'longservice';
+        return { baseCell, change: { type: 'leave', orig, next: '휴', leaveKind } };
+      }
+      if (orig === '휴' && next !== '휴' && next !== '~') {
+        const hr = timeMatch ? parseInt(timeMatch[1], 10) : null;
+        const isNight = isNightDiaCode(next) || (hr !== null && hr >= 15);
+        const shiftType = isNight ? (day === totalDays ? 'night_half' : 'night') : 'day';
+        return {
+          baseCell,
+          shift: { type: shiftType, deduct: SHIFT_META[shiftType].deduct, dia: next }
+        };
+      }
+      return { baseCell, change: { type: 'swap', orig, next } };
+    }
+
+    // 웹버전(seoulmetroline7.co) 교번변경 별표(*77, *69, *1, *대2, *휴 등) 파싱
+    function parseOcrWebStarCell(joined, bottomLine, timeMatch) {
+      const cleanBottom = (bottomLine || '').replace(/[<(]?\d{1,2}\s*[:;.,]\s*\d{2}[>)]?/g, ' ').replace(/[<(]\s*확인\s*[>)]/g, ' ').trim();
+      const cleanAll = (joined || '').replace(/[<(]?\d{1,2}\s*[:;.,]\s*\d{2}[>)]?/g, ' ').replace(/[<(]\s*확인\s*[>)]/g, ' ').trim();
+      const starRe = /[*∗＊※×•·'‘’]\s*(휴|~|∼|[대데다태더]\s*\d{1,2}|\d{1,2})/;
+      const m = cleanBottom.match(starRe) || cleanAll.match(starRe);
+      if (!m) return null;
+      const next = normalizeOcrDiaToken(m[1]);
+      if (!next) return null;
+      const hr = timeMatch ? parseInt(timeMatch[1], 10) : null;
+      return { next, hr };
+    }
+
+    // 나머지 일반 날짜들을 본선(114일)/도봉(41일) 교번과 매칭해 별표(*) 날짜의 원래 교번 자동 추정
+    function inferCycleForMonthDays(daysMap, excludeDaysSet, totalDays) {
+      const cycles = [
+        { name: 'main114', arr: (typeof LINE7_CYCLE_114 !== 'undefined' ? LINE7_CYCLE_114 : []) },
+        { name: 'dobong41', arr: (typeof LINE7_CYCLE_DOBONG_41 !== 'undefined' ? LINE7_CYCLE_DOBONG_41 : []) }
+      ];
+      let best = null;
+      for (const cyc of cycles) {
+        const len = cyc.arr.length;
+        if (!len) continue;
+        for (let off = 0; off < len; off++) {
+          let score = 0, compared = 0;
+          for (let d = 1; d <= totalDays; d++) {
+            if (excludeDaysSet.has(d)) continue;
+            const code = normalizeCellCodeForMatch(daysMap[d]);
+            if (!code) continue;
+            compared++;
+            if (cyc.arr[(off + d - 1) % len] === code) score++;
+          }
+          if (score >= 10 && (!best || score > best.score)) {
+            best = { name: cyc.name, arr: cyc.arr, off, score, compared };
+          }
+        }
+      }
+      return best;
+    }
+
+    function resolveWebStarredCells(daysMap, webStarredMap, ocrDetectedShifts, ocrDetectedChanges, totalDays, isHolidayOrWeekendFn, year, month) {
+      const starDays = Object.keys(webStarredMap).map(k => parseInt(k, 10)).filter(Boolean);
+      if (!starDays.length) return;
+      const excludeSet = new Set(starDays);
+      const matched = inferCycleForMonthDays(daysMap, excludeSet, totalDays);
+
+      for (const d of starDays) {
+        const info = webStarredMap[String(d)];
+        const next = info.next;
+        const hr = info.hr;
+        const isHol = isHolidayOrWeekendFn ? isHolidayOrWeekendFn(year, month, d) : false;
+        const orig = matched ? matched.arr[(matched.off + d - 1) % matched.arr.length] : '';
+
+        if (orig === '휴' && next !== '휴' && next !== '~') {
+          // 원래 휴무(휴)에 별표 근무가 들어간 경우 -> 지정근무(주간/야간) 자동 반영
+          daysMap[d] = { baseType: 'rest', note: '휴' };
+          const isNight = isNightDiaCode(next) || (hr !== null && hr >= 15);
+          const shiftType = isNight ? (d === totalDays ? 'night_half' : 'night') : 'day';
+          ocrDetectedShifts[String(d)] = { type: shiftType, deduct: SHIFT_META[shiftType].deduct, dia: next };
+        } else if (orig && orig !== '휴' && orig !== '~' && next === '휴') {
+          // 원래 근무가 *휴 로 바뀐 경우 -> 휴가 자동 반영
+          daysMap[d] = ocrTokenToBaseCell(orig, isHol);
+          ocrDetectedChanges[String(d)] = { type: 'leave', orig, next: '휴', leaveKind: 'annual' };
+        } else {
+          // 일반 교번변경 (*77, *69 등): 원래 교번이 추정되면 orig에 넣고, 아니면 '기존'으로 표시
+          const origLabel = orig || '기존';
+          daysMap[d] = orig ? ocrTokenToBaseCell(orig, isHol) : ocrTokenToBaseCell(next, isHol);
+          ocrDetectedChanges[String(d)] = { type: 'swap', orig: origLabel, next };
+        }
+      }
+    }
+
     async function runOcrOnImage(dataUrl) {
       if (typeof Tesseract === 'undefined') {
         showToast('인식 엔진을 불러오지 못했습니다. 새로고침 후 다시 시도해 주세요.');
@@ -2493,19 +2671,19 @@
         const hdrText = (hdrRes && hdrRes.data && hdrRes.data.text) ? hdrRes.data.text.trim() : '';
 
         let targetYear = state.year, targetMonth = state.month, ocrMonthFound = false;
-        let ymMatch = hdrText.match(/(202[6-8])\s*년\s*(1[0-2]|[1-9])\s*월/)
-                   || hdrText.match(/(202[6-8])\S*\s+(1[0-2]|[1-9])(?:\D|$)/)
-                   || hdrText.match(/(202[6-8])\S*\s+(\d{1,2})/);
+        let ymMatch = hdrText.match(/(202[6-9]|203[0-5])\s*년\s*(1[0-2]|[1-9])\s*월/)
+                   || hdrText.match(/(202[6-9]|203[0-5])\S*\s+(1[0-2]|[1-9])(?:\D|$)/)
+                   || hdrText.match(/(202[6-9]|203[0-5])\S*\s+(\d{1,2})/);
         let rawPmStr = '';
         if (ymMatch) {
           const py = parseInt(ymMatch[1], 10);
           rawPmStr = ymMatch[2];
           let pm = parseInt(rawPmStr, 10);
           if (pm > 12) pm = parseInt(rawPmStr[0], 10);
-          if (py >= 2026 && py <= 2028) targetYear = py;
+          if (py >= 2026 && py <= 2035) targetYear = py;
           if (pm >= 1 && pm <= 12) { targetMonth = pm; ocrMonthFound = true; }
         } else {
-          const yOnly = hdrText.match(/(202[6-8])/);
+          const yOnly = hdrText.match(/(202[6-9]|203[0-5])/);
           if (yOnly) targetYear = parseInt(yOnly[1], 10);
         }
 
@@ -2573,7 +2751,7 @@
           const midIdx = (midY * W + midX) * 4;
           const isYellowToday = imgData[midIdx] > 200 && imgData[midIdx + 1] > 180 && imgData[midIdx + 2] < 95;
           const padX = isYellowToday ? Math.max(12, Math.round(cwRaw * 0.11)) : Math.max(5, Math.round(cwRaw * 0.04));
-          const cy0 = y0 + Math.round((y1 - y0) * (isYellowToday ? 0.48 : 0.40));
+          const cy0 = y0 + Math.round((y1 - y0) * (isYellowToday ? 0.44 : 0.34));
           const cy1 = y1 - (isYellowToday ? Math.max(10, Math.round((y1 - y0) * 0.055)) : 5);
           const geom = analyzeCellPixels(gray, W, x0 + padX, cy0, x1 - padX, cy1);
           if (!geom.empty) allIhs.push(geom.ihRatio);
@@ -2588,6 +2766,9 @@
         await worker.setParameters({ tessedit_pageseg_mode: '6' });
         let detectedCount = 0;
         const ocrQueue = [];
+        const ocrDetectedShifts = {};
+        const ocrDetectedChanges = {};
+        const ocrWebStarred = {};
 
         for (const info of cellInfos) {
           const { d, geom } = info;
@@ -2624,7 +2805,16 @@
           const hasValidImplicitTime = implicitTimeHr !== null && implicitTimeHr >= 0 && implicitTimeHr <= 23;
           const isHol = isHolidayOrWeekend(targetYear, targetMonth, d);
 
-          if (/휴/.test(joined)) {
+          const parsedChg = parseOcrChangeCell(joined, bottomLine, topLine, timeMatch, isHol, d, totalDays);
+          const parsedWebStar = !parsedChg ? parseOcrWebStarCell(joined, bottomLine, timeMatch) : null;
+          if (parsedChg) {
+            state.days[d] = parsedChg.baseCell;
+            if (parsedChg.shift) ocrDetectedShifts[String(d)] = parsedChg.shift;
+            if (parsedChg.change) ocrDetectedChanges[String(d)] = parsedChg.change;
+          } else if (parsedWebStar) {
+            ocrWebStarred[String(d)] = parsedWebStar;
+            state.days[d] = ocrTokenToBaseCell(parsedWebStar.next, isHol);
+          } else if (/휴/.test(joined)) {
             state.days[d] = { baseType: 'rest', note: '휴' };
           } else if (/[~∼]/.test(joined) && !timeMatch && !hasValidImplicitTime && !/\d/.test(joined)) {
             state.days[d] = { baseType: 'off', note: '~' };
@@ -2649,20 +2839,41 @@
         }
 
         if (worker) { await worker.terminate(); worker = null; }
+        resolveWebStarredCells(state.days, ocrWebStarred, ocrDetectedShifts, ocrDetectedChanges, totalDays, isHolidayOrWeekend, targetYear, targetMonth);
         const analysis = analyzeMonth();
         const rec = ensureRecord(targetYear, targetMonth);
         rec.baseRest = analysis.totalRest;
         rec.source = 'ocr';
         rec.days = JSON.parse(JSON.stringify(state.days));
+        if (!rec.shifts) rec.shifts = {};
+        if (!rec.changes) rec.changes = {};
+        let autoShiftCnt = 0, autoChgCnt = 0;
+        for (const [dKey, sh] of Object.entries(ocrDetectedShifts)) {
+          rec.shifts[dKey] = sh;
+          autoShiftCnt++;
+        }
+        for (const [dKey, ch] of Object.entries(ocrDetectedChanges)) {
+          rec.changes[dKey] = ch;
+          autoChgCnt++;
+          if (ch.type === 'cover' && isNightDiaCode(ch.next)) {
+            const nd = nextDateObj(targetYear, targetMonth, parseInt(dKey, 10));
+            const nrec = ensureRecord(nd.year, nd.month);
+            if (!nrec.changes) nrec.changes = {};
+            const nCell = (nd.year === targetYear && nd.month === targetMonth) ? state.days[nd.day] : (nrec.days ? nrec.days[nd.day] : null);
+            nrec.changes[String(nd.day)] = { type: 'cover_off', orig: getCellDisplayDia(nCell) || '근무', next: '~', fromKey: `${ymKey(targetYear, targetMonth)}-${dKey}` };
+            nrec.updatedAt = new Date().toISOString();
+          }
+        }
         rec.updatedAt = new Date().toISOString();
         saveRecords();
 
+        const extraNote = (autoShiftCnt || autoChgCnt) ? ` · 지근 ${autoShiftCnt} / 변동 ${autoChgCnt} 자동반영` : '';
         pctEl.textContent = '100%'; barEl.style.width = '100%';
-        statusText.textContent = `인식 완료 (${targetYear}년 ${targetMonth}월, ${detectedCount}칸)`;
-        document.getElementById('ocrSummaryNote').textContent = `${targetYear}.${targetMonth} 자동 저장 완료 (${detectedCount}일)`;
+        statusText.textContent = `인식 완료 (${targetYear}년 ${targetMonth}월, ${detectedCount}칸${extraNote})`;
+        document.getElementById('ocrSummaryNote').textContent = `${targetYear}.${targetMonth} 자동 저장 완료 (${detectedCount}일${extraNote})`;
         if (dataUrl) state.monthImages[ymKey(targetYear, targetMonth)] = dataUrl;
         renderAll();
-        showToast(`${targetYear}년 ${targetMonth}월 근무표 자동 저장 완료`);
+        showToast(`${targetYear}년 ${targetMonth}월 근무표 저장 완료${extraNote}`);
         setTimeout(() => progressWrap.classList.add('hidden'), 900);
       } catch (err) {
         if (worker) { try { await worker.terminate(); } catch (e) {} }
@@ -3740,6 +3951,25 @@
       deck.scrollTo({ left: deck.clientWidth * idx, behavior: instant ? 'auto' : 'smooth' });
     }
 
+    // 2025년 임금협약서 반기별 연차휴가수당 정산 기준(5월 말/11월 말)에 따른 자유연차 사용기간
+    function calcFreeAnnualExpireDate(grantDt) {
+      const y = grantDt.getFullYear(), m = grantDt.getMonth() + 1, d = grantDt.getDate();
+      if (m === 1 && d === 1) {
+        if (y >= 2025) return { date: new Date(y + 1, 4, 31), note: '5개월 연장 · 6월 수당정산' };
+        return { date: new Date(y, 11, 31), note: '당해 12.31.까지' };
+      }
+      if ((m === 1 && d >= 2) || (m >= 2 && m <= 5) || (m === 6 && d === 1)) {
+        return { date: new Date(y + 1, 4, 31), note: '익년 5.31.까지 (6월 수당정산)' };
+      }
+      if ((m === 6 && d >= 2) || (m >= 7 && m <= 11) || (m === 12 && d === 1)) {
+        if (y >= 2024) return { date: new Date(y + 1, 10, 30), note: '익년 11.30.까지 (12월 수당정산)' };
+        return { date: new Date(y + 1, 11, 31), note: '익년 12.31.까지' };
+      }
+      // 12.2. ~ 12.31. 발생
+      if (y >= 2024) return { date: new Date(y + 2, 4, 31), note: '5개월 연장 · 2년 후 5.31.까지' };
+      return { date: new Date(y + 1, 11, 31), note: '익년 12.31.까지' };
+    }
+
     function renderCareerView() {
       const hireDt = parseLocalDate(careerState.hireDate);
       const refDt = parseLocalDate(careerState.refDate) || new Date();
@@ -3852,6 +4082,7 @@
         const curAnnual = calcAnnualLeaveByYears(years);
         const curGrantDate = addYearsSafe(hireDt, years);
         const curExpireDate = addDays(nextAnniv, -1);
+        const freeExpireInfo = calcFreeAnnualExpireDate(curGrantDate);
         const promoDays = Math.min(curAnnual.total, promoTarget);
         const freeDays = Math.max(0, curAnnual.total - promoDays);
         const remPromo = Math.max(0, promoDays - used.promo);
@@ -3895,7 +4126,8 @@
                 <span class="text-2xl font-black text-emerald-700 leading-none">${remFree}</span>
                 <span class="text-xs font-bold text-emerald-900/70">/ ${freeDays}일 남음</span>
               </div>
-              <div class="text-[9px] text-emerald-900/75 mt-1 leading-tight">${fmtKoDate(curGrantDate)}~${fmtKoDate(curExpireDate)}</div>
+              <div class="text-[9px] text-emerald-900/75 mt-1 leading-tight">${fmtKoDate(curGrantDate)}~${fmtKoDate(freeExpireInfo.date)}</div>
+              <div class="text-[9px] text-emerald-700/90 font-semibold leading-tight">${freeExpireInfo.note}</div>
             </div>
             <div class="rounded-xl bg-amber-50 border-2 border-amber-300 p-2.5 flex flex-col justify-between">
               <div class="flex items-center justify-between gap-1">
