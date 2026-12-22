@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>7호선 승무 도우미 v1.33 — 지정근무 · 연간 96일 · 휴가 계산</title>
+  <title>7호선 승무 도우미 v1.34 — 지정근무 · 연간 96일 · 휴가 계산</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
@@ -85,7 +85,7 @@
         <div class="min-w-0">
           <h1 class="text-sm sm:text-base font-bold tracking-tight leading-tight flex items-center gap-1.5 truncate">
             7호선 승무 도우미
-            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md whitespace-nowrap bg-lime-500/25 text-lime-200 border border-lime-400/40">v1.33</span>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md whitespace-nowrap bg-lime-500/25 text-lime-200 border border-lime-400/40">v1.34</span>
           </h1>
           <p class="text-[10px] sm:text-xs text-slate-300 truncate">지정근무 · 연간 96일 · 청원·연차·장기재직</p>
         </div>
@@ -1877,13 +1877,22 @@
         else if (cell.baseType === 'night') baseLabel = `<span class="text-[13px] sm:text-sm font-extrabold text-indigo-700 whitespace-nowrap leading-none">${cell.note || ''}</span>`;
         else if (cell.baseType === 'day') baseLabel = `<span class="text-[13px] sm:text-sm font-extrabold text-slate-900 whitespace-nowrap leading-none">${cell.note || ''}</span>`;
 
+        if (change && change.type === 'swap' && change.next) {
+          const nextIsNight = isNightDiaCode(change.next);
+          const nextIsStandby = /^대/.test(String(change.next));
+          const swapColor = nextIsStandby ? 'text-amber-800' : (nextIsNight ? 'text-indigo-700' : 'text-slate-900');
+          baseLabel = `<span class="text-[13px] sm:text-sm font-black ${swapColor} whitespace-nowrap leading-none">*${change.next}</span>`;
+        }
+
         let shiftPill = '';
         if (change && CHANGE_META[change.type]) {
           const cm = CHANGE_META[change.type];
           const lk = (change.type === 'leave' && change.leaveKind && LEAVE_KIND_META[change.leaveKind]) ? LEAVE_KIND_META[change.leaveKind] : null;
           const pillCls = lk ? lk.pillClass : cm.pillClass;
           const dInfoCal = lk ? calcLeaveDeductInfo(state.year, state.month, d, change.leaveKind) : null;
-          const compactArrow = lk ? (dInfoCal && dInfoCal.days === 2 ? `${lk.short}-2` : lk.short) : ((change.type === 'swap' || change.type === 'cover') ? `${cm.short} ${change.next}` : cm.short);
+          const compactArrow = lk
+            ? (dInfoCal && dInfoCal.days === 2 ? `${lk.short}-2` : lk.short)
+            : (change.type === 'swap' ? `변 *${change.next}` : (change.type === 'cover' ? `${cm.short} ${change.next}` : cm.short));
           shiftPill = `<span class="w-full text-center text-[9px] font-bold px-0.5 py-0.5 rounded ${pillCls} leading-none whitespace-nowrap truncate">${compactArrow}</span>`;
         } else if (shift && SHIFT_META[shift.type]) {
           const meta = SHIFT_META[shift.type];
@@ -2528,8 +2537,8 @@
       const hasLeaveKw = /휴가|연차|촉진|대체|학습|만근|돌봄|병가|장기/.test(joined);
       const hasSwapKw = /교번|변경|교대/.test(joined);
 
-      const cleanBottom = (bottomLine || '').replace(/\(?\d{1,2}\s*[:;.,]\s*\d{2}\)?/g, ' ').trim();
-      const cleanAll = (joined || '').replace(/\(?\d{1,2}\s*[:;.,]\s*\d{2}\)?/g, ' ').trim();
+      const cleanBottom = (bottomLine || '').replace(/[<(]?\d{1,2}\s*[:;.,°oO]\s*\d{2}[>)]?/g, ' ').replace(/[<(]\s*확인\s*[>)]/g, ' ').trim();
+      const cleanAll = (joined || '').replace(/[<(]?\d{1,2}\s*[:;.,°oO]\s*\d{2}[>)]?/g, ' ').replace(/[<(]\s*확인\s*[>)]/g, ' ').trim();
 
       const arrowRe = /(휴|~|∼|[대데다태더]\s*\d{1,2}|\d{1,2})\s*(?:→|->|=>|⇒|➔|➡|›|>|―|—|-)\s*(휴|~|∼|[대데다태더]\s*\d{1,2}|\d{1,2})/;
       let m = cleanBottom.match(arrowRe) || cleanAll.match(arrowRe);
@@ -2577,11 +2586,16 @@
     }
 
     // 웹버전(seoulmetroline7.co) 교번변경 별표(*77, *69, *1, *대2, *휴 등) 파싱
-    function parseOcrWebStarCell(joined, bottomLine, timeMatch) {
-      const cleanBottom = (bottomLine || '').replace(/[<(]?\d{1,2}\s*[:;.,]\s*\d{2}[>)]?/g, ' ').replace(/[<(]\s*확인\s*[>)]/g, ' ').trim();
-      const cleanAll = (joined || '').replace(/[<(]?\d{1,2}\s*[:;.,]\s*\d{2}[>)]?/g, ' ').replace(/[<(]\s*확인\s*[>)]/g, ' ').trim();
-      const starRe = /[*∗＊※×•·'‘’]\s*(휴|~|∼|[대데다태더]\s*\d{1,2}|\d{1,2})/;
-      const m = cleanBottom.match(starRe) || cleanAll.match(starRe);
+    function parseOcrWebStarCell(joined, bottomLine, timeMatch, isWebLayout) {
+      const stripTime = (s) => (s || '').replace(/[<(]?\d{1,2}\s*[:;.,°oO]\s*\d{2}[>)]?/g, ' ').replace(/[<(]\s*확인\s*[>)]/g, ' ').trim();
+      const cleanBottom = stripTime(bottomLine);
+      const cleanAll = stripTime(joined);
+      const starRe = /[*∗＊※×•·'‘’+^]\s*(휴|~|∼|[대데다태더]\s*\d{1,2}|\d{1,2})/;
+      const webMisreadStarRe = /(?:^|\s)[a-zA-Z]\s*([대데다태더]\s*\d{1,2}|\d{1,2})(?:\s|$)/;
+      let m = cleanBottom.match(starRe) || cleanAll.match(starRe);
+      if (!m && isWebLayout) {
+        m = cleanBottom.match(webMisreadStarRe) || cleanAll.match(webMisreadStarRe);
+      }
       if (!m) return null;
       const next = normalizeOcrDiaToken(m[1]);
       if (!next) return null;
@@ -2837,7 +2851,7 @@
           const isHol = isHolidayOrWeekend(targetYear, targetMonth, d);
 
           const parsedChg = parseOcrChangeCell(joined, bottomLine, topLine, timeMatch, isHol, d, totalDays);
-          const parsedWebStar = !parsedChg ? parseOcrWebStarCell(joined, bottomLine, timeMatch) : null;
+          const parsedWebStar = !parsedChg ? parseOcrWebStarCell(joined, bottomLine, timeMatch, isWebLayout) : null;
           if (parsedChg) {
             state.days[d] = parsedChg.baseCell;
             if (parsedChg.shift) ocrDetectedShifts[String(d)] = parsedChg.shift;
@@ -2853,8 +2867,38 @@
             state.days[d] = { baseType: 'standby', note: standbyMatch ? `대${standbyMatch[1]}` : '대기' };
           } else if (timeMatch || hasValidImplicitTime) {
             const hr = timeMatch ? parseInt(timeMatch[1], 10) : implicitTimeHr;
-            const diaM = bottomLine.match(/\b(\d{1,2})\b/);
-            state.days[d] = { baseType: hr >= 15 ? 'night' : 'day', note: diaM ? diaM[1] : (timeMatch ? `${timeMatch[1]}:${timeMatch[2]}` : topDigits) };
+            const noTimeBottom = bottomLine.replace(/[<(]?\d{1,2}\s*[:;.,°oO]\s*\d{2}[>)]?/g, ' ').trim();
+            const noTimeJoined = joined.replace(/[<(]?\d{1,2}\s*[:;.,°oO]\s*\d{2}[>)]?/g, ' ').trim();
+            let diaM = noTimeBottom.match(/\b(\d{1,2})\b/) || noTimeJoined.match(/\b(\d{1,2})\b/);
+            let retryStar = null;
+
+            // If dia is missing after stripping clock time, re-OCR only the bottom dia band (excludes <HH:MM> completely)
+            if (!diaM) {
+              const botY0 = cy0 + Math.round((cy1 - cy0) * 0.45);
+              if (cy1 - botY0 >= 10) {
+                const botGeom = analyzeCellPixels(gray, W, cx0, botY0, cx1, cy1);
+                if (!botGeom.empty) {
+                  const botCanvas = buildHighContrastCrop(gray, W, cx0, botY0, cx1, cy1, botGeom.bg, 3, 16);
+                  await worker.setParameters({ tessedit_pageseg_mode: '7' });
+                  const botRes = await worker.recognize(botCanvas);
+                  await worker.setParameters({ tessedit_pageseg_mode: '6' });
+                  const botTxt = (botRes && botRes.data && botRes.data.text) ? botRes.data.text.trim() : '';
+                  retryStar = parseOcrWebStarCell(botTxt, botTxt, timeMatch, isWebLayout);
+                  if (!retryStar) {
+                    const cleanBot = botTxt.replace(/[<(]?\d{1,2}\s*[:;.,°oO]\s*\d{2}[>)]?/g, ' ').trim();
+                    diaM = cleanBot.match(/\b(\d{1,2})\b/) || cleanBot.match(/(\d{1,2})/);
+                  }
+                }
+              }
+            }
+
+            if (retryStar) {
+              ocrWebStarred[String(d)] = retryStar;
+              state.days[d] = ocrTokenToBaseCell(retryStar.next, isHol);
+            } else {
+              // NEVER put clock time (e.g. 20:27) into calendar dia note!
+              state.days[d] = { baseType: hr >= 15 ? 'night' : 'day', note: diaM ? String(parseInt(diaM[1], 10)) : '' };
+            }
           } else if (/확인/.test(joined) || (isTwoLineApp && isHol && !timeMatch && !hasValidImplicitTime && topDigits.length <= 1 && /[(\[<].+[)\]>]/.test(topLine))) {
             const pureNumM = bottomLine.match(/^\D{0,1}(\d{1,2})\D{0,1}$/) || bottomLine.match(/\b(\d{1,2})\b/) || joined.match(/\b(\d{1,2})\b/);
             if (isHol && pureNumM && !/[가-힣]/.test(bottomLine)) {
@@ -2871,6 +2915,20 @@
 
         if (worker) { await worker.terminate(); worker = null; }
         resolveWebStarredCells(state.days, ocrWebStarred, ocrDetectedShifts, ocrDetectedChanges, totalDays, isHolidayOrWeekend, targetYear, targetMonth);
+        // Fill any missing dia note on normal work cells using matched cycle (never leaving blank or time)
+        {
+          const starEx = new Set(Object.keys(ocrWebStarred).map(k => parseInt(k, 10)));
+          const cycMatch = inferCycleForMonthDays(state.days, starEx, totalDays);
+          if (cycMatch) {
+            for (let d = 1; d <= totalDays; d++) {
+              const c = state.days[d];
+              if (c && (c.baseType === 'day' || c.baseType === 'night') && !c.note) {
+                const inf = cycMatch.arr[(cycMatch.off + d - 1) % cycMatch.arr.length];
+                if (inf && inf !== '휴' && inf !== '~') c.note = inf;
+              }
+            }
+          }
+        }
         const analysis = analyzeMonth();
         const rec = ensureRecord(targetYear, targetMonth);
         rec.baseRest = analysis.totalRest;
