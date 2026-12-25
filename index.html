@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>7호선 승무 도우미 v1.43 — 지정근무 · 연간 96일 · 야간·수당 · 휴가 계산</title>
+  <title>7호선 승무 도우미 v1.44 — 지정근무 · 연간 96일 · 야간·수당 · 휴가 계산</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
@@ -85,7 +85,7 @@
         <div class="min-w-0">
           <h1 class="text-sm sm:text-base font-bold tracking-tight leading-tight flex items-center gap-1.5 truncate">
             7호선 승무 도우미
-            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md whitespace-nowrap bg-lime-500/25 text-lime-200 border border-lime-400/40">v1.43</span>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md whitespace-nowrap bg-lime-500/25 text-lime-200 border border-lime-400/40">v1.44</span>
           </h1>
           <p class="text-[10px] sm:text-xs text-slate-300 truncate">지정근무 · 연간 96일 · 야간·수당 · 휴가</p>
         </div>
@@ -330,6 +330,9 @@
                 <button type="button" data-leave-kind="study" class="py-1.5 px-1 rounded-md text-[11px] font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-900 border border-indigo-200 whitespace-nowrap">학습</button>
                 <button type="button" data-leave-kind="perfect" class="py-1.5 px-1 rounded-md text-[11px] font-bold bg-lime-50 hover:bg-lime-100 text-lime-900 border border-lime-200 whitespace-nowrap">만근</button>
                 <button type="button" data-leave-kind="childcare" class="py-1.5 px-1 rounded-md text-[11px] font-bold bg-pink-50 hover:bg-pink-100 text-pink-900 border border-pink-200 whitespace-nowrap">자녀돌봄</button>
+              </div>
+              <div class="grid grid-cols-2 gap-1">
+                <button type="button" data-leave-kind="petition" class="py-1.5 px-1 rounded-md text-[11px] font-bold bg-cyan-50 hover:bg-cyan-100 text-cyan-900 border border-cyan-200 whitespace-nowrap">청원휴가</button>
                 <button type="button" data-leave-kind="longservice" class="py-1.5 px-1 rounded-md text-[11px] font-bold bg-teal-50 hover:bg-teal-100 text-teal-900 border border-teal-200 whitespace-nowrap">장기재직</button>
                 <button type="button" data-leave-kind="sick" class="py-1.5 px-1 rounded-md text-[11px] font-bold bg-rose-50 hover:bg-rose-100 text-rose-900 border border-rose-200 whitespace-nowrap">사상병가</button>
                 <button type="button" data-leave-kind="comp" class="py-1.5 px-1 rounded-md text-[11px] font-bold bg-purple-50 hover:bg-purple-100 text-purple-900 border border-purple-200 whitespace-nowrap">공상병가</button>
@@ -1531,7 +1534,8 @@
       childcare: { label: '자녀돌봄', short: '돌봄', pillClass: 'bg-pink-600 text-white', badgeClass: 'bg-pink-50 text-pink-900 border-pink-300' },
       sick: { label: '사상병가', short: '사상', pillClass: 'bg-rose-600 text-white', badgeClass: 'bg-rose-50 text-rose-900 border-rose-300' },
       comp: { label: '공상병가', short: '공상', pillClass: 'bg-purple-600 text-white', badgeClass: 'bg-purple-50 text-purple-900 border-purple-300' },
-      longservice: { label: '장기재직', short: '장기', pillClass: 'bg-teal-700 text-white', badgeClass: 'bg-teal-50 text-teal-900 border-teal-300' }
+      longservice: { label: '장기재직', short: '장기', pillClass: 'bg-teal-700 text-white', badgeClass: 'bg-teal-50 text-teal-900 border-teal-300' },
+      petition: { label: '청원휴가', short: '청원', pillClass: 'bg-cyan-700 text-white', badgeClass: 'bg-cyan-50 text-cyan-900 border-cyan-300' }
     };
 
     function isNightCellOrCode(cell, origCode) {
@@ -1561,6 +1565,9 @@
       const cell = getRecordDayCell(year, month, day);
       const ch = getRecordDayChange(year, month, day);
       const isNight = isNightCellOrCode(cell, ch ? ch.orig : '');
+      if (leaveKind === 'petition') {
+        return { days: 1, isNight, reason: '청원휴가 (연차 미차감)' };
+      }
       if (!isNight) return { days: 1, isNight: false, reason: '' };
 
       if (leaveKind === 'annual' || leaveKind === 'promo') {
@@ -1609,7 +1616,7 @@
     }
 
     function getYearLeaveUsage(year) {
-      const counts = { annual: 0, promo: 0, sub: 0, study: 0, perfect: 0, childcare: 0, sick: 0, comp: 0, longservice: 0, other: 0 };
+      const counts = { annual: 0, promo: 0, sub: 0, study: 0, perfect: 0, childcare: 0, sick: 0, comp: 0, longservice: 0, petition: 0, other: 0 };
       const prefix = `${year}-`;
       for (const [k, rec] of Object.entries(state.records || {})) {
         if (!k.startsWith(prefix) || !rec || !rec.changes) continue;
@@ -2723,7 +2730,7 @@
     function parseOcrChangeCell(joined, bottomLine, topLine, timeMatch, isHol, day, totalDays) {
       const hasCoverKw = /충당/.test(joined);
       const hasOfficialKw = /공가/.test(joined);
-      const hasLeaveKw = /휴가|연차|촉진|대체|학습|만근|돌봄|병가|장기/.test(joined);
+      const hasLeaveKw = /휴가|연차|촉진|대체|학습|만근|돌봄|병가|장기|청원/.test(joined);
       const hasSwapKw = /교번|변경|교대/.test(joined);
 
       const stripMeta = (s) => (s || '')
@@ -2770,6 +2777,7 @@
         else if (/공상/.test(joined)) leaveKind = 'comp';
         else if (/병가|사상/.test(joined)) leaveKind = 'sick';
         else if (/장기/.test(joined)) leaveKind = 'longservice';
+        else if (/청원/.test(joined)) leaveKind = 'petition';
         return { baseCell, change: { type: 'leave', orig, next: '휴', leaveKind } };
       }
       if (orig === '휴' && next !== '휴' && next !== '~') {
@@ -5533,7 +5541,7 @@
     })();
   
     // =========================================================================
-    // OFFICIAL LINE 7 DIA TIME TABLE & NIGHT / ALLOWANCE ENGINE (v1.43)
+    // OFFICIAL LINE 7 DIA TIME TABLE & NIGHT / ALLOWANCE ENGINE (v1.44)
     // Source: Official 2024.08.05(평일/평평), 2024.05.01(평휴/휴평/휴휴) & 휴일 주간 PDFs
     // Format: [계(H:MM:SS), 심야(H:MM:SS|''), 출근(H:MM:SS)]
     // =========================================================================
