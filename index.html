@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>올리가 챙겨줄게(7호선) v1.51 — 지정근무 · 연간 96일 · 야간·수당 · 휴가 계산</title>
+  <title>올리가 챙겨줄게(7호선) v1.52 — 지정근무 · 연간 96일 · 야간·수당 · 휴가 계산</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
@@ -85,7 +85,7 @@
         <div class="min-w-0">
           <h1 class="text-[13px] sm:text-base font-bold tracking-tight leading-tight flex items-center gap-1 truncate">
             <span class="truncate">올리가 챙겨줄게(7호선)</span>
-            <span class="text-[9px] sm:text-[10px] font-bold px-1.5 py-0.5 rounded-md whitespace-nowrap bg-lime-500/25 text-lime-200 border border-lime-400/40 shrink-0">v1.51</span>
+            <span class="text-[9px] sm:text-[10px] font-bold px-1.5 py-0.5 rounded-md whitespace-nowrap bg-lime-500/25 text-lime-200 border border-lime-400/40 shrink-0">v1.52</span>
           </h1>
           <p class="text-[10px] sm:text-xs text-slate-300 truncate">지정근무 · 연간 96일 · 야간·수당 · 휴가</p>
         </div>
@@ -540,7 +540,7 @@
     </div>
 
     <!-- ===================== VIEW 3: LEAVE HUB (청원휴가 + 연차·장기재직) ===================== -->
-    <!-- ===================== VIEW 3: NIGHT HOURS & ALLOWANCE CALCULATOR (v1.51) ===================== -->
+    <!-- ===================== VIEW 3: NIGHT HOURS & ALLOWANCE CALCULATOR (v1.52) ===================== -->
     <div id="viewAllowance" class="hidden space-y-2.5">
       <details class="bg-violet-50/70 rounded-xl border border-violet-200/80 px-3 py-2 text-[11px] text-slate-700">
         <summary class="cursor-pointer font-extrabold text-violet-900 flex items-center justify-between list-none">
@@ -711,19 +711,19 @@
               <div>
                 <label for="alUnionRate" class="block text-[9px] font-bold text-slate-500 mb-0.5">노조회비</label>
                 <select id="alUnionRate" class="w-full px-1.5 py-1.5 rounded-lg border border-slate-200 bg-white text-[11px] font-bold text-slate-800">
-                  <option value="0.006" selected>일반 0.6%</option>
-                  <option value="0.01">케어+ 1.0%</option>
+                  <option value="0.006" selected>기본 0.6%</option>
+                  <option value="0.01">올바른케어+ 1.0%</option>
                   <option value="0">미가입 0%</option>
                 </select>
               </div>
               <div>
-                <label for="alTaxFamily" class="block text-[9px] font-bold text-slate-500 mb-0.5">세금 부양(본인포함)</label>
+                <label for="alTaxFamily" class="block text-[9px] font-bold text-slate-500 mb-0.5">세액공제 부양가족</label>
                 <select id="alTaxFamily" class="w-full px-1.5 py-1.5 rounded-lg border border-slate-200 bg-white text-[11px] font-bold text-slate-800">
-                  <option value="1" selected>1인 (본인만)</option>
-                  <option value="2">2인</option>
-                  <option value="3">3인</option>
-                  <option value="4">4인</option>
-                  <option value="5">5인 이상</option>
+                  <option value="1" selected>1명 (본인만)</option>
+                  <option value="2">2명</option>
+                  <option value="3">3명</option>
+                  <option value="4">4명</option>
+                  <option value="5">5명 이상</option>
                 </select>
               </div>
               <div>
@@ -737,6 +737,7 @@
                 </select>
               </div>
             </div>
+            <p class="text-[10px] text-slate-500 leading-snug">※ 노조회비는 <b>기본 0.6%</b>이며, <b>올바른케어+ 가입 시 +0.4% 추가(총 1.0%)</b>됩니다.</p>
           </div>
 
           <!-- 명세서 국민연금 · 건강보험 고정액 (한 번 입력 시 계속 유지) -->
@@ -6798,7 +6799,7 @@
           </div>
           ${(() => {
             const uRate = unionEl ? parseFloat(unionEl.value) : 0.006;
-            const uLabel = uRate === 0.01 ? '올바른케어+ 1.0%' : (uRate === 0 ? '미가입' : '일반 0.6%');
+            const uLabel = uRate === 0.01 ? '기본 0.6% + 올바른케어 0.4% = 1.0%' : (uRate === 0 ? '미가입' : '기본 0.6% · 올바른케어+ 시 +0.4%');
             const tFam = taxFamEl ? parseInt(taxFamEl.value, 10) : 1;
             const c820 = child820El ? parseInt(child820El.value, 10) : 0;
             const fPen = parseWageNumber(fixPenEl ? fixPenEl.value : '');
@@ -6848,8 +6849,7 @@
           fixedHealth: fixHlthEl ? String(parseWageNumber(fixHlthEl.value) || '') : ''
         });
         if (lastAllowanceStats) renderAllowancePayOnly(lastAllowanceStats);
-        window.__refreshPaySummarySheet = renderPaySummarySheet;
-      renderPaySummarySheet();
+        renderPaySummarySheet(lastAllowanceStats);
       };
 
       const recalcFromInputs = (overwriteBaseFromTable) => {
@@ -6868,7 +6868,8 @@
       };
 
       if (famBadgeEl) famBadgeEl.textContent = `${getFamObj().total.toLocaleString('ko-KR')}원`;
-      renderPaySummarySheet();
+      window.__refreshPaySummarySheet = renderPaySummarySheet;
+      renderPaySummarySheet(lastAllowanceStats);
 
       if (gradeSel) gradeSel.addEventListener('change', () => recalcFromInputs(true));
       if (stepSel) stepSel.addEventListener('change', () => recalcFromInputs(true));
