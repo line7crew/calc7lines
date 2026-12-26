@@ -1249,6 +1249,24 @@
     </div>
   </main>
 
+  <!-- Full Reset Confirmation Modal -->
+  <div id="resetAllModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-slate-200 space-y-3.5">
+      <div class="flex items-center gap-2">
+        <span class="w-8 h-8 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center text-sm font-black shrink-0">!</span>
+        <h3 class="text-base font-extrabold text-slate-900">전체 초기화할까요?</h3>
+      </div>
+      <p class="text-xs text-slate-600 leading-relaxed">
+        <b>지정근무 · 연간 96일 · 야간·수당(급여 설정) · 휴가 계산(입사일·학습휴가)</b> 등 모든 탭에 저장된 기록과 사진이 한꺼번에 삭제되고 처음 상태로 돌아갑니다.
+      </p>
+      <p class="text-[11px] font-bold text-rose-600">※ 삭제된 기록은 되돌릴 수 없습니다.</p>
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button id="btnResetCancel" type="button" class="py-2.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">취소</button>
+        <button id="btnResetConfirm" type="button" class="py-2.5 rounded-xl text-xs font-extrabold bg-rose-600 hover:bg-rose-500 text-white shadow-sm transition">전체 초기화</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Auto-Fill 114-Day Cycle Modal -->
   <div id="autoFillModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div id="autoFillSheet" class="w-full sm:max-w-md bg-white rounded-t-2xl sm:rounded-2xl shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto">
@@ -3526,13 +3544,42 @@
       document.getElementById('tabAnnual').addEventListener('click', () => switchTab('annual'));
       document.getElementById('btnJumpAnnual').addEventListener('click', () => switchTab('annual'));
 
+      const resetAllModal = document.getElementById('resetAllModal');
+      const closeResetModal = () => { if (resetAllModal) resetAllModal.classList.add('hidden'); };
       document.getElementById('btnReset').addEventListener('click', () => {
+        if (resetAllModal) resetAllModal.classList.remove('hidden');
+      });
+      const btnResetCancel = document.getElementById('btnResetCancel');
+      if (btnResetCancel) btnResetCancel.addEventListener('click', closeResetModal);
+      if (resetAllModal) resetAllModal.addEventListener('click', e => { if (e.target === resetAllModal) closeResetModal(); });
+      const btnResetConfirm = document.getElementById('btnResetConfirm');
+      if (btnResetConfirm) btnResetConfirm.addEventListener('click', () => {
+        closeResetModal();
+        try {
+          [
+            STORAGE_KEY,
+            CAREER_STORAGE_KEY,
+            AUTOFILL_CFG_KEY,
+            WAGE_CFG_KEY,
+            STUDY_PROFILE_KEY,
+            STUDY_USED_KEY
+          ].forEach(k => { try { localStorage.removeItem(k); } catch (_) {} });
+        } catch (_) {}
+        state.records = {};
+        state.days = {};
+        state.selectedDay = null;
         state.uploadedImageDataUrl = null;
         state.monthImages = {};
-        document.getElementById('fileInput').value = '';
-        document.getElementById('previewContainer').classList.add('hidden');
-        document.getElementById('btnTogglePreview').classList.add('hidden');
-        showToast('올린 사진만 지웠습니다. 저장된 기록은 유지됩니다.');
+        const fi = document.getElementById('fileInput');
+        if (fi) fi.value = '';
+        const pc = document.getElementById('previewContainer');
+        if (pc) pc.classList.add('hidden');
+        const btp = document.getElementById('btnTogglePreview');
+        if (btp) btp.classList.add('hidden');
+        loadMonthIntoState(state.year, state.month);
+        if (typeof renderAll === 'function') renderAll();
+        showToast('모든 탭의 기록을 전체 초기화했습니다.');
+        setTimeout(() => { try { window.location.reload(); } catch (_) {} }, 250);
       });
 
       document.getElementById('selectYear').addEventListener('change', e => {
