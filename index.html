@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>올리가 챙겨줄게(7호선) v1.46 — 지정근무 · 연간 96일 · 야간·수당 · 휴가 계산</title>
+  <title>올리가 챙겨줄게(7호선) v1.47 — 지정근무 · 연간 96일 · 야간·수당 · 휴가 계산</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
@@ -85,7 +85,7 @@
         <div class="min-w-0">
           <h1 class="text-[13px] sm:text-base font-bold tracking-tight leading-tight flex items-center gap-1 truncate">
             <span class="truncate">올리가 챙겨줄게(7호선)</span>
-            <span class="text-[9px] sm:text-[10px] font-bold px-1.5 py-0.5 rounded-md whitespace-nowrap bg-lime-500/25 text-lime-200 border border-lime-400/40 shrink-0">v1.46</span>
+            <span class="text-[9px] sm:text-[10px] font-bold px-1.5 py-0.5 rounded-md whitespace-nowrap bg-lime-500/25 text-lime-200 border border-lime-400/40 shrink-0">v1.47</span>
           </h1>
           <p class="text-[10px] sm:text-xs text-slate-300 truncate">지정근무 · 연간 96일 · 야간·수당 · 휴가</p>
         </div>
@@ -118,6 +118,17 @@
 
     <!-- ===================== VIEW 1: MONTHLY CALC & DESIGNATED SHIFT INPUT ===================== -->
     <div id="viewCalc" class="space-y-2.5">
+      <details class="bg-indigo-50/70 rounded-xl border border-indigo-200/80 px-3 py-2 text-[11px] text-slate-700">
+        <summary class="cursor-pointer font-extrabold text-indigo-900 flex items-center justify-between list-none">
+          <span>📖 지정근무 탭 사용법</span>
+          <span class="text-[10px] font-bold text-indigo-600">눌러서 보기 ▾</span>
+        </summary>
+        <ul class="mt-2 space-y-1 text-[11px] leading-relaxed text-slate-700 list-disc pl-4">
+          <li><b>근무표 등록</b>: <b>사진 올리기</b>로 월간 근무표를 자동 인식하거나, <b>자동 채우기</b>로 114일 순환표를 한 번에 채울 수 있습니다.</li>
+          <li><b>지정근무(지근) 저장</b>: 달력에서 휴무·운휴 날짜를 눌러 <b>주간(-1) / 야간(-2) / 월경계(-1)</b>를 저장하세요.</li>
+          <li><b>근무 변경·대기·휴가</b>: 날짜를 눌러 <b>교번변경</b>(실제 뛴 다이아 입력), <b>충당</b>(휴무 출근), <b>대기완료</b>(미투입 시 야간 4h 자동 반영), <b>휴가·공가</b>를 기록하면 수당·휴가 탭에 자동 연동됩니다.</li>
+        </ul>
+      </details>
       <!-- 1. Compact Image Upload & OCR -->
       <section class="bg-white rounded-2xl p-2.5 sm:p-3 border border-slate-200 shadow-sm space-y-2">
         <div class="flex flex-wrap items-center justify-between gap-1.5">
@@ -311,19 +322,18 @@
               <button id="btnChgStandby" type="button" class="py-1.5 px-1 rounded-lg text-[11px] font-bold bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm transition whitespace-nowrap">대기완료</button>
               <button id="btnChgLeave" type="button" class="py-1.5 px-1 rounded-lg text-[11px] font-bold bg-teal-600 hover:bg-teal-500 text-white shadow-sm transition whitespace-nowrap">휴가·공가</button>
             </div>
-            <div id="standbyEditor" class="hidden bg-white rounded-lg border border-indigo-200 p-2 space-y-1.5">
+            <div id="standbyEditor" class="hidden bg-white rounded-lg border border-indigo-200 p-2.5 space-y-2">
               <div class="flex items-center justify-between text-[10px]">
-                <span class="font-extrabold text-indigo-800">사업소 대기 완료 (미투입 심야시간 반영)</span>
+                <span id="standbyConfirmTitle" class="font-extrabold text-indigo-800">미투입 대기 완료</span>
                 <button id="btnCloseStandbyEd" type="button" class="text-slate-400 hover:text-slate-700 font-bold">닫기</button>
               </div>
-              <div class="flex items-center gap-1.5">
-                <span class="text-[11px] font-bold text-slate-600 shrink-0">심야(h)</span>
-                <input id="standbyNightInput" type="number" step="0.01" min="0" max="12" value="4.00" class="w-20 rounded-md border border-slate-300 px-2 py-1 text-xs font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                <button id="btnStandbyPreset4" type="button" class="px-2 py-1 rounded-md text-[10px] font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 shrink-0">야간 4h</button>
-                <button id="btnStandbyPreset0" type="button" class="px-2 py-1 rounded-md text-[10px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 shrink-0">주간 0h</button>
-                <button id="btnStandbySave" type="button" class="ml-auto px-2.5 py-1 rounded-md text-[11px] font-extrabold bg-indigo-600 hover:bg-indigo-500 text-white shrink-0">저장</button>
+              <p id="standbyConfirmMsg" class="text-xs font-extrabold text-slate-800 leading-snug"></p>
+              <p id="standbyConfirmSub" class="text-[11px] text-indigo-700 font-bold leading-snug"></p>
+              <div class="flex items-center gap-1.5 pt-0.5">
+                <button id="btnStandbySave" type="button" class="flex-1 py-1.5 px-2.5 rounded-md text-[11px] font-extrabold bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm transition">완료 확인</button>
+                <button id="btnStandbyCancel" type="button" class="px-3 py-1.5 rounded-md text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">취소</button>
               </div>
-              <p class="text-[10px] text-slate-500">교번을 받아 투입(팔림)된 경우에는 <b>교번변경</b>으로 실제 다이아 번호를 입력하세요.</p>
+              <p class="text-[10px] text-slate-500">교번을 받아 투입(팔림)된 경우에는 <b>교번변경</b>으로 실제 다이아를 입력하세요.</p>
             </div>
             <div id="chgDiaEditor" class="hidden items-center gap-1.5 bg-white rounded-lg border border-slate-200 p-1.5">
               <span id="chgEditorLabel" class="text-[10px] font-extrabold text-slate-700 shrink-0">교번변경</span>
@@ -349,9 +359,8 @@
                 <button type="button" data-leave-kind="petition" class="py-1.5 px-1 rounded-md text-[11px] font-bold bg-cyan-50 hover:bg-cyan-100 text-cyan-900 border border-cyan-200 whitespace-nowrap">청원휴가</button>
                 <button type="button" data-leave-kind="longservice" class="py-1.5 px-1 rounded-md text-[11px] font-bold bg-teal-50 hover:bg-teal-100 text-teal-900 border border-teal-200 whitespace-nowrap">장기재직</button>
               </div>
-              <div class="grid grid-cols-3 gap-1">
+              <div class="grid grid-cols-2 gap-1">
                 <button type="button" data-leave-kind="sick" class="py-1.5 px-1 rounded-md text-[11px] font-bold bg-rose-50 hover:bg-rose-100 text-rose-900 border border-rose-200 whitespace-nowrap">사상병가</button>
-                <button type="button" data-leave-kind="comp" class="py-1.5 px-1 rounded-md text-[11px] font-bold bg-purple-50 hover:bg-purple-100 text-purple-900 border border-purple-200 whitespace-nowrap">공상병가</button>
                 <button id="btnChgOfficial" type="button" class="py-1.5 px-1 rounded-md text-[11px] font-extrabold bg-violet-600 hover:bg-violet-500 text-white shadow-sm whitespace-nowrap">공가</button>
               </div>
             </div>
@@ -418,6 +427,17 @@
 
     <!-- ===================== VIEW 2: ANNUAL 96-DAY TRACKER (QUARTERLY HORIZONTAL SWIPE) ===================== -->
     <div id="viewAnnual" class="hidden space-y-2.5">
+      <details class="bg-emerald-50/70 rounded-xl border border-emerald-200/80 px-3 py-2 text-[11px] text-slate-700">
+        <summary class="cursor-pointer font-extrabold text-emerald-900 flex items-center justify-between list-none">
+          <span>📖 연간 96일 탭 사용법</span>
+          <span class="text-[10px] font-bold text-emerald-600">눌러서 보기 ▾</span>
+        </summary>
+        <ul class="mt-2 space-y-1 text-[11px] leading-relaxed text-slate-700 list-disc pl-4">
+          <li><b>월 8일 × 12개월 = 96일</b> 기준으로 올해 누적 휴무일과 지정근무 횟수를 자동 집계합니다.</li>
+          <li>아직 지나지 않은 달은 <b>114일 순환 자동 채우기</b>를 눌러 기준 날짜와 내 다이아만 입력하면 연말까지 휴무·운휴·지근 횟수를 미리 예측할 수 있습니다.</li>
+          <li>월별 카드를 누르면 해당 월의 <b>지정근무 달력</b>으로 바로 이동해 수정할 수 있습니다.</li>
+        </ul>
+      </details>
       <!-- Compact Annual KPI & Progress Card -->
       <section class="bg-white rounded-2xl p-3 border border-slate-200 shadow-sm space-y-2.5">
         <div class="flex items-center justify-between gap-2">
@@ -520,8 +540,19 @@
     </div>
 
     <!-- ===================== VIEW 3: LEAVE HUB (청원휴가 + 연차·장기재직) ===================== -->
-    <!-- ===================== VIEW 3: NIGHT HOURS & ALLOWANCE CALCULATOR (v1.46) ===================== -->
+    <!-- ===================== VIEW 3: NIGHT HOURS & ALLOWANCE CALCULATOR (v1.47) ===================== -->
     <div id="viewAllowance" class="hidden space-y-2.5">
+      <details class="bg-violet-50/70 rounded-xl border border-violet-200/80 px-3 py-2 text-[11px] text-slate-700">
+        <summary class="cursor-pointer font-extrabold text-violet-900 flex items-center justify-between list-none">
+          <span>📖 야간·수당 탭 사용법</span>
+          <span class="text-[10px] font-bold text-violet-600">눌러서 보기 ▾</span>
+        </summary>
+        <ul class="mt-2 space-y-1 text-[11px] leading-relaxed text-slate-700 list-disc pl-4">
+          <li><b>익월 20일 정산</b>: 선택한 달의 야간·휴일충당 실적이 다음 달 20일 급여에 자동 반영됩니다.</li>
+          <li><b>급여 입력</b>: <b>직급·호봉·내 기본급</b>과 <b>가족수당</b>만 입력하면 고정수당·통상임금(자체평가급 75% 월할 포함)이 자동 계산됩니다. (시간외·평균 공제액은 필요 시 펼쳐서 입력)</li>
+          <li><b>예상 월급·수당</b>: 세전 예상 월급과 항목별 내역을 한눈에 확인하고, 아래 일별 목록에서 미투입 대기완료나 예외 심야시간도 바로 수정할 수 있습니다.</li>
+        </ul>
+      </details>
       <!-- Compact Month Selector + Next Payday Pill (Zero Mobile Overflow) -->
       <section class="bg-white rounded-2xl px-2.5 py-2 border border-slate-200 shadow-sm flex items-center justify-between gap-1.5">
         <div class="flex items-center gap-1 min-w-0">
@@ -768,6 +799,17 @@
     </div>
 
     <div id="viewLeave" class="hidden space-y-2.5">
+      <details class="bg-teal-50/70 rounded-xl border border-teal-200/80 px-3 py-2 text-[11px] text-slate-700">
+        <summary class="cursor-pointer font-extrabold text-teal-900 flex items-center justify-between list-none">
+          <span>📖 휴가 계산 탭 사용법</span>
+          <span class="text-[10px] font-bold text-teal-600">눌러서 보기 ▾</span>
+        </summary>
+        <ul class="mt-2 space-y-1 text-[11px] leading-relaxed text-slate-700 list-disc pl-4">
+          <li><b>연차·장기재직</b>: 입사일을 입력하면 올해 발생 연차와 근속 연수에 따른 장기재직휴가를 자동 계산합니다.</li>
+          <li><b>잔여 휴가 자동 차감</b>: 지정근무 달력에서 날짜를 눌러 <b>휴가·공가</b>(연차·촉진·대체·학습·만근·자녀돌봄·청원·장기재직·사상병가)를 기록하면 잔여일수가 1일씩 자동 차감됩니다.</li>
+          <li><b>공가</b>는 휴가 잔여일수에서 차감되지 않고 별도 건수로만 집계됩니다.</li>
+        </ul>
+      </details>
       <!-- Sub-tab Switcher -->
       <div class="grid grid-cols-2 gap-1 p-1 bg-slate-200/70 rounded-xl">
         <button id="subTabCareer" type="button" class="py-1.5 px-2.5 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-sm transition flex items-center justify-center gap-1.5 whitespace-nowrap">
@@ -3298,7 +3340,25 @@
               state.days[d] = ocrTokenToBaseCell(retryStar.next, isHol);
             } else {
               // NEVER put clock time (e.g. 20:27) into calendar dia note!
-              state.days[d] = { baseType: hr >= 15 ? 'night' : 'day', note: diaM ? String(parseInt(diaM[1], 10)) : '' };
+              const isNightShift = hr >= 15;
+              let resolvedDia = diaM ? parseInt(diaM[1], 10) : null;
+              // Cross-check OCR dia against DIA_TIME_DB start time when missing, wrong day/night range, or not in DB (e.g. gray 70 misread as 10 at 19:23)
+              const mn = timeMatch ? parseInt(timeMatch[2], 10) : null;
+              const shiftMode = getShiftDayMode(targetYear, targetMonth, d, isNightShift);
+              const modeDb = (typeof DIA_TIME_DB !== 'undefined' && DIA_TIME_DB[shiftMode]) ? DIA_TIME_DB[shiftMode] : null;
+              const diaInvalid = !resolvedDia || (isNightShift && resolvedDia < 60) || (!isNightShift && resolvedDia >= 60) || (modeDb && !modeDb[String(resolvedDia)]);
+              if (diaInvalid && modeDb && mn !== null && Number.isFinite(mn)) {
+                const hmPrefix = `${hr}:${String(mn).padStart(2, '0')}:`;
+                const matchedKeys = Object.keys(modeDb).filter(k => modeDb[k] && typeof modeDb[k][2] === 'string' && modeDb[k][2].startsWith(hmPrefix));
+                if (matchedKeys.length === 1) {
+                  resolvedDia = parseInt(matchedKeys[0], 10);
+                } else if (matchedKeys.length > 1 && resolvedDia !== null) {
+                  const sOcr = String(resolvedDia);
+                  const best = matchedKeys.find(k => k.endsWith(sOcr.slice(-1))) || matchedKeys[0];
+                  resolvedDia = parseInt(best, 10);
+                }
+              }
+              state.days[d] = { baseType: isNightShift ? 'night' : 'day', note: resolvedDia ? String(resolvedDia) : '' };
             }
           } else if (/확인/.test(joined) || (isTwoLineApp && isHol && !timeMatch && !hasValidImplicitTime && topDigits.length <= 1 && /[(\[<].+[)\]>]/.test(topLine))) {
             const pureNumM = bottomLine.match(/^\D{0,1}(\d{1,2})\D{0,1}$/) || bottomLine.match(/\b(\d{1,2})\b/) || joined.match(/\b(\d{1,2})\b/);
@@ -3306,9 +3366,12 @@
               const diaNum = parseInt(pureNumM[1], 10);
               const isN = diaNum >= 60;
               const mode = getShiftDayMode(targetYear, targetMonth, d, isN);
-              if (isN && mode === 'holhol') {
+              const modeDb = (typeof DIA_TIME_DB !== 'undefined' && DIA_TIME_DB[mode]) ? DIA_TIME_DB[mode] : null;
+              const existsInModeDb = !!(modeDb && modeDb[String(diaNum)]);
+              // Only classify as 주운/야운 if diaNum is actually an unhyu (non-operating) DIA not present in DIA_TIME_DB[mode]
+              if (isN && mode === 'holhol' && !existsInModeDb) {
                 state.days[d] = { baseType: 'unhyu_night', note: String(diaNum) };
-              } else if (!isN && mode === 'hol') {
+              } else if (!isN && mode === 'hol' && !existsInModeDb) {
                 state.days[d] = { baseType: 'unhyu', note: String(diaNum) };
               } else {
                 state.days[d] = { baseType: isN ? 'night' : 'day', note: String(diaNum) };
@@ -3578,6 +3641,7 @@
           renderCalendar();
         });
       });
+      let pendingStandbyHrs = 0;
       document.getElementById('btnChgStandby').addEventListener('click', () => {
         if (!state.selectedDay) return;
         pendingChangeType = null;
@@ -3587,39 +3651,40 @@
         if (lkEd) lkEd.classList.add('hidden');
         const cell = state.days[state.selectedDay];
         const orig = getCellDisplayDia(cell) || '';
-        const rec = getRecord(state.year, state.month);
-        const cur = rec && rec.changes ? rec.changes[String(state.selectedDay)] : null;
-        const defHrs = (cur && cur.type === 'standby_done' && Number.isFinite(cur.standbyNightHrs))
-          ? cur.standbyNightHrs
-          : (isNightDiaCode(orig) ? 4 : 0);
-        const inp = document.getElementById('standbyNightInput');
-        if (inp) inp.value = defHrs.toFixed(2);
+        const isNight = isNightDiaCode(orig);
+        pendingStandbyHrs = isNight ? 4 : 0;
+        const titleEl = document.getElementById('standbyConfirmTitle');
+        const msgEl = document.getElementById('standbyConfirmMsg');
+        const subEl = document.getElementById('standbyConfirmSub');
+        const saveBtn = document.getElementById('btnStandbySave');
+        const diaLabel = orig ? `${orig} ` : '';
+        if (isNight) {
+          if (titleEl) titleEl.textContent = '야간대기 완료 (미투입 대기)';
+          if (msgEl) msgEl.textContent = `${diaLabel}야간대기를 미투입으로 완료하셨나요?`;
+          if (subEl) { subEl.textContent = '확인 시 심야 4.00시간이 자동 반영됩니다.'; subEl.className = 'text-[11px] text-indigo-700 font-bold leading-snug'; }
+          if (saveBtn) saveBtn.textContent = '예, 야간대기 완료 (4h 반영)';
+        } else {
+          if (titleEl) titleEl.textContent = '주간대기 완료 (미투입 대기)';
+          if (msgEl) msgEl.textContent = `${diaLabel}주간대기를 미투입으로 완료하셨나요?`;
+          if (subEl) { subEl.textContent = '주간대기는 별도 심야수당 없이 완료로만 기록됩니다.'; subEl.className = 'text-[11px] text-slate-600 font-semibold leading-snug'; }
+          if (saveBtn) saveBtn.textContent = '예, 주간대기 완료';
+        }
         const stEd = document.getElementById('standbyEditor');
         if (stEd) stEd.classList.remove('hidden');
       });
-      const btnCloseStEd = document.getElementById('btnCloseStandbyEd');
-      if (btnCloseStEd) btnCloseStEd.addEventListener('click', () => {
+      const closeStandbyEd = () => {
         const stEd = document.getElementById('standbyEditor');
         if (stEd) stEd.classList.add('hidden');
-      });
-      const btnStP4 = document.getElementById('btnStandbyPreset4');
-      if (btnStP4) btnStP4.addEventListener('click', () => {
-        const inp = document.getElementById('standbyNightInput');
-        if (inp) inp.value = '4.00';
-      });
-      const btnStP0 = document.getElementById('btnStandbyPreset0');
-      if (btnStP0) btnStP0.addEventListener('click', () => {
-        const inp = document.getElementById('standbyNightInput');
-        if (inp) inp.value = '0.00';
-      });
+      };
+      const btnCloseStEd = document.getElementById('btnCloseStandbyEd');
+      if (btnCloseStEd) btnCloseStEd.addEventListener('click', closeStandbyEd);
+      const btnStCancel = document.getElementById('btnStandbyCancel');
+      if (btnStCancel) btnStCancel.addEventListener('click', closeStandbyEd);
       const btnStSave = document.getElementById('btnStandbySave');
       if (btnStSave) btnStSave.addEventListener('click', () => {
         if (!state.selectedDay) return;
-        const inp = document.getElementById('standbyNightInput');
-        const hrs = Math.max(0, parseFloat(inp ? inp.value : '4') || 0);
-        const stEd = document.getElementById('standbyEditor');
-        if (stEd) stEd.classList.add('hidden');
-        setDayChange(state.year, state.month, state.selectedDay, 'standby_done', hrs);
+        closeStandbyEd();
+        setDayChange(state.year, state.month, state.selectedDay, 'standby_done', pendingStandbyHrs);
         state.selectedDay = null;
         renderCalendar();
       });
