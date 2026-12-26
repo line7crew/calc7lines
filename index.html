@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>올리가 챙겨줄게(7호선) v1.52 — 지정근무 · 연간 96일 · 야간·수당 · 휴가 계산</title>
+  <title>올리가 챙겨줄게(7호선) 1.53V — 지정근무 · 연간 96일 · 야간·수당 · 휴가 계산</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
@@ -85,7 +85,7 @@
         <div class="min-w-0">
           <h1 class="text-[13px] sm:text-base font-bold tracking-tight leading-tight flex items-center gap-1 truncate">
             <span class="truncate">올리가 챙겨줄게(7호선)</span>
-            <span class="text-[9px] sm:text-[10px] font-bold px-1.5 py-0.5 rounded-md whitespace-nowrap bg-lime-500/25 text-lime-200 border border-lime-400/40 shrink-0">v1.52</span>
+            <span class="text-[9px] sm:text-[10px] font-bold px-1.5 py-0.5 rounded-md whitespace-nowrap bg-lime-500/25 text-lime-200 border border-lime-400/40 shrink-0">1.53V</span>
           </h1>
           <p class="text-[10px] sm:text-xs text-slate-300 truncate">지정근무 · 연간 96일 · 야간·수당 · 휴가</p>
         </div>
@@ -540,7 +540,7 @@
     </div>
 
     <!-- ===================== VIEW 3: LEAVE HUB (청원휴가 + 연차·장기재직) ===================== -->
-    <!-- ===================== VIEW 3: NIGHT HOURS & ALLOWANCE CALCULATOR (v1.52) ===================== -->
+    <!-- ===================== VIEW 3: NIGHT HOURS & ALLOWANCE CALCULATOR (1.53V) ===================== -->
     <div id="viewAllowance" class="hidden space-y-2.5">
       <details class="bg-violet-50/70 rounded-xl border border-violet-200/80 px-3 py-2 text-[11px] text-slate-700">
         <summary class="cursor-pointer font-extrabold text-violet-900 flex items-center justify-between list-none">
@@ -549,8 +549,8 @@
         </summary>
         <ul class="mt-2 space-y-1 text-[11px] leading-relaxed text-slate-700 list-disc pl-4">
           <li><b>익월 20일 정산</b>: 선택한 달의 야간·휴일충당 실적이 다음 달 20일 급여에 자동 반영됩니다.</li>
-          <li><b>급여 입력</b>: <b>직급·호봉·내 기본급</b>과 <b>가족수당</b>만 입력하면 고정수당·통상임금(자체평가급 75% 월할 포함)이 자동 계산됩니다. (시간외·평균 공제액은 필요 시 펼쳐서 입력)</li>
-          <li><b>예상 월급·수당</b>: 세전 예상 월급과 항목별 내역을 한눈에 확인하고, 아래 일별 목록에서 미투입 대기완료나 예외 심야시간도 바로 수정할 수 있습니다.</li>
+          <li><b>급여 입력</b>: <b>직급·호봉·내 기본급</b>과 <b>가족수당</b>만 입력하면 고정수당·통상임금(자체평가급 75% 월할 포함)이 자동 계산됩니다. (시간외 근무시간은 필요 시 펼쳐서 입력)</li>
+          <li><b>예상 세전 월급·수당</b>: 세전 예상 월급과 항목별 수당 내역을 한눈에 확인하고, 아래 일별 목록에서 미투입 대기완료나 예외 심야시간도 바로 수정할 수 있습니다.</li>
         </ul>
       </details>
       <!-- Compact Month Selector + Next Payday Pill (Zero Mobile Overflow) -->
@@ -561,19 +561,19 @@
           <select id="alMonthSelect" class="px-1.5 py-1 rounded-lg border border-slate-300 bg-white text-xs font-bold text-slate-800"></select>
           <button id="alNextMonth" type="button" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0 transition">▶</button>
         </div>
-        <span id="alPaydayBadge" class="text-[10px] font-extrabold px-2 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 whitespace-nowrap shrink-0">8/20 지급분</span>
+        <span id="alPaydayBadge" class="text-[10px] font-extrabold px-2 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 whitespace-nowrap shrink-0">익월 20일 지급</span>
       </section>
 
-      <!-- Hero Card: Next Month 20th Expected Pay Simulator -->
+      <!-- Hero Card: Next Month 20th Expected Pre-Tax Pay Simulator -->
       <section class="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white rounded-2xl p-4 shadow-sm space-y-3">
         <div class="flex items-start justify-between gap-2">
           <div class="min-w-0">
             <div class="flex items-center gap-1.5 flex-wrap">
-              <span id="alHeroTitle" class="text-xs font-bold text-indigo-200">예상 실수령액 (전월 정산 반영)</span>
-              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30">시뮬레이션</span>
+              <span id="alHeroTitle" class="text-xs font-bold text-indigo-200">예상 세전 월급 (전월 정산 반영)</span>
+              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30">세전 기준</span>
             </div>
             <div id="alHeroAmount" class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-1">0원</div>
-            <div id="alHeroSub" class="text-[11px] text-slate-300 mt-0.5">아래 급여 기준을 입력하거나 명세서 사진을 올려주세요.</div>
+            <div id="alHeroSub" class="text-[11px] text-slate-300 mt-0.5">아래 내 급여 설정에서 직급·호봉·기본급을 입력해 주세요.</div>
           </div>
           <span id="alHourlyRateBadge" class="text-[10px] font-bold px-2 py-1 rounded-lg bg-white/10 text-indigo-100 border border-white/15 whitespace-nowrap shrink-0">통상시급 -</span>
         </div>
@@ -588,12 +588,12 @@
             <div id="alHeroVar" class="text-xs font-extrabold text-lime-300 mt-0.5">0원</div>
           </div>
           <div class="rounded-xl bg-white/5 px-1.5 py-1.5">
-            <div class="text-[10px] text-slate-300">예상 공제(-)</div>
-            <div id="alHeroDeduct" class="text-xs font-extrabold text-rose-300 mt-0.5">-</div>
+            <div class="text-[10px] text-slate-300">통상임금</div>
+            <div id="alHeroOrd" class="text-xs font-extrabold text-sky-200 mt-0.5">-</div>
           </div>
         </div>
 
-        <p class="text-[10px] text-slate-400 leading-snug">※ 본 임금표·예상 금액은 시뮬레이션 참고치일 뿐 확정 금액이 아닙니다. (세금·4대보험·개인별 공제 및 다이아 개정에 따라 실제 명세서와 다를 수 있습니다)</p>
+        <p class="text-[10px] text-slate-400 leading-snug">※ 본 금액은 세전 기준 시뮬레이션 참고치이며, 세금·4대보험·개인별 공제는 제외된 금액입니다.</p>
       </section>
 
       <!-- Compact 3-Column Work Metrics Strip (Zero Truncation) -->
@@ -632,7 +632,7 @@
               <span>내 급여 설정</span>
               <span class="text-[10px] font-semibold text-slate-400">(한 번 입력하면 기기 저장)</span>
             </div>
-            <div id="alProfileSummary" class="text-[11px] text-slate-500 truncate mt-0.5">직급 · 호봉 · 기본급만 넣으면 아래에 예상 실수령액이 바로 계산돼요.</div>
+            <div id="alProfileSummary" class="text-[11px] text-slate-500 truncate mt-0.5">직급 · 호봉 · 기본급만 넣으면 아래에 예상 세전 월급이 바로 계산돼요.</div>
           </div>
           <span id="alSetupChevron" class="text-xs font-bold text-indigo-600 shrink-0 whitespace-nowrap">접기 ▴</span>
         </button>
@@ -647,7 +647,7 @@
                 <option value="6" selected>6급</option>
                 <option value="5">5급</option>
                 <option value="4">4급</option>
-                <option value="3">3급 이하</option>
+                <option value="3">3급</option>
               </select>
             </div>
             <div>
@@ -702,74 +702,12 @@
             </div>
           </div>
 
-          <!-- 세금 · 노조회비 · 자녀 추가공제 -->
-          <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 space-y-2">
-            <div class="flex items-center justify-between text-[10px]">
-              <span class="font-extrabold text-slate-700">세금 · 노조회비 <span class="font-normal text-slate-400">(자동 계산)</span></span>
-            </div>
-            <div class="grid grid-cols-3 gap-1.5">
-              <div>
-                <label for="alUnionRate" class="block text-[9px] font-bold text-slate-500 mb-0.5">노조회비</label>
-                <select id="alUnionRate" class="w-full px-1.5 py-1.5 rounded-lg border border-slate-200 bg-white text-[11px] font-bold text-slate-800">
-                  <option value="0.006" selected>기본 0.6%</option>
-                  <option value="0.01">올바른케어+ 1.0%</option>
-                  <option value="0">미가입 0%</option>
-                </select>
-              </div>
-              <div>
-                <label for="alTaxFamily" class="block text-[9px] font-bold text-slate-500 mb-0.5">세액공제 부양가족</label>
-                <select id="alTaxFamily" class="w-full px-1.5 py-1.5 rounded-lg border border-slate-200 bg-white text-[11px] font-bold text-slate-800">
-                  <option value="1" selected>1명 (본인만)</option>
-                  <option value="2">2명</option>
-                  <option value="3">3명</option>
-                  <option value="4">4명</option>
-                  <option value="5">5명 이상</option>
-                </select>
-              </div>
-              <div>
-                <label for="alTaxChild820" class="block text-[9px] font-bold text-slate-500 mb-0.5">8~20세 자녀</label>
-                <select id="alTaxChild820" class="w-full px-1.5 py-1.5 rounded-lg border border-slate-200 bg-white text-[11px] font-bold text-slate-800">
-                  <option value="0" selected>없음</option>
-                  <option value="1">1명 (-2.1만)</option>
-                  <option value="2">2명 (-4.6만)</option>
-                  <option value="3">3명 (-7.9만)</option>
-                  <option value="4">4명 (-11.2만)</option>
-                </select>
-              </div>
-            </div>
-            <p class="text-[10px] text-slate-500 leading-snug">※ 노조회비는 <b>기본 0.6%</b>이며, <b>올바른케어+ 가입 시 +0.4% 추가(총 1.0%)</b>됩니다.</p>
-          </div>
-
-          <!-- 명세서 국민연금 · 건강보험 고정액 (한 번 입력 시 계속 유지) -->
-          <div class="rounded-xl bg-indigo-50/40 border border-indigo-200/80 p-2.5 space-y-1.5">
-            <div class="flex items-center justify-between text-[10px]">
-              <span class="font-extrabold text-indigo-900">국민연금 · 건강보험 고정액 <span class="font-normal text-slate-500">(선택 · 한 번 넣으면 쭉 유지)</span></span>
-            </div>
-            <div class="grid grid-cols-2 gap-1.5">
-              <div>
-                <label for="alFixedPension" class="block text-[9px] font-bold text-slate-600 mb-0.5">국민연금 (7월 갱신 시 수정)</label>
-                <input id="alFixedPension" type="text" inputmode="numeric" placeholder="비우면 자동 추정" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-[11px] font-bold text-slate-900">
-              </div>
-              <div>
-                <label for="alFixedHealth" class="block text-[9px] font-bold text-slate-600 mb-0.5">건강보험 (4월 갱신 · 장기요양 자동)</label>
-                <input id="alFixedHealth" type="text" inputmode="numeric" placeholder="비우면 자동 추정" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-[11px] font-bold text-slate-900">
-              </div>
-            </div>
-            <p class="text-[10px] text-slate-500 leading-snug">※ 식비 · 동호회비 · 나눔공제 등 개인별 공제는 제외됩니다. 비워두면 연도별(2026/2027) 요율로 자동 추정됩니다.</p>
-          </div>
-
-          <!-- 추가 선택 (시간외 · 공제총액 직접 덮어쓰기) -->
+          <!-- 추가 선택 (시간외 근무) -->
           <details class="rounded-xl bg-slate-50 border border-slate-200 px-2.5 py-2">
-            <summary class="text-[11px] font-bold text-slate-600 cursor-pointer select-none">추가 입력 (시간외 근무 · 공제총액 직접 입력)</summary>
-            <div class="grid grid-cols-2 gap-2 pt-2">
-              <div>
-                <label for="alOvertimeHrs" class="block text-[10px] font-bold text-slate-600 mb-0.5">시간외 근무 (h)</label>
-                <input id="alOvertimeHrs" type="number" step="0.01" min="0" placeholder="0" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold text-slate-900">
-              </div>
-              <div>
-                <label for="alDeductPay" class="block text-[10px] font-bold text-slate-600 mb-0.5">공제총액 직접 덮어쓰기</label>
-                <input id="alDeductPay" type="text" inputmode="numeric" placeholder="비우면 자동 계산" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold text-slate-900">
-              </div>
+            <summary class="text-[11px] font-bold text-slate-600 cursor-pointer select-none">추가 입력 (시간외 근무)</summary>
+            <div class="pt-2">
+              <label for="alOvertimeHrs" class="block text-[10px] font-bold text-slate-600 mb-0.5">시간외 근무 (h)</label>
+              <input id="alOvertimeHrs" type="number" step="0.01" min="0" placeholder="0" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold text-slate-900">
             </div>
             <input id="alBaseWage" type="hidden" value="">
             <input id="alFixedPay" type="hidden" value="">
@@ -777,10 +715,10 @@
         </div>
       </section>
 
-      <!-- Always-Visible Unified Pay Summary Sheet (No Tab Switching!) -->
+      <!-- Always-Visible Unified Pay Summary Sheet (Pre-Tax) -->
       <section class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm space-y-2">
         <div id="alPaySummarySheet" class="rounded-xl bg-slate-50 border border-slate-200 p-3 text-xs space-y-2"></div>
-        <p class="text-[10px] text-slate-500 leading-snug">※ 2026/2027년 4대보험 요율(2027년 국민연금 5.0%·건강 3.595%·장기요양 13.90% 자동 적용)과 간이세액표 기준이며, <b>식비·동호회비·나눔공제 등 개인별 공제는 제외</b>됩니다.</p>
+        <p class="text-[10px] text-slate-500 leading-snug">※ 서울교통공사 보수규정 별표 1(2026.05.21 개정) 기준 세전 예상액이며, 세금·4대보험·개인별 공제는 제외됩니다.</p>
       </section>
 
       <!-- Clean Allowance Breakdown Card -->
@@ -825,7 +763,7 @@
             <li><b>시간 절사 규칙</b>: 다이아표의 초 단위를 버리고 분 단위로 환산해 소수 둘째 자리로 집계</li>
             <li><b>야간 충당 이중 반영</b>: 야간 휴무충당은 총 근무시간이 휴일수당으로, 심야시간은 야간수당(특근)으로 각각 합산</li>
             <li><b>미투입 야간대기</b>: 사업소 대기 완료 시 심야 4.00시간 반영 (교번 투입 시 실제 다이아 기준)</li>
-            <li><b>단수 처리</b>: 수당 지급액은 10원 미만 절상 · 노조회비(기본급 0.6%)는 10원 미만 절사</li>
+            <li><b>단수 처리</b>: 수당 지급액은 10원 미만 절상 · 노조회비(기본급 0.6%, 올바른케어+ 1.0%)는 10원 미만 절사</li>
           </ul>
         </details>
       </section>
@@ -1634,7 +1572,7 @@
 
     const HOLIDAYS_KR = new Set([
       '2026-01-01','2026-02-16','2026-02-17','2026-02-18','2026-03-01','2026-03-02',
-      '2026-05-05','2026-05-24','2026-05-25','2026-06-03','2026-06-06','2026-08-15','2026-08-17',
+      '2026-05-01','2026-05-05','2026-05-24','2026-05-25','2026-06-03','2026-06-06','2026-07-17','2026-08-15','2026-08-17',
       '2026-09-24','2026-09-25','2026-09-26','2026-10-03','2026-10-05','2026-10-09','2026-12-25',
       '2027-01-01','2027-02-06','2027-02-07','2027-02-08','2027-02-09','2027-03-01',
       '2027-05-01','2027-05-03','2027-05-05','2027-05-13','2027-06-06','2027-07-17','2027-07-19',
@@ -1740,9 +1678,9 @@
     }
 
     function getChangeStatsForRecord(rec) {
-      if (!rec || !rec.changes) return { count: 0, swap: 0, cover: 0, leave: 0, official: 0, list: [] };
+      if (!rec || !rec.changes) return { count: 0, swap: 0, cover: 0, leave: 0, official: 0, standbyDone: 0, list: [] };
       const list = [];
-      let swap = 0, cover = 0, leave = 0, official = 0;
+      let swap = 0, cover = 0, leave = 0, official = 0, standbyDone = 0;
       const daysSorted = Object.keys(rec.changes).map(Number).sort((a, b) => a - b);
       for (const d of daysSorted) {
         const ch = rec.changes[String(d)];
@@ -1752,9 +1690,10 @@
         else if (ch.type === 'cover') cover++;
         else if (ch.type === 'leave') leave++;
         else if (ch.type === 'official') official++;
+        else if (ch.type === 'standby_done') standbyDone++;
         list.push({ day: d, ...ch });
       }
-      return { count: list.length, swap, cover, leave, official, list };
+      return { count: list.length, swap, cover, leave, official, standbyDone, list };
     }
 
     function clearLinkedCoverOff(year, month, day) {
@@ -1766,7 +1705,8 @@
       const nc = nrec.changes[nDayKey];
       if (nc && nc.type === 'cover_off' && nc.fromKey === `${ymKey(year, month)}-${day}`) {
         delete nrec.changes[nDayKey];
-        if (nrec.baseRest === null && Object.keys(nrec.shifts || {}).length === 0 && Object.keys(nrec.changes).length === 0) {
+        if (nrec.days) recomputeBaseRestForRecord(nd.year, nd.month);
+        if (!nrec.days && nrec.baseRest === null && Object.keys(nrec.shifts || {}).length === 0 && Object.keys(nrec.changes).length === 0 && Object.keys(nrec.nightOverrides || {}).length === 0) {
           delete state.records[nk];
         }
       }
@@ -1880,14 +1820,45 @@
       return counts;
     }
 
+    function recomputeBaseRestForRecord(year, month) {
+      const rec = state.records[ymKey(year, month)];
+      if (!rec || !rec.days) return;
+      const total = getDaysInMonth(year, month);
+      const prevY = month === 1 ? year - 1 : year;
+      const prevM = month === 1 ? 12 : month - 1;
+      const prevLastCell = getRecordDayCell(prevY, prevM, getDaysInMonth(prevY, prevM));
+      let restSum = 0;
+      for (let d = 1; d <= total; d++) {
+        const cell = rec.days[d] || rec.days[String(d)];
+        if (!cell) continue;
+        const ch = rec.changes ? rec.changes[String(d)] : null;
+        if (ch && (ch.type === 'leave' || ch.type === 'official')) continue;
+        if (cell.baseType === 'rest' || cell.baseType === 'unhyu' || cell.baseType === 'unhyu_night') {
+          restSum++;
+        } else if (cell.baseType === 'off') {
+          const prevCell = d > 1 ? (rec.days[d - 1] || rec.days[String(d - 1)]) : prevLastCell;
+          if (prevCell && prevCell.baseType === 'unhyu_night') restSum++;
+        }
+      }
+      rec.baseRest = restSum;
+    }
+
     function setDayChange(year, month, day, type, newCode, leaveKind) {
       const rec = ensureRecord(year, month);
       if (!rec.changes) rec.changes = {};
       const dKey = String(day);
-      clearLinkedCoverOff(year, month, day);
+      const prevCh = rec.changes[dKey] || null;
+      const curSh = (rec.shifts && rec.shifts[dKey]) ? rec.shifts[dKey] : null;
+      const cell = (state.year === year && state.month === month) ? state.days[day] : (rec.days ? rec.days[day] : null);
+      const isKeepingCoverStandby = type === 'standby_done' && prevCh && (
+        (prevCh.type === 'cover' && (/^대\s*\d+/.test(String(prevCh.next || '')) || String(prevCh.next || '').includes('대기')))
+        || (prevCh.type === 'standby_done' && prevCh.fromCover)
+      );
+      if (!isKeepingCoverStandby) clearLinkedCoverOff(year, month, day);
       if (!type) {
         delete rec.changes[dKey];
-        if (rec.baseRest === null && Object.keys(rec.shifts || {}).length === 0 && Object.keys(rec.changes).length === 0) {
+        if (rec.days) recomputeBaseRestForRecord(year, month);
+        if (rec.baseRest === null && Object.keys(rec.shifts || {}).length === 0 && Object.keys(rec.changes).length === 0 && Object.keys(rec.nightOverrides || {}).length === 0) {
           delete state.records[ymKey(year, month)];
         }
         saveRecords();
@@ -1895,8 +1866,24 @@
         showToast(`${month}월 ${day}일 변경 기록 삭제됨`);
         return;
       }
-      const cell = (state.year === year && state.month === month) ? state.days[day] : (rec.days ? rec.days[day] : null);
-      const orig = getCellDisplayDia(cell) || '-';
+      let orig = getCellDisplayDia(cell) || '-';
+      let fromCover = false;
+      let fromDesignated = false;
+      if (type === 'standby_done') {
+        if (prevCh && prevCh.type === 'standby_done') {
+          orig = prevCh.orig || orig;
+          fromCover = Boolean(prevCh.fromCover);
+          fromDesignated = Boolean(prevCh.fromDesignated);
+        } else if (prevCh && prevCh.type === 'cover' && (/^대\s*\d+/.test(String(prevCh.next || '')) || String(prevCh.next || '').includes('대기'))) {
+          orig = String(prevCh.next).trim();
+          fromCover = true;
+        } else if (prevCh && prevCh.type === 'swap' && (/^대\s*\d+/.test(String(prevCh.next || '')) || String(prevCh.next || '').includes('대기'))) {
+          orig = String(prevCh.next).trim();
+        } else if (curSh && curSh.dia && (/^대\s*\d+/.test(String(curSh.dia)) || String(curSh.dia).includes('대기'))) {
+          orig = String(curSh.dia).trim();
+          fromDesignated = true;
+        }
+      }
       let next = (type === 'leave' || type === 'official') ? '휴' : String(newCode || '').trim();
       let standbyNightHrs = null;
       if (type === 'standby_done') {
@@ -1908,14 +1895,21 @@
         showToast('바뀐 다이아 번호를 입력해 주세요.');
         return;
       }
+      let extra = '';
+      if (type === 'cover' && rec.shifts && rec.shifts[dKey]) {
+        delete rec.shifts[dKey];
+        extra += ' · 기존 지근 해제';
+      }
       rec.changes[dKey] = (type === 'leave' && leaveKind)
         ? { type, orig, next, leaveKind }
-        : (type === 'standby_done' ? { type, orig, next, standbyNightHrs } : { type, orig, next });
+        : (type === 'standby_done'
+          ? { type, orig, next, standbyNightHrs, ...(fromCover ? { fromCover: true } : {}), ...(fromDesignated ? { fromDesignated: true } : {}) }
+          : { type, orig, next });
+      if (rec.days) recomputeBaseRestForRecord(year, month);
       rec.updatedAt = new Date().toISOString();
       // IMPORTANT: 충당(cover) does NOT touch rec.shifts or 96-day rest deduction!
-      let extra = '';
       if (type === 'cover') {
-        extra = ' (96일 휴무 유지)';
+        extra = (extra ? extra + ' ' : '') + '(96일 휴무 유지)';
         if (isNightDiaCode(next)) {
           const nd = nextDateObj(year, month, day);
           const nrec = ensureRecord(nd.year, nd.month);
@@ -1923,8 +1917,9 @@
           const nCell = (state.year === nd.year && state.month === nd.month) ? state.days[nd.day] : (nrec.days ? nrec.days[nd.day] : null);
           const nOrig = getCellDisplayDia(nCell) || '근무';
           nrec.changes[String(nd.day)] = { type: 'cover_off', orig: nOrig, next: '~', fromKey: `${ymKey(year, month)}-${day}` };
+          if (nrec.days) recomputeBaseRestForRecord(nd.year, nd.month);
           nrec.updatedAt = new Date().toISOString();
-          extra = ` · ${nd.month}/${nd.day} 비번(~) 자동 반영 (96일 유지)`;
+          extra = `${extra.includes('지근 해제') ? ' · 기존 지근 해제' : ''} · ${nd.month}/${nd.day} 비번(~) 자동 반영 (96일 유지)`;
         }
       }
       saveRecords();
@@ -1935,7 +1930,7 @@
         const dInfo = calcLeaveDeductInfo(year, month, day, leaveKind);
         lkNote = dInfo.reason ? ` (${dInfo.reason})` : ` (잔여 ${dInfo.days}일 차감)`;
       }
-      showToast(`${month}월 ${day}일 ${lkLabel}: ${orig}→${next}${extra}${lkNote}`);
+      showToast(`${month}월 ${day}일 ${lkLabel}: ${orig}→${next}${extra ? ' ' + extra.trim() : ''}${lkNote}`);
     }
 
     function getShiftStatsForRecord(rec) {
@@ -2200,10 +2195,16 @@
       }
       const rec = ensureRecord(year, month);
       const dKey = String(day);
+      let clearedCoverNote = '';
       if (!type) {
         delete rec.shifts[dKey];
-        if (rec.baseRest === null && Object.keys(rec.shifts).length === 0 && Object.keys(rec.changes || {}).length === 0) delete state.records[ymKey(year, month)];
+        if (rec.baseRest === null && Object.keys(rec.shifts).length === 0 && Object.keys(rec.changes || {}).length === 0 && Object.keys(rec.nightOverrides || {}).length === 0) delete state.records[ymKey(year, month)];
       } else {
+        if (rec.changes && rec.changes[dKey] && (rec.changes[dKey].type === 'cover' || (rec.changes[dKey].type === 'standby_done' && rec.changes[dKey].fromCover))) {
+          clearLinkedCoverOff(year, month, day);
+          delete rec.changes[dKey];
+          clearedCoverNote = ' · 기존 충당 해제';
+        }
         const meta = SHIFT_META[type];
         const prevDia = (rec.shifts[dKey] && rec.shifts[dKey].dia) ? rec.shifts[dKey].dia : '';
         rec.shifts[dKey] = prevDia ? { type, deduct: meta.deduct, dia: prevDia } : { type, deduct: meta.deduct };
@@ -2211,7 +2212,7 @@
       }
       saveRecords();
       renderAll();
-      showToast(type ? `${month}월 ${day}일 ${SHIFT_META[type].label} (-${SHIFT_META[type].deduct}일) 저장됨` : `${month}월 ${day}일 지정근무 해제됨`);
+      showToast(type ? `${month}월 ${day}일 ${SHIFT_META[type].label} (-${SHIFT_META[type].deduct}일)${clearedCoverNote} 저장됨` : `${month}월 ${day}일 지정근무 해제됨`);
     }
 
     function setDesignatedShiftDia(year, month, day, diaVal) {
@@ -2236,7 +2237,7 @@
         const rec = state.records[k];
         if (rec) {
           rec.baseRest = null;
-          if (!rec.days && Object.keys(rec.shifts || {}).length === 0 && Object.keys(rec.changes || {}).length === 0) delete state.records[k];
+          if (!rec.days && Object.keys(rec.shifts || {}).length === 0 && Object.keys(rec.changes || {}).length === 0 && Object.keys(rec.nightOverrides || {}).length === 0) delete state.records[k];
           saveRecords();
         }
       } else {
@@ -2350,7 +2351,13 @@
           const dInfoCal = lk ? calcLeaveDeductInfo(state.year, state.month, d, change.leaveKind) : null;
           const compactArrow = lk
             ? (dInfoCal && dInfoCal.days === 2 ? `${lk.short}-2` : lk.short)
-            : (change.type === 'swap' ? `변 *${change.next}` : (change.type === 'cover' ? `${cm.short} ${change.next}` : cm.short));
+            : (change.type === 'swap'
+              ? `변 *${change.next}`
+              : (change.type === 'cover'
+                ? `${cm.short} ${change.next}`
+                : (change.type === 'standby_done'
+                  ? (change.standbyNightHrs > 0 ? `대기${change.standbyNightHrs}h` : '대기완')
+                  : cm.short)));
           shiftPill = `<span class="w-full text-center text-[9px] font-bold px-0.5 py-0.5 rounded ${pillCls} leading-none whitespace-nowrap truncate">${compactArrow}</span>`;
         } else if (shift && SHIFT_META[shift.type]) {
           const meta = SHIFT_META[shift.type];
@@ -2375,8 +2382,8 @@
       grid.querySelectorAll('button[data-day]').forEach(btn => {
         btn.addEventListener('click', () => {
           const d = parseInt(btn.getAttribute('data-day'), 10);
+          pendingChangeType = null;
           state.selectedDay = (state.selectedDay === d) ? null : d;
-          renderDayActionBar();
           renderCalendar();
         });
       });
@@ -2394,12 +2401,20 @@
       const curShift = rec && rec.shifts ? rec.shifts[String(d)] : null;
       const curText = curShift && SHIFT_META[curShift.type] ? ` · ${SHIFT_META[curShift.type].label}${curShift.dia ? `(${curShift.dia})` : ''}` : '';
       const cell = state.days[d];
+      const curChg = rec && rec.changes ? rec.changes[String(d)] : null;
       let diaInfo = '';
-      if (cell && typeof getDiaScheduleInfo === 'function') {
-        const info = getDiaScheduleInfo(state.year, state.month, d, cell);
+      if (typeof getDiaScheduleInfo === 'function') {
+        let effCell = cell;
+        if (curChg && (curChg.type === 'swap' || curChg.type === 'cover') && curChg.next) {
+          const nx = String(curChg.next).replace(/^\*/, '').trim();
+          effCell = { baseType: isNightDiaCode(nx) ? 'night' : 'day', note: nx };
+        } else if (curShift && curShift.dia) {
+          const sd = String(curShift.dia).trim();
+          effCell = { baseType: isNightDiaCode(sd) ? 'night' : 'day', note: sd };
+        }
+        const info = effCell ? getDiaScheduleInfo(state.year, state.month, d, effCell) : '';
         if (info) diaInfo = ` · ${info}`;
       }
-      const curChg = rec && rec.changes ? rec.changes[String(d)] : null;
       const chgText = curChg && CHANGE_META[curChg.type]
         ? ` · ${CHANGE_META[curChg.type].label}(${curChg.orig}→${curChg.next}${curChg.type === 'cover' ? ', 96일 유지' : ''})`
         : '';
@@ -2413,6 +2428,8 @@
       }
       const lkHide = document.getElementById('leaveKindEditor');
       if (lkHide) lkHide.classList.add('hidden');
+      const stHide = document.getElementById('standbyEditor');
+      if (stHide) stHide.classList.add('hidden');
       const sDiaRow = document.getElementById('shiftDiaRow');
       const sDiaInp = document.getElementById('shiftDiaInput');
       if (sDiaRow && sDiaInp) {
@@ -2454,6 +2471,7 @@
       const badgeParts = [`지근 ${sStats.count}건(-${sStats.deduct}일)`];
       if (cStats.cover > 0) badgeParts.push(`충당 ${cStats.cover}`);
       if (cStats.swap > 0) badgeParts.push(`변 ${cStats.swap}`);
+      if (cStats.standbyDone > 0) badgeParts.push(`대기완료 ${cStats.standbyDone}`);
       if (cStats.leave > 0) badgeParts.push(`휴가 ${cStats.leave}`);
       if (cStats.official > 0) badgeParts.push(`공가 ${cStats.official}`);
       document.getElementById('monthShiftDeductBadge').textContent = badgeParts.join(' · ');
@@ -3523,12 +3541,10 @@
           document.getElementById('ocrSummaryNote').textContent = '근무표 사진이 아닙니다 (저장 취소됨)';
           renderAll();
           showToast('근무표 사진이 아닙니다. 7호선 근무표 앱·웹 캡처 사진을 올려주세요.');
-          return;
+          return false;
         }
 
-        const analysis = analyzeMonth();
         const rec = ensureRecord(targetYear, targetMonth);
-        rec.baseRest = analysis.totalRest;
         rec.source = 'ocr';
         rec.days = JSON.parse(JSON.stringify(state.days));
         if (!rec.shifts) rec.shifts = {};
@@ -3547,9 +3563,12 @@
             if (!nrec.changes) nrec.changes = {};
             const nCell = (nd.year === targetYear && nd.month === targetMonth) ? state.days[nd.day] : (nrec.days ? nrec.days[nd.day] : null);
             nrec.changes[String(nd.day)] = { type: 'cover_off', orig: getCellDisplayDia(nCell) || '근무', next: '~', fromKey: `${ymKey(targetYear, targetMonth)}-${dKey}` };
+            if (nrec.days) recomputeBaseRestForRecord(nd.year, nd.month);
             nrec.updatedAt = new Date().toISOString();
           }
         }
+        const analysis = analyzeMonth();
+        rec.baseRest = analysis.totalRest;
         rec.updatedAt = new Date().toISOString();
         saveRecords();
 
@@ -3561,10 +3580,12 @@
         renderAll();
         showToast(`${targetYear}년 ${targetMonth}월 근무표 저장 완료${extraNote}`);
         setTimeout(() => progressWrap.classList.add('hidden'), 900);
+        return true;
       } catch (err) {
         if (worker) { try { await worker.terminate(); } catch (e) {} }
         progressWrap.classList.add('hidden');
         showToast('사진 인식 중 오류가 발생했습니다. 다시 시도해 주세요.');
+        return false;
       }
     }
 
@@ -3583,6 +3604,8 @@
         toggleBtn.textContent = '사진 숨기기';
         state.previewVisible = true;
         runOcrOnImage(state.uploadedImageDataUrl);
+        const fi = document.getElementById('fileInput');
+        if (fi) fi.value = '';
       };
       reader.readAsDataURL(file);
     }
@@ -3704,6 +3727,8 @@
         inp.value = (cur && cur.type === type && cur.next !== '휴') ? cur.next : '';
         const stEd = document.getElementById('standbyEditor');
         if (stEd) stEd.classList.add('hidden');
+        const lkEd = document.getElementById('leaveKindEditor');
+        if (lkEd) lkEd.classList.add('hidden');
         const ed = document.getElementById('chgDiaEditor');
         ed.classList.remove('hidden');
         ed.classList.add('flex');
@@ -3717,6 +3742,8 @@
         pendingChangeType = null;
         const diaEd = document.getElementById('chgDiaEditor');
         if (diaEd) { diaEd.classList.add('hidden'); diaEd.classList.remove('flex'); }
+        const stEd = document.getElementById('standbyEditor');
+        if (stEd) stEd.classList.add('hidden');
         const lkEd = document.getElementById('leaveKindEditor');
         if (lkEd) lkEd.classList.remove('hidden');
       });
@@ -3744,15 +3771,27 @@
         if (diaEd) { diaEd.classList.add('hidden'); diaEd.classList.remove('flex'); }
         const lkEd = document.getElementById('leaveKindEditor');
         if (lkEd) lkEd.classList.add('hidden');
+        const dKey = String(state.selectedDay);
+        const rec = getRecord(state.year, state.month);
+        const curChg = rec && rec.changes ? rec.changes[dKey] : null;
+        const curSh = rec && rec.shifts ? rec.shifts[dKey] : null;
         const cell = state.days[state.selectedDay];
-        const orig = getCellDisplayDia(cell) || '';
-        const isNight = isNightDiaCode(orig);
+        let effCode = getCellDisplayDia(cell) || '';
+        if (curChg && curChg.type === 'standby_done' && curChg.orig) effCode = curChg.orig;
+        else if (curChg && (curChg.type === 'cover' || curChg.type === 'swap') && curChg.next) effCode = String(curChg.next).replace(/^\*/, '').trim();
+        else if (curSh && curSh.dia) effCode = String(curSh.dia).trim();
+        const isStandbyCode = /^대\s*\d+/.test(effCode) || effCode.includes('대기') || (cell && cell.baseType === 'standby');
+        if (cell && cell.baseType !== 'empty' && !isStandbyCode) {
+          showToast('대기완료는 대기 근무일(대1~8·대62~66)에만 입력할 수 있어요.');
+          return;
+        }
+        const isNight = isNightDiaCode(effCode);
         pendingStandbyHrs = isNight ? 4 : 0;
         const titleEl = document.getElementById('standbyConfirmTitle');
         const msgEl = document.getElementById('standbyConfirmMsg');
         const subEl = document.getElementById('standbyConfirmSub');
         const saveBtn = document.getElementById('btnStandbySave');
-        const diaLabel = orig ? `${orig} ` : '';
+        const diaLabel = effCode && effCode !== '-' ? `${effCode} ` : '';
         if (isNight) {
           if (titleEl) titleEl.textContent = '야간대기 완료 (미투입 대기)';
           if (msgEl) msgEl.textContent = `${diaLabel}야간대기를 미투입으로 완료하셨나요?`;
@@ -3787,6 +3826,9 @@
       document.getElementById('btnChgOfficial').addEventListener('click', () => {
         if (!state.selectedDay) return;
         pendingChangeType = null;
+        const lkEd = document.getElementById('leaveKindEditor');
+        if (lkEd) lkEd.classList.add('hidden');
+        closeStandbyEd();
         setDayChange(state.year, state.month, state.selectedDay, 'official', '휴');
         state.selectedDay = null;
         renderCalendar();
@@ -3952,6 +3994,7 @@
       const progressWrap = document.getElementById('ocrProgressWrap');
       const statusText = document.getElementById('ocrStatusText');
       const detectedMonths = [];
+      let failedCount = 0;
       showToast(`총 ${files.length}장 근무표 일괄 인식을 시작합니다.`);
       for (let i = 0; i < files.length; i++) {
         try {
@@ -3963,18 +4006,28 @@
           if (toggleBtn) toggleBtn.classList.remove('hidden');
           progressWrap.classList.remove('hidden');
           statusText.textContent = `[${i + 1}/${files.length}] 근무표 분석 중...`;
-          await runOcrOnImage(dataUrl);
-          state.monthImages[ymKey(state.year, state.month)] = dataUrl;
-          detectedMonths.push({ year: state.year, month: state.month });
-        } catch (err) { console.error('Batch OCR error:', err); }
+          const ok = await runOcrOnImage(dataUrl);
+          if (ok) {
+            state.monthImages[ymKey(state.year, state.month)] = dataUrl;
+            detectedMonths.push({ year: state.year, month: state.month });
+          } else {
+            failedCount++;
+          }
+        } catch (err) {
+          failedCount++;
+          console.error('Batch OCR error:', err);
+        }
       }
       if (detectedMonths.length > 0) {
         detectedMonths.sort((a, b) => (a.year - b.year) || (a.month - b.month));
         loadMonthIntoState(detectedMonths[0].year, detectedMonths[0].month);
         renderAll();
-        showToast(`총 ${detectedMonths.length}개월 저장 완료! 좌우로 밀어 월별로 확인하세요.`);
+        showToast(`총 ${detectedMonths.length}개월 저장 완료${failedCount ? ` (제외 ${failedCount}장)` : ''}! 좌우로 밀어 월별로 확인하세요.`);
+      } else if (failedCount > 0) {
+        showToast(`인식 가능한 근무표 사진이 없습니다 (${failedCount}장 제외).`);
       }
-      document.getElementById('fileInput').value = '';
+      const fi = document.getElementById('fileInput');
+      if (fi) fi.value = '';
     }
 
     function shiftCalendarMonth(delta) {
@@ -3984,7 +4037,6 @@
       if (y < 2026 || y > 2035) { showToast('2026년~2035년 범위 내에서 이동할 수 있습니다.'); return; }
       loadMonthIntoState(y, m);
       renderAll();
-      if (state.activeTab === 'leave') renderLeaveView();
     }
 
     function attachHorizontalSwipe(el, onSwipeLeft, onSwipeRight) {
@@ -4009,7 +4061,7 @@
       if (!wrap) return;
       const keys = Object.keys(state.records).filter(k => {
         const r = state.records[k];
-        return r && ((r.days && Object.values(r.days).some(c => c && c.baseType && c.baseType !== 'empty')) || r.baseRest !== null || (r.shifts && Object.keys(r.shifts).length > 0));
+        return r && ((r.days && Object.values(r.days).some(c => c && c.baseType && c.baseType !== 'empty')) || r.baseRest !== null || (r.shifts && Object.keys(r.shifts).length > 0) || (r.changes && Object.keys(r.changes).length > 0));
       }).sort();
       if (keys.length < 1) { wrap.classList.add('hidden'); return; }
       wrap.classList.remove('hidden');
@@ -4059,6 +4111,28 @@
     function getShiftForAbsoluteDate(dateObj, useDemoFallback) {
       const y = dateObj.getFullYear(), m = dateObj.getMonth() + 1, d = dateObj.getDate();
       const curRec = getRecord(y, m);
+      const curChg = curRec && curRec.changes ? curRec.changes[String(d)] : null;
+      if (curChg && curChg.type) {
+        if (curChg.type === 'cover_off') {
+          return { kind: 'off', short: '~', note: '충당비번', fromSchedule: true };
+        }
+        if (curChg.type === 'cover' && curChg.next) {
+          const isN = isNightDiaCode(curChg.next);
+          return { kind: isN ? 'night' : 'day', short: isN ? '충야' : '충주', note: curChg.next, fromSchedule: true };
+        }
+        if (curChg.type === 'swap' && curChg.next) {
+          const nx = String(curChg.next).replace(/^\*/, '').trim();
+          if (nx === '휴') return { kind: 'rest', short: '휴', note: '교번변', fromSchedule: true };
+          if (nx === '~') return { kind: 'off', short: '~', note: '교번변', fromSchedule: true };
+          const isN = isNightDiaCode(nx);
+          return { kind: isN ? 'night' : 'day', short: isN ? '야*' : '주*', note: nx, fromSchedule: true };
+        }
+        if (curChg.type === 'standby_done') {
+          const isN = (Number.isFinite(curChg.standbyNightHrs) && curChg.standbyNightHrs > 0) || isNightDiaCode(curChg.orig);
+          return { kind: isN ? 'night' : 'day', short: isN ? '야대' : '대', note: curChg.orig || '대기', fromSchedule: true };
+        }
+      }
+
       const curShift = curRec && curRec.shifts ? curRec.shifts[String(d)] : null;
       if (curShift && curShift.type) {
         if (curShift.type === 'day') return { kind: 'day', short: '주지', note: '주간지근', fromSchedule: true, fromDesignated: true };
@@ -5070,8 +5144,8 @@
     // 114-DAY LINE 7 DIA CYCLE AUTO-FILL ENGINE (WITH HOLIDAY/WEEKEND UNHYU)
     // =========================================================================
     const AUTOFILL_CFG_KEY = 'calc7lines_autofill_v2';
-    const DIA_DB_P = {"ord":{"1":["6:21","15:50"],"2":["6:33","16:44"],"3":["6:45","17:32"],"4":["6:51","17:38"],"5":["6:56","15:35"],"6":["7:01","16:23"],"7":["7:05","17:44"],"8":["7:10","18:24"],"9":["7:14","18:13"],"10":["7:18","18:18"],"11":["7:22","18:03"],"12":["7:30","16:59"],"13":["7:38","18:38"],"14":["7:45","18:52"],"15":["7:48","19:11"],"16":["7:54","19:08"],"17":["7:57","20:08"],"18":["8:03","19:31"],"19":["8:10","20:04"],"20":["8:13","20:01"],"21":["9:15","19:39"],"22":["9:45","20:13"],"23":["9:56","20:40"],"24":["10:12","20:17"],"25":["10:48","20:14"],"26":["10:57","19:44"],"27":["11:00","20:48"],"28":["11:09","19:59"],"29":["11:24","21:05"],"30":["6:36","15:44"],"31":["6:56","14:56"],"32":["7:01","18:08"],"33":["7:06","17:08"],"34":["7:12","17:32"],"35":["7:19","18:20"],"36":["7:30","20:07"],"37":["7:35","20:52"],"38":["7:40","20:27"],"39":["8:10","20:37"],"40":["8:33","21:03"],"51":["9:31","17:02"],"52":["9:37","17:54"],"53":["9:42","17:14"],"54":["10:24","18:11"],"대1":null,"대2":null,"대3":null,"대4":null,"대5":null,"대6":null,"대7":null,"대8":null},"hol":{"1":["6:45","15:13"],"2":["6:59","16:21"],"3":["7:06","15:48"],"4":["7:27","17:00"],"5":["7:34","15:03"],"6":["7:41","17:43"],"7":["7:45","18:09"],"8":["7:54","15:16"],"9":["8:08","18:25"],"10":["8:21","18:22"],"11":["8:27","18:18"],"12":["8:34","18:38"],"13":["8:50","18:51"],"14":["9:00","18:32"],"15":["9:39","18:48"],"16":["9:52","17:26"],"17":["9:56","19:14"],"18":["10:15","17:36"],"19":["11:17","19:04"],"20":["11:27","18:58"],"21":["11:30","21:06"],"22":["11:43","20:19"],"23":["11:49","20:33"],"24":["11:53","20:39"],"25":["12:02","21:00"],"26":null,"27":null,"28":null,"29":null,"30":["7:55","15:09"],"31":["9:06","14:43"],"32":["9:19","16:27"],"33":["8:27","18:32"],"34":["9:32","18:45"],"35":["9:58","18:25"],"36":["10:51","18:38"],"37":["11:04","20:16"],"38":["12:22","21:01"],"39":["12:35","21:28"],"40":null,"대1":null,"대2":null,"대3":null,"대4":null,"대5":null,"대6":null,"대7":null,"대8":null},"ordord":{"61":["17:00","8:00"],"62":["17:12","8:47"],"63":["17:23","8:08"],"64":["17:28","7:51"],"65":["17:30","9:41"],"66":["17:34","9:03"],"67":["17:48","9:00"],"68":["18:06","7:46"],"69":["18:25","8:24"],"70":["17:21","9:47"],"71":["18:37","8:12"],"72":["18:49","8:20"],"73":["19:18","8:28"],"74":["19:23","8:35"],"75":["19:58","8:38"],"76":["20:15","8:44"],"77":["20:27","8:50"],"78":["20:34","6:52"],"79":["20:55","7:11"],"80":["21:02","7:23"],"81":["17:00","9:58"],"82":["17:18","9:23"],"83":["17:30","10:23"],"84":["17:50","10:11"],"85":["20:15","8:25"],"86":["20:24","9:00"],"87":["21:52","6:52"],"대61":null,"대62":null,"대63":null,"대64":null,"대65":null,"대66":null},"ordhol":{"61":["17:00","7:49"],"62":["17:12","6:30"],"63":["17:23","6:51"],"64":["17:28","7:09"],"65":["17:30","8:35"],"66":["17:34","9:40"],"67":["17:48","7:34"],"68":["18:06","8:17"],"69":["18:25","8:58"],"70":["17:21","8:44"],"71":["18:37","7:21"],"72":["18:49","9:11"],"73":["19:18","8:31"],"74":["19:23","9:24"],"75":["19:58","7:56"],"76":["20:15","8:24"],"77":["20:27","9:17"],"78":["20:34","6:50"],"79":["20:55","7:07"],"80":["21:02","6:05"],"81":["17:00","6:41"],"82":["17:18","8:31"],"83":["17:30","9:17"],"84":["17:50","7:05"],"85":["20:15","7:27"],"86":["20:24","8:45"],"87":["21:52","6:54"],"대61":null,"대62":null,"대63":null,"대64":null,"대65":null,"대66":null},"holord":{"61":["17:32","8:28"],"62":["17:45","7:46"],"63":["17:48","9:03"],"64":["17:58","8:12"],"65":["18:24","8:28"],"66":["19:23","8:38"],"67":["19:29","8:00"],"68":["19:32","9:47"],"69":["19:43","7:51"],"70":["20:10","8:08"],"71":["20:23","8:47"],"72":["20:42","8:44"],"73":["20:44","8:50"],"74":["20:55","8:24"],"75":["21:08","9:41"],"76":["21:22","8:35"],"77":["22:25","8:20"],"78":["19:49","6:52"],"79":["20:16","7:11"],"80":["20:29","7:23"],"81":["17:35","9:00"],"82":["17:48","9:58"],"83":["18:13","9:23"],"84":["20:11","10:11"],"85":["21:11","9:40"],"86":["21:44","10:23"],"87":["20:38","6:52"],"대61":null,"대62":null,"대63":null,"대64":null,"대65":null,"대66":null},"holhol":{"61":null,"62":null,"63":null,"64":null,"65":["17:32","8:23"],"66":["17:45","9:40"],"67":["17:48","8:31"],"68":["18:24","7:56"],"69":["17:58","8:24"],"70":["19:23","9:17"],"71":["19:29","7:49"],"72":["19:43","8:17"],"73":["20:10","8:44"],"74":["20:23","8:58"],"75":["20:42","9:24"],"76":["20:55","9:11"],"77":["21:22","8:16"],"78":["19:49","6:50"],"79":["20:16","7:07"],"80":["20:29","7:21"],"81":["17:35","9:17"],"82":["17:48","8:45"],"83":["18:13","8:31"],"84":["20:11","9:15"],"85":["21:11","7:05"],"86":["21:44","7:27"],"87":["20:38","6:54"],"대61":null,"대62":null,"대63":null,"대64":null,"대65":null,"대66":null}};
-    const DIA_DETAIL_HOL = {"1":{"s":"6:45:40","e":"15:13:20","tot":"8:41:40","drv":"4:07:00","wait":"1:18:40","pass":"1:08:00","km":133},"2":{"s":"6:59:40","e":"16:21:10","tot":"9:35:30","drv":"4:52:40","wait":"3:06:50","pass":"0:28:00","km":151.2},"3":{"s":"7:06:40","e":"15:48:40","tot":"8:56:00","drv":"3:33:40","wait":"3:24:20","pass":"1:08:00","km":109.2},"4":{"s":"7:27:40","e":"17:00:10","tot":"9:10:40","drv":"3:52:40","wait":"4:00:00","pass":"0:28:00","km":111.8},"5":{"s":"7:34:40","e":"15:03:10","tot":"7:28:30","drv":"3:45:10","wait":"1:59:20","pass":"0:54:00","km":112},"6":{"s":"7:41:40","e":"17:43:20","tot":"10:15:40","drv":"4:48:10","wait":"3:47:30","pass":"0:14:00","km":151.2},"7":{"s":"7:45:50","e":"18:09:20","tot":"10:37:30","drv":"4:18:50","wait":"3:56:40","pass":"0:14:00","km":127.4},"8":{"s":"7:54:40","e":"15:16:10","tot":"7:35:30","drv":"4:12:20","wait":"1:47:10","pass":"0:28:00","km":127.4},"9":{"s":"8:08:10","e":"18:25:10","tot":"10:18:30","drv":"4:02:20","wait":"3:40:10","pass":"0:28:00","km":127.4},"10":{"s":"8:21:10","e":"18:22:20","tot":"10:15:10","drv":"4:35:10","wait":"3:46:30","pass":"0:28:00","km":148.4},"11":{"s":"8:27:40","e":"18:18:40","tot":"10:05:00","drv":"4:57:10","wait":"3:49:50","pass":"0:28:00","km":151.2},"12":{"s":"8:34:10","e":"18:38:10","tot":"10:18:00","drv":"3:27:10","wait":"3:48:50","pass":"0:54:00","km":109.2},"13":{"s":"8:50:00","e":"18:51:40","tot":"9:22:20","drv":"4:04:20","wait":"4:00:00","pass":"0:28:00","km":124.6},"14":{"s":"9:00:10","e":"18:32:10","tot":"9:46:00","drv":"4:53:10","wait":"3:16:50","pass":"0:28:00","km":151.2},"15":{"s":"9:39:10","e":"18:48:20","tot":"9:23:10","drv":"4:48:10","wait":"2:41:30","pass":"0:28:00","km":151.2},"16":{"s":"9:52:10","e":"17:26:00","tot":"8:57:10","drv":"4:35:10","wait":"2:28:30","pass":"0:28:00","km":148.4},"17":{"s":"9:56:20","e":"19:14:20","tot":"9:32:00","drv":"4:12:20","wait":"3:58:10","pass":"0:14:00","km":127.4},"18":{"s":"10:15:50","e":"17:36:50","tot":"7:35:00","drv":"3:31:10","wait":"2:05:50","pass":"1:08:00","km":109.2},"19":{"s":"11:17:10","e":"19:04:10","tot":"8:01:00","drv":"4:39:40","wait":"1:45:20","pass":"0:28:00","km":148.4},"20":{"s":"11:27:20","e":"18:58:10","tot":"7:44:50","drv":"3:37:00","wait":"2:49:50","pass":"0:28:00","km":103.6},"21":{"s":"11:30:10","e":"21:06:50","tot":"9:50:40","drv":"4:45:40","wait":"3:47:00","pass":"0:28:00","km":148.4},"22":{"s":"11:43:10","e":"20:19:50","tot":"8:50:40","drv":"4:52:40","wait":"2:22:30","pass":"0:28:00","km":151.2},"23":{"s":"11:49:40","e":"20:33:20","tot":"8:57:40","drv":"4:35:10","wait":"2:29:00","pass":"0:28:00","km":148.4},"24":{"s":"11:53:20","e":"20:39:50","tot":"9:00:30","drv":"4:44:10","wait":"2:58:20","pass":"0:28:00","km":148.4},"25":{"s":"12:02:40","e":"21:00:20","tot":"9:11:40","drv":"4:35:10","wait":"2:42:30","pass":"0:28:00","km":148.4},"30":{"s":"7:55:00","e":"15:09:30","tot":"7:14:30","drv":"4:57:10","wait":"1:13:20","pass":"0:14:00","km":151.2},"31":{"s":"9:06:00","e":"14:43:30","tot":"5:37:30","drv":"2:59:00","wait":"1:04:30","pass":"0:14:00","km":93.8},"32":{"s":"9:19:00","e":"16:27:30","tot":"6:54:30","drv":"4:06:50","wait":"1:27:40","pass":"0:00:00","km":127.4},"33":{"s":"8:27:30","e":"18:32:30","tot":"10:05:00","drv":"4:48:10","wait":"2:56:50","pass":"0:14:00","km":151.2},"34":{"s":"9:32:30","e":"18:45:30","tot":"9:13:00","drv":"4:48:10","wait":"2:18:50","pass":"0:14:00","km":151.2},"35":{"s":"9:58:30","e":"18:25:00","tot":"8:26:30","drv":"4:56:40","wait":"2:25:50","pass":"0:14:00","km":151.2},"36":{"s":"10:51:00","e":"18:38:00","tot":"7:47:00","drv":"4:52:40","wait":"1:32:20","pass":"0:14:00","km":151.2},"37":{"s":"11:04:00","e":"20:16:30","tot":"9:12:30","drv":"4:25:20","wait":"2:45:40","pass":"0:14:00","km":130.2},"38":{"s":"12:22:00","e":"21:01:30","tot":"8:39:30","drv":"4:20:00","wait":"3:15:30","pass":"0:14:00","km":132.8},"39":{"s":"12:35:00","e":"21:28:30","tot":"8:53:30","drv":"4:53:40","wait":"2:37:50","pass":"0:14:00","km":151.2}};
+    const DIA_DB_P = {"ord":{"1":["6:21","15:50"],"2":["6:33","16:44"],"3":["6:45","17:32"],"4":["6:51","17:38"],"5":["6:56","15:35"],"6":["7:01","16:23"],"7":["7:05","17:44"],"8":["7:10","18:24"],"9":["7:14","18:13"],"10":["7:18","18:18"],"11":["7:22","18:03"],"12":["7:30","16:59"],"13":["7:38","18:38"],"14":["7:45","18:52"],"15":["7:48","19:11"],"16":["7:54","19:08"],"17":["7:57","20:08"],"18":["8:03","19:31"],"19":["8:10","20:04"],"20":["8:13","20:01"],"21":["9:15","19:39"],"22":["9:45","20:13"],"23":["9:56","20:40"],"24":["10:12","20:17"],"25":["10:48","20:14"],"26":["10:57","19:44"],"27":["11:00","20:48"],"28":["11:09","19:59"],"29":["11:24","21:05"],"30":["6:36","15:44"],"31":["6:56","14:56"],"32":["7:01","18:08"],"33":["7:06","17:08"],"34":["7:12","17:32"],"35":["7:19","18:20"],"36":["7:30","20:07"],"37":["7:35","20:52"],"38":["7:40","20:27"],"39":["8:10","20:37"],"40":["8:33","21:03"],"51":["9:31","17:02"],"52":["9:37","17:54"],"53":["9:42","17:14"],"54":["10:24","18:11"],"대1":null,"대2":null,"대3":null,"대4":null,"대5":null,"대6":null,"대7":null,"대8":null},"hol":{"1":["6:45","15:13"],"2":["6:59","16:21"],"3":["7:06","15:48"],"4":["7:27","17:00"],"5":["7:34","15:03"],"6":["7:41","17:43"],"7":["7:45","18:09"],"8":["7:54","15:16"],"9":["8:08","18:25"],"10":["8:21","18:22"],"11":["8:27","18:18"],"12":["8:34","18:38"],"13":["8:50","18:51"],"14":["9:00","18:32"],"15":["9:39","18:48"],"16":["9:52","18:35"],"17":["9:56","19:14"],"18":["10:15","17:36"],"19":["11:17","19:04"],"20":["11:27","18:58"],"21":["11:30","21:06"],"22":["11:43","20:19"],"23":["11:49","20:33"],"24":["11:53","20:39"],"25":["12:02","21:00"],"26":null,"27":null,"28":null,"29":null,"30":["7:55","15:09"],"31":["9:06","14:43"],"32":["9:19","16:27"],"33":["8:27","18:32"],"34":["9:32","18:45"],"35":["9:58","18:25"],"36":["10:51","18:38"],"37":["11:04","20:16"],"38":["12:22","21:01"],"39":["12:35","21:28"],"40":null,"대1":null,"대2":null,"대3":null,"대4":null,"대5":null,"대6":null,"대7":null,"대8":null},"ordord":{"61":["17:00","8:00"],"62":["17:12","8:47"],"63":["17:23","8:08"],"64":["17:28","7:51"],"65":["17:30","9:41"],"66":["17:34","9:03"],"67":["17:48","9:00"],"68":["18:06","7:46"],"69":["18:25","8:24"],"70":["17:21","9:47"],"71":["18:37","8:12"],"72":["18:49","8:20"],"73":["19:18","8:28"],"74":["19:23","8:35"],"75":["19:58","8:38"],"76":["20:15","8:44"],"77":["20:27","8:50"],"78":["20:34","6:52"],"79":["20:55","7:11"],"80":["21:02","7:23"],"81":["17:00","9:58"],"82":["17:18","9:23"],"83":["17:30","10:23"],"84":["17:50","10:11"],"85":["20:15","8:25"],"86":["20:24","9:00"],"87":["21:52","6:52"],"대61":null,"대62":null,"대63":null,"대64":null,"대65":null,"대66":null},"ordhol":{"61":["17:00","7:49"],"62":["17:12","6:30"],"63":["17:23","6:51"],"64":["17:28","7:09"],"65":["17:30","8:35"],"66":["17:34","9:40"],"67":["17:48","7:34"],"68":["18:06","8:17"],"69":["18:25","8:58"],"70":["17:21","8:44"],"71":["18:37","7:21"],"72":["18:49","9:11"],"73":["19:18","8:31"],"74":["19:23","9:24"],"75":["19:58","7:56"],"76":["20:15","8:24"],"77":["20:27","9:17"],"78":["20:34","6:50"],"79":["20:55","7:07"],"80":["21:02","6:05"],"81":["17:00","6:41"],"82":["17:18","8:31"],"83":["17:30","9:17"],"84":["17:50","7:05"],"85":["20:15","7:27"],"86":["20:24","8:45"],"87":["21:52","6:54"],"대61":null,"대62":null,"대63":null,"대64":null,"대65":null,"대66":null},"holord":{"61":["17:32","8:28"],"62":["17:45","7:46"],"63":["17:48","9:03"],"64":["17:58","8:12"],"65":["18:24","8:28"],"66":["19:23","8:38"],"67":["19:29","8:00"],"68":["19:32","9:47"],"69":["19:43","7:51"],"70":["20:10","8:08"],"71":["20:23","8:47"],"72":["20:42","8:44"],"73":["20:44","8:50"],"74":["20:55","8:24"],"75":["21:08","9:41"],"76":["21:22","8:35"],"77":["22:25","8:20"],"78":["19:49","6:52"],"79":["20:16","7:11"],"80":["20:29","7:23"],"81":["17:35","9:00"],"82":["17:48","9:58"],"83":["18:13","9:23"],"84":["20:11","10:11"],"85":["21:11","9:40"],"86":["21:44","10:23"],"87":["20:38","6:52"],"대61":null,"대62":null,"대63":null,"대64":null,"대65":null,"대66":null},"holhol":{"61":null,"62":null,"63":null,"64":null,"65":["17:32","8:23"],"66":["17:45","9:40"],"67":["17:48","8:31"],"68":["18:24","7:56"],"69":["17:58","8:24"],"70":["19:23","9:17"],"71":["19:29","7:49"],"72":["19:43","8:17"],"73":["20:10","8:44"],"74":["20:23","8:58"],"75":["20:42","9:24"],"76":["20:55","9:11"],"77":["21:22","8:16"],"78":["19:49","6:50"],"79":["20:16","7:07"],"80":["20:29","7:21"],"81":["17:35","9:17"],"82":["17:48","8:45"],"83":["18:13","8:31"],"84":["20:11","9:15"],"85":["21:11","7:05"],"86":["21:44","7:27"],"87":["20:38","6:54"],"대61":null,"대62":null,"대63":null,"대64":null,"대65":null,"대66":null}};
+    const DIA_DETAIL_HOL = {"1":{"s":"6:45:40","e":"15:13:20","tot":"8:41:40","drv":"4:07:00","wait":"1:18:40","pass":"1:08:00","km":133},"2":{"s":"6:59:40","e":"16:21:10","tot":"9:35:30","drv":"4:52:40","wait":"3:06:50","pass":"0:28:00","km":151.2},"3":{"s":"7:06:40","e":"15:48:40","tot":"8:56:00","drv":"3:33:40","wait":"3:24:20","pass":"1:08:00","km":109.2},"4":{"s":"7:27:40","e":"17:00:10","tot":"9:10:40","drv":"3:52:40","wait":"4:00:00","pass":"0:28:00","km":111.8},"5":{"s":"7:34:40","e":"15:03:10","tot":"7:28:30","drv":"3:45:10","wait":"1:59:20","pass":"0:54:00","km":112},"6":{"s":"7:41:40","e":"17:43:20","tot":"10:15:40","drv":"4:48:10","wait":"3:47:30","pass":"0:14:00","km":151.2},"7":{"s":"7:45:50","e":"18:09:20","tot":"10:37:30","drv":"4:18:50","wait":"3:56:40","pass":"0:14:00","km":127.4},"8":{"s":"7:54:40","e":"15:16:10","tot":"7:35:30","drv":"4:12:20","wait":"1:47:10","pass":"0:28:00","km":127.4},"9":{"s":"8:08:10","e":"18:25:10","tot":"10:18:30","drv":"4:02:20","wait":"3:40:10","pass":"0:28:00","km":127.4},"10":{"s":"8:21:10","e":"18:22:20","tot":"10:15:10","drv":"4:35:10","wait":"3:46:30","pass":"0:28:00","km":148.4},"11":{"s":"8:27:40","e":"18:18:40","tot":"10:05:00","drv":"4:57:10","wait":"3:49:50","pass":"0:28:00","km":151.2},"12":{"s":"8:34:10","e":"18:38:10","tot":"10:18:00","drv":"3:27:10","wait":"3:48:50","pass":"0:54:00","km":109.2},"13":{"s":"8:50:00","e":"18:51:40","tot":"9:22:20","drv":"4:04:20","wait":"4:00:00","pass":"0:28:00","km":124.6},"14":{"s":"9:00:10","e":"18:32:10","tot":"9:46:00","drv":"4:53:10","wait":"3:16:50","pass":"0:28:00","km":151.2},"15":{"s":"9:39:10","e":"18:48:20","tot":"9:23:10","drv":"4:48:10","wait":"2:41:30","pass":"0:28:00","km":151.2},"16":{"s":"9:52:10","e":"18:35:20","tot":"8:57:10","drv":"4:35:10","wait":"2:28:30","pass":"0:28:00","km":148.4},"17":{"s":"9:56:20","e":"19:14:20","tot":"9:32:00","drv":"4:12:20","wait":"3:58:10","pass":"0:14:00","km":127.4},"18":{"s":"10:15:50","e":"17:36:50","tot":"7:35:00","drv":"3:31:10","wait":"2:05:50","pass":"1:08:00","km":109.2},"19":{"s":"11:17:10","e":"19:04:10","tot":"8:01:00","drv":"4:39:40","wait":"1:45:20","pass":"0:28:00","km":148.4},"20":{"s":"11:27:20","e":"18:58:10","tot":"7:44:50","drv":"3:37:00","wait":"2:49:50","pass":"0:28:00","km":103.6},"21":{"s":"11:30:10","e":"21:06:50","tot":"9:50:40","drv":"4:45:40","wait":"3:47:00","pass":"0:28:00","km":148.4},"22":{"s":"11:43:10","e":"20:19:50","tot":"8:50:40","drv":"4:52:40","wait":"2:22:30","pass":"0:28:00","km":151.2},"23":{"s":"11:49:40","e":"20:33:20","tot":"8:57:40","drv":"4:35:10","wait":"2:29:00","pass":"0:28:00","km":148.4},"24":{"s":"11:53:20","e":"20:39:50","tot":"9:00:30","drv":"4:44:10","wait":"2:58:20","pass":"0:28:00","km":148.4},"25":{"s":"12:02:40","e":"21:00:20","tot":"9:11:40","drv":"4:35:10","wait":"2:42:30","pass":"0:28:00","km":148.4},"30":{"s":"7:55:00","e":"15:09:30","tot":"7:14:30","drv":"4:57:10","wait":"1:13:20","pass":"0:14:00","km":151.2},"31":{"s":"9:06:00","e":"14:43:30","tot":"5:37:30","drv":"2:59:00","wait":"1:04:30","pass":"0:14:00","km":93.8},"32":{"s":"9:19:00","e":"16:27:30","tot":"6:54:30","drv":"4:06:50","wait":"1:27:40","pass":"0:00:00","km":127.4},"33":{"s":"8:27:30","e":"18:32:30","tot":"10:05:00","drv":"4:48:10","wait":"2:56:50","pass":"0:14:00","km":151.2},"34":{"s":"9:32:30","e":"18:45:30","tot":"9:13:00","drv":"4:48:10","wait":"2:18:50","pass":"0:00:00","km":151.2},"35":{"s":"9:58:30","e":"18:25:00","tot":"8:26:30","drv":"4:56:40","wait":"2:25:50","pass":"0:14:00","km":151.2},"36":{"s":"10:51:00","e":"18:38:00","tot":"7:47:00","drv":"4:52:40","wait":"1:32:20","pass":"0:14:00","km":151.2},"37":{"s":"11:04:00","e":"20:16:30","tot":"9:12:30","drv":"4:25:20","wait":"2:45:40","pass":"0:14:00","km":130.2},"38":{"s":"12:22:00","e":"21:01:30","tot":"8:39:30","drv":"4:20:00","wait":"3:15:30","pass":"0:14:00","km":132.8},"39":{"s":"12:35:00","e":"21:28:30","tot":"8:53:30","drv":"4:53:40","wait":"2:37:50","pass":"0:14:00","km":151.2}};
     const MODE_KO = { ord: '평일', hol: '휴일', ordord: '평평', ordhol: '평휴', holord: '휴평', holhol: '휴휴' };
 
     function isHolidayOrWeekendDate(y, m, d) {
@@ -5324,7 +5398,12 @@
 
     function buildAutoFillPlan() {
       const refDateStr = document.getElementById('afRefDate').value;
-      const refDia = String(document.getElementById('afRefDia').value || '').trim().replace(/\s+/g, '').replace(/번$/, '');
+      const refDia = String(document.getElementById('afRefDia').value || '')
+        .trim()
+        .replace(/\s+/g, '')
+        .replace(/번$/, '')
+        .replace(/^대0+(\d)/, '대$1')
+        .replace(/^0+(\d)/, '$1');
       const startY = parseInt(document.getElementById('afStartYear').value, 10);
       const startM = parseInt(document.getElementById('afStartMonth').value, 10);
       const count = parseInt(document.getElementById('afMonthCount').value, 10);
@@ -5366,6 +5445,7 @@
             if (unhyuSamples.length < 6) unhyuSamples.push(`${m}/${d} 야운(${code}·휴휴)`);
           }
         }
+        let prevMonthLastUnhyuNight = false;
         for (let d = 2; d <= total; d++) {
           if (daysObj[d].baseType === 'off' && daysObj[d - 1].baseType === 'unhyu_night') baseRest++;
         }
@@ -5375,9 +5455,12 @@
           const pDiff = toUtcDayNumber(py, pm, pd) - refDayNum;
           const pIdx = ((refIdx + pDiff) % spec.len + spec.len) % spec.len;
           const pCell = codeToCell(spec.arr[pIdx], py, pm, pd, applyUnhyu, dayUnhyuSet, nightUnhyuSet);
-          if (pCell.baseType === 'unhyu_night') baseRest++;
+          if (pCell.baseType === 'unhyu_night') {
+            baseRest++;
+            prevMonthLastUnhyuNight = true;
+          }
         }
-        months.push({ year: y, month: m, days: daysObj, baseRest });
+        months.push({ year: y, month: m, days: daysObj, baseRest, prevMonthLastUnhyuNight });
       }
       return { months, totalDayUnhyu, totalNightUnhyu, unhyuSamples };
     }
@@ -5432,6 +5515,7 @@
         banner.innerHTML = `<span>${detected.sourceYear}년 ${detected.sourceMonth}월 패턴 감지됨 (${detected.refDateStr} = <b>${detected.refDia}</b>)</span><button id="btnUseDetectedDia" type="button" class="px-2 py-1 rounded-md text-[10px] font-extrabold bg-emerald-600 text-white shrink-0">자동 넣기</button>`;
         const btnUse = document.getElementById('btnUseDetectedDia');
         if (btnUse) btnUse.addEventListener('click', () => {
+          setAfCycleMode(detected.mode, false);
           document.getElementById('afRefDate').value = detected.refDateStr;
           document.getElementById('afRefDia').value = detected.refDia;
           document.getElementById('afStartYear').value = String(detected.sourceYear);
@@ -5474,14 +5558,31 @@
         const existingRec = state.records[k];
         const existingShifts = (keepShifts && existingRec && existingRec.shifts) ? existingRec.shifts : {};
         const existingChanges = (keepShifts && existingRec && existingRec.changes) ? existingRec.changes : {};
+        const existingNightOverrides = (keepShifts && existingRec && existingRec.nightOverrides) ? existingRec.nightOverrides : null;
+        let adjustedBaseRest = item.baseRest;
+        for (const [dKey, ch] of Object.entries(existingChanges)) {
+          if (!ch || (ch.type !== 'leave' && ch.type !== 'official')) continue;
+          const dNum = parseInt(dKey, 10);
+          const cell = item.days[dNum];
+          if (!cell) continue;
+          if (cell.baseType === 'rest' || cell.baseType === 'unhyu' || cell.baseType === 'unhyu_night') {
+            adjustedBaseRest = Math.max(0, adjustedBaseRest - 1);
+          } else if (cell.baseType === 'off') {
+            const prevIsNightUnhyu = dNum > 1
+              ? Boolean(item.days[dNum - 1] && item.days[dNum - 1].baseType === 'unhyu_night')
+              : Boolean(item.prevMonthLastUnhyuNight);
+            if (prevIsNightUnhyu) adjustedBaseRest = Math.max(0, adjustedBaseRest - 1);
+          }
+        }
         state.records[k] = {
           year: item.year,
           month: item.month,
-          baseRest: item.baseRest,
+          baseRest: adjustedBaseRest,
           source: 'autofill',
           days: item.days,
           shifts: existingShifts,
           changes: existingChanges,
+          ...(existingNightOverrides && Object.keys(existingNightOverrides).length ? { nightOverrides: existingNightOverrides } : {}),
           updatedAt: nowIso
         };
       }
@@ -5895,7 +5996,7 @@
     // Source: Official 2024.08.05(평일/평평), 2024.05.01(평휴/휴평/휴휴) & 휴일 주간 PDFs
     // Format: [계(H:MM:SS), 심야(H:MM:SS|''), 출근(H:MM:SS)]
     // =========================================================================
-    const DIA_TIME_DB = {"ord":{"1":["9:43:10","","6:21:40"],"2":["10:25:10","","6:33:40"],"3":["11:01:20","","6:45:30"],"4":["11:01:50","","6:51:00"],"5":["8:53:30","","6:56:10"],"6":["9:36:30","","7:01:10"],"7":["10:53:00","","7:05:50"],"8":["10:04:10","","7:10:20"],"9":["10:33:00","","7:14:50"],"10":["10:27:50","","7:18:50"],"11":["10:45:30","","7:22:50"],"12":["9:42:50","","7:30:50"],"13":["11:01:10","","7:38:10"],"14":["10:33:10","","7:45:10"],"15":["9:30:30","","7:48:50"],"16":["10:46:30","","7:54:20"],"17":["11:18:30","","7:57:20"],"18":["11:11:00","","8:03:00"],"19":["11:08:50","","8:10:30"],"20":["10:30:10","","8:13:30"],"21":["10:37:10","","9:15:20"],"22":["10:30:10","","9:45:40"],"23":["10:42:40","","9:56:50"],"24":["9:25:20","","10:12:50"],"25":["9:32:30","","10:48:50"],"26":["8:53:50","","10:57:40"],"27":["10:01:20","","11:00:50"],"28":["8:56:20","","11:09:40"],"29":["9:55:00","","11:24:50"],"30":["9:07:30","","6:36:30"],"31":["8:00:00","","6:56:00"],"32":["10:00:40","","7:01:00"],"33":["10:01:30","","7:06:30"],"34":["10:19:30","","7:12:30"],"35":["9:43:40","","7:19:00"],"36":["11:28:40","","7:30:00"],"37":["10:57:40","","7:35:30"],"38":["10:32:00","","7:40:00"],"39":["11:06:30","","8:10:00"],"40":["10:15:10","","8:33:00"],"51":["7:45:00","","9:31:50"],"52":["8:30:50","","9:37:20"],"53":["7:46:30","","9:42:20"],"54":["8:00:20","","10:24:50"]},"ordord":{"61":["11:48:20","4:34:50","17:00:50"],"62":["11:49:20","4:00:50","17:12:50"],"63":["11:41:50","4:42:50","17:23:50"],"64":["11:46:40","5:10:20","17:28:50"],"65":["10:35:30","3:12:30","17:30:20"],"66":["10:37:40","3:32:20","17:34:00"],"67":["11:53:00","4:26:50","17:48:20"],"68":["10:26:00","4:32:30","18:06:40"],"69":["11:50:10","5:36:50","18:25:20"],"70":["11:35:50","3:59:00","17:21:10"],"71":["11:23:50","5:51:00","18:37:30"],"72":["10:56:40","5:11:40","18:49:50"],"73":["11:25:20","6:43:30","19:18:50"],"74":["11:05:10","5:39:50","19:23:50"],"75":["11:28:10","7:15:30","19:58:10"],"76":["11:25:30","7:30:30","20:15:50"],"77":["11:30:00","7:46:30","20:27:50"],"78":["10:32:20","8:00:00","20:34:20"],"79":["10:30:20","8:00:00","20:55:20"],"80":["10:35:20","8:00:00","21:02:20"],"81":["11:47:20","3:44:50","17:00:30"],"82":["8:31:20","2:32:30","17:18:00"],"83":["11:12:10","3:44:20","17:30:00"],"84":["10:32:10","4:12:20","17:50:00"],"85":["10:22:00","6:58:30","20:15:00"],"86":["11:36:30","7:23:30","20:24:30"],"87":["8:59:40","8:00:00","21:52:30"]},"ordhol":{"61":["11:37:40","4:34:50","17:00:50"],"62":["10:10:30","4:39:20","17:12:50"],"63":["10:24:50","4:42:50","17:23:50"],"64":["10:40:20","4:45:20","17:28:50"],"65":["9:47:40","3:44:30","17:30:00"],"66":["10:35:00","3:32:20","17:34:00"],"67":["10:34:20","4:33:50","17:48:20"],"68":["9:36:30","3:54:20","18:06:40"],"69":["11:45:40","4:58:50","18:25:20"],"70":["10:46:00","4:46:00","17:21:10"],"71":["10:28:10","5:51:00","18:37:30"],"72":["10:47:30","4:43:10","18:49:50"],"73":["11:24:20","6:43:30","19:18:50"],"74":["11:50:40","5:36:20","19:23:50"],"75":["10:42:50","7:15:30","19:58:10"],"76":["10:46:20","7:30:30","20:15:50"],"77":["10:39:50","7:47:00","20:27:50"],"78":["10:30:20","8:00:00","20:34:20"],"79":["10:26:00","8:00:00","20:55:20"],"80":["9:17:30","8:00:00","21:02:20"],"81":["10:04:10","5:30:40","17:00:30"],"82":["8:29:10","2:32:30","17:18:00"],"83":["10:20:10","3:11:20","17:30:00"],"84":["8:48:30","3:39:20","17:50:00"],"85":["10:18:40","7:06:40","20:15:00"],"86":["10:41:10","7:29:00","20:24:30"],"87":["9:01:40","8:00:00","21:52:30"]},"holord":{"61":["10:18:10","3:39:50","17:32:20"],"62":["10:17:40","4:02:50","17:45:20"],"63":["9:10:30","2:13:20","17:48:10"],"64":["10:17:50","4:05:50","17:58:20"],"65":["8:50:20","2:42:10","18:24:20"],"66":["8:41:40","3:54:40","19:23:20"],"67":["11:40:10","6:55:40","19:29:50"],"68":["10:28:10","4:32:50","19:43:20"],"69":["11:28:00","7:06:10","19:43:20"],"70":["11:37:40","7:25:10","20:10:20"],"71":["11:49:40","7:11:40","20:23:20"],"72":["8:32:10","5:04:10","20:42:50"],"73":["10:17:40","7:17:00","20:44:40"],"74":["11:42:50","8:00:00","20:55:50"],"75":["8:32:00","4:29:00","21:08:50"],"76":["10:45:30","7:19:10","21:22:50"],"77":["8:45:10","6:10:20","22:25:10"],"78":["11:16:50","8:00:00","19:49:50"],"79":["11:08:50","8:00:00","20:16:50"],"80":["11:07:20","8:00:00","20:29:50"],"81":["10:44:50","3:40:20","17:35:00"],"82":["11:04:30","3:42:00","17:48:00"],"83":["9:33:40","4:35:30","18:13:30"],"84":["8:55:10","4:53:50","20:11:30"],"85":["11:53:10","7:24:10","21:11:30"],"86":["9:04:00","5:35:10","21:44:00"],"87":["10:13:00","8:00:00","20:38:30"]},"holhol":{"65":["9:31:00","3:06:50","17:32:20"],"66":["10:17:10","3:19:50","17:45:20"],"67":["9:07:50","2:46:20","17:48:10"],"68":["9:34:00","4:32:50","18:24:20"],"69":["9:34:20","4:14:00","17:58:20"],"70":["10:48:50","6:51:30","19:23:20"],"71":["11:29:30","6:55:40","19:29:50"],"72":["11:29:30","6:41:10","19:43:20"],"73":["11:35:50","6:47:10","20:10:20"],"74":["11:36:00","6:47:10","20:23:20"],"75":["7:37:10","4:31:10","20:42:50"],"76":["10:52:00","6:53:40","20:55:50"],"77":["10:23:10","7:15:40","21:22:50"],"78":["11:14:50","8:00:00","19:49:50"],"79":["11:04:50","8:00:00","20:16:50"],"80":["11:05:20","8:00:00","20:29:50"],"81":["10:18:10","3:00:20","17:35:00"],"82":["9:29:10","3:41:30","17:48:00"],"83":["9:31:30","4:35:30","18:13:30"],"84":["8:17:00","4:53:50","20:11:30"],"85":["9:53:40","8:00:00","21:11:30"],"86":["9:23:00","7:40:00","21:44:00"],"87":["10:15:00","8:00:00","20:38:30"]},"hol":{"1":["8:41:40","","6:45:40"],"2":["9:35:30","","6:59:40"],"3":["8:56:00","","7:06:40"],"4":["9:10:40","","7:27:40"],"5":["7:28:30","","7:34:40"],"6":["10:15:40","","7:41:40"],"7":["10:37:30","","7:45:50"],"8":["7:35:30","","7:54:40"],"9":["10:18:30","","8:08:10"],"10":["10:15:10","","8:21:10"],"11":["10:05:00","","8:27:40"],"12":["10:18:00","","8:34:10"],"13":["9:22:20","","8:50:00"],"14":["9:46:00","","9:00:10"],"15":["9:23:10","","9:39:10"],"16":["8:57:10","","9:52:10"],"17":["9:32:00","","9:56:20"],"18":["7:35:00","","10:15:50"],"19":["8:01:00","","11:17:10"],"20":["7:44:50","","11:27:20"],"21":["9:50:40","","11:30:10"],"22":["8:50:40","","11:43:10"],"23":["8:57:40","","11:49:40"],"24":["9:00:30","","11:53:20"],"25":["9:11:40","","12:02:40"],"30":["7:14:30","","7:55:00"],"31":["5:37:30","","9:06:00"],"32":["6:54:30","","9:19:00"],"33":["10:05:00","","8:27:30"],"34":["9:13:00","","9:32:30"],"35":["8:26:30","","9:58:30"],"36":["7:47:00","","10:51:00"],"37":["9:12:30","","11:04:00"],"38":["8:39:30","","12:22:00"],"39":["8:53:30","","12:35:00"]}};
+    const DIA_TIME_DB = {"ord":{"1":["9:43:10","","6:21:40"],"2":["10:25:10","","6:33:40"],"3":["11:01:20","","6:45:30"],"4":["11:01:50","","6:51:00"],"5":["8:53:30","","6:56:10"],"6":["9:36:30","","7:01:10"],"7":["10:53:00","","7:05:50"],"8":["10:04:10","","7:10:20"],"9":["10:33:00","","7:14:50"],"10":["10:27:50","","7:18:50"],"11":["10:45:30","","7:22:50"],"12":["9:42:50","","7:30:50"],"13":["11:01:10","","7:38:10"],"14":["10:33:10","","7:45:10"],"15":["9:30:30","","7:48:50"],"16":["10:46:30","","7:54:20"],"17":["11:18:30","","7:57:20"],"18":["11:11:00","","8:03:00"],"19":["11:08:50","","8:10:30"],"20":["10:30:10","","8:13:30"],"21":["10:37:10","","9:15:20"],"22":["10:30:10","","9:45:40"],"23":["10:42:40","","9:56:50"],"24":["9:25:20","","10:12:50"],"25":["9:32:30","","10:48:50"],"26":["8:53:50","","10:57:40"],"27":["10:01:20","","11:00:50"],"28":["8:56:20","","11:09:40"],"29":["9:55:00","","11:24:50"],"30":["9:07:30","","6:36:30"],"31":["8:00:00","","6:56:00"],"32":["10:00:40","","7:01:00"],"33":["10:01:30","","7:06:30"],"34":["10:19:30","","7:12:30"],"35":["9:43:40","","7:19:00"],"36":["11:28:40","","7:30:00"],"37":["10:57:40","","7:35:30"],"38":["10:32:00","","7:40:00"],"39":["11:06:30","","8:10:00"],"40":["10:15:10","","8:33:00"],"51":["7:45:00","","9:31:50"],"52":["8:30:50","","9:37:20"],"53":["7:46:30","","9:42:20"],"54":["8:00:20","","10:24:50"]},"ordord":{"61":["11:48:20","4:34:50","17:00:50"],"62":["11:49:20","4:00:50","17:12:50"],"63":["11:41:50","4:42:50","17:23:50"],"64":["11:46:40","5:10:20","17:28:50"],"65":["10:35:30","3:12:30","17:30:20"],"66":["10:37:40","3:32:20","17:34:00"],"67":["11:53:00","4:26:50","17:48:20"],"68":["10:26:00","4:32:30","18:06:40"],"69":["11:50:10","5:36:50","18:25:20"],"70":["11:35:50","3:59:00","17:21:10"],"71":["11:23:50","5:51:00","18:37:30"],"72":["10:56:40","5:11:40","18:49:50"],"73":["11:25:20","6:43:30","19:18:50"],"74":["11:05:10","5:39:50","19:23:50"],"75":["11:28:10","7:15:30","19:58:10"],"76":["11:25:30","7:30:30","20:15:50"],"77":["11:30:00","7:46:30","20:27:50"],"78":["10:32:20","8:00:00","20:34:20"],"79":["10:30:20","8:00:00","20:55:20"],"80":["10:35:20","8:00:00","21:02:20"],"81":["11:47:20","3:44:50","17:00:30"],"82":["8:31:20","2:32:30","17:18:00"],"83":["11:12:10","3:44:20","17:30:00"],"84":["10:32:10","4:12:20","17:50:00"],"85":["10:22:00","6:58:30","20:15:00"],"86":["11:36:30","7:23:30","20:24:30"],"87":["8:59:40","8:00:00","21:52:30"]},"ordhol":{"61":["11:37:40","4:34:50","17:00:50"],"62":["10:10:30","4:39:20","17:12:50"],"63":["10:24:50","4:42:50","17:23:50"],"64":["10:40:20","4:45:20","17:28:50"],"65":["9:47:40","3:44:30","17:30:00"],"66":["10:35:00","3:32:20","17:34:00"],"67":["10:34:20","4:33:50","17:48:20"],"68":["9:36:30","3:54:20","18:06:40"],"69":["11:45:40","4:58:50","18:25:20"],"70":["10:46:00","4:46:00","17:21:10"],"71":["10:28:10","5:51:00","18:37:30"],"72":["10:47:30","4:43:10","18:49:50"],"73":["11:24:20","6:43:30","19:18:50"],"74":["11:50:40","5:36:20","19:23:50"],"75":["10:42:50","7:15:30","19:58:10"],"76":["10:46:20","7:30:30","20:15:50"],"77":["10:39:50","7:47:00","20:27:50"],"78":["10:30:20","8:00:00","20:34:20"],"79":["10:26:00","8:00:00","20:55:20"],"80":["9:17:30","8:00:00","21:02:20"],"81":["10:04:10","5:30:40","17:00:30"],"82":["8:29:10","2:32:30","17:18:00"],"83":["10:20:10","3:11:20","17:30:00"],"84":["8:48:30","3:39:20","17:50:00"],"85":["10:18:40","7:06:40","20:15:00"],"86":["10:41:10","7:29:00","20:24:30"],"87":["9:01:40","8:00:00","21:52:30"]},"holord":{"61":["10:18:10","3:39:50","17:32:20"],"62":["10:17:40","4:02:50","17:45:20"],"63":["9:10:30","2:13:20","17:48:10"],"64":["10:17:50","4:05:50","17:58:20"],"65":["8:50:20","2:42:10","18:24:20"],"66":["8:41:40","3:54:40","19:23:20"],"67":["11:40:10","6:55:40","19:29:50"],"68":["10:28:10","4:32:50","19:32:20"],"69":["11:28:00","7:06:10","19:43:20"],"70":["11:37:40","7:25:10","20:10:20"],"71":["11:49:40","7:11:40","20:23:20"],"72":["8:32:10","5:04:10","20:42:50"],"73":["10:17:40","7:17:00","20:44:40"],"74":["11:42:50","8:00:00","20:55:50"],"75":["8:32:00","4:29:00","21:08:50"],"76":["10:45:30","7:19:10","21:22:50"],"77":["8:45:10","6:10:20","22:25:10"],"78":["11:16:50","8:00:00","19:49:50"],"79":["11:08:50","8:00:00","20:16:50"],"80":["11:07:20","8:00:00","20:29:50"],"81":["10:44:50","3:40:20","17:35:00"],"82":["11:04:30","3:42:00","17:48:00"],"83":["9:33:40","4:35:30","18:13:30"],"84":["8:55:10","4:53:50","20:11:30"],"85":["11:53:10","7:24:10","21:11:30"],"86":["9:04:00","5:35:10","21:44:00"],"87":["10:13:00","8:00:00","20:38:30"]},"holhol":{"65":["9:31:00","3:06:50","17:32:20"],"66":["10:17:10","3:19:50","17:45:20"],"67":["9:07:50","2:46:20","17:48:10"],"68":["9:34:00","4:32:50","18:24:20"],"69":["9:34:20","4:14:00","17:58:20"],"70":["10:48:50","6:51:30","19:23:20"],"71":["11:29:30","6:55:40","19:29:50"],"72":["11:29:30","6:41:10","19:43:20"],"73":["11:35:50","6:47:10","20:10:20"],"74":["11:36:00","6:47:10","20:23:20"],"75":["7:37:10","4:31:10","20:42:50"],"76":["10:52:00","6:53:40","20:55:50"],"77":["10:23:10","7:15:40","21:22:50"],"78":["11:14:50","8:00:00","19:49:50"],"79":["11:04:50","8:00:00","20:16:50"],"80":["11:05:20","8:00:00","20:29:50"],"81":["10:18:10","3:00:20","17:35:00"],"82":["9:29:10","3:41:30","17:48:00"],"83":["9:31:30","4:35:30","18:13:30"],"84":["8:17:00","4:53:50","20:11:30"],"85":["9:53:40","8:00:00","21:11:30"],"86":["9:23:00","7:40:00","21:44:00"],"87":["10:15:00","8:00:00","20:38:30"]},"hol":{"1":["8:41:40","","6:45:40"],"2":["9:35:30","","6:59:40"],"3":["8:56:00","","7:06:40"],"4":["9:10:40","","7:27:40"],"5":["7:28:30","","7:34:40"],"6":["10:15:40","","7:41:40"],"7":["10:37:30","","7:45:50"],"8":["7:35:30","","7:54:40"],"9":["10:18:30","","8:08:10"],"10":["10:15:10","","8:21:10"],"11":["10:05:00","","8:27:40"],"12":["10:18:00","","8:34:10"],"13":["9:22:20","","8:50:00"],"14":["9:46:00","","9:00:10"],"15":["9:23:10","","9:39:10"],"16":["8:57:10","","9:52:10"],"17":["9:32:00","","9:56:20"],"18":["7:35:00","","10:15:50"],"19":["8:01:00","","11:17:10"],"20":["7:44:50","","11:27:20"],"21":["9:50:40","","11:30:10"],"22":["8:50:40","","11:43:10"],"23":["8:57:40","","11:49:40"],"24":["9:00:30","","11:53:20"],"25":["9:11:40","","12:02:40"],"30":["7:14:30","","7:55:00"],"31":["5:37:30","","9:06:00"],"32":["6:54:30","","9:19:00"],"33":["10:05:00","","8:27:30"],"34":["9:13:00","","9:32:30"],"35":["8:26:30","","9:58:30"],"36":["7:47:00","","10:51:00"],"37":["9:12:30","","11:04:00"],"38":["8:39:30","","12:22:00"],"39":["8:53:30","","12:35:00"]}};
     const WAGE_CFG_KEY = 'calc7lines_wage_v1';
 
     function parseHmsToSec(hms) {
@@ -5906,21 +6007,9 @@
       return 0;
     }
 
-    function formatSecToHm(sec) {
-      const s = Math.max(0, Math.round(sec || 0));
-      const totalMin = Math.round(s / 60);
-      const h = Math.floor(totalMin / 60);
-      const m = totalMin % 60;
-      return `${h}시간 ${String(m).padStart(2, '0')}분`;
-    }
-
-    // Official 2025.1.1 Pay Table (서울교통공사 보수규정 별표 1, 2026.05.21 개정)
-    const PAY_TABLE_2025 = {"1":{"1":4425400,"2":4479900,"3":4534600,"4":4589100,"5":4648500,"6":4703400,"7":4758000,"8":4868500,"9":4924200,"10":4982100,"11":5036000,"12":5091100,"13":5144300,"14":5209200,"15":5261700,"16":5325700,"17":5380200,"18":5444800,"19":5498700,"20":5561900,"21":5616800,"22":5681600,"23":5735500,"24":5800200,"25":5865800,"26":5930200,"27":5996700,"28":6062800,"29":6128600,"30":6194700,"31":6260700,"32":6326800,"33":6393100,"34":6458600,"35":6525000,"36":6572400,"37":6619500,"38":6666600,"39":6713900,"40":6761000},"2":{"1":4044200,"2":4098500,"3":4152700,"4":4207800,"5":4266700,"6":4321600,"7":4376700,"8":4486900,"9":4542700,"10":4600400,"11":4654200,"12":4709400,"13":4763200,"14":4826900,"15":4879400,"16":4942700,"17":4996900,"18":5060500,"19":5115000,"20":5177800,"21":5232500,"22":5296200,"23":5350300,"24":5413900,"25":5478600,"26":5542400,"27":5608200,"28":5673500,"29":5738700,"30":5804100,"31":5869000,"32":5934100,"33":6000400,"34":6065800,"35":6131500,"36":6178700,"37":6226200,"38":6273200,"39":6320400,"40":6367900},"3":{"1":3749700,"2":3803900,"3":3858400,"4":3913200,"5":3972400,"6":4027400,"7":4082300,"8":4192500,"9":4248500,"10":4306000,"11":4360200,"12":4415100,"13":4468400,"14":4531900,"15":4584600,"16":4647100,"17":4701300,"18":4764700,"19":4818800,"20":4880800,"21":4935400,"22":4999300,"23":5053100,"24":5116300,"25":5180400,"26":5243600,"27":5308400,"28":5373400,"29":5437700,"30":5502900,"31":5567100,"32":5631800,"33":5696100,"34":5761400,"35":5826200,"36":5873600,"37":5920800,"38":5968000,"39":6015200,"40":6062500},"4":{"1":3496600,"2":3550800,"3":3605200,"4":3660100,"5":3719600,"6":3774500,"7":3829300,"8":3939300,"9":3995000,"10":4053100,"11":4107100,"12":4161900,"13":4215500,"14":4278700,"15":4331300,"16":4393400,"17":4447100,"18":4510200,"19":4564300,"20":4626000,"21":4680700,"22":4743400,"23":4797300,"24":4860400,"25":4924100,"26":4986500,"27":5051100,"28":5115500,"29":5179500,"30":5243600,"31":5307700,"32":5372400,"33":5436100,"34":5500800,"35":5565700,"36":5612800,"37":5660000,"38":5707300,"39":5754600,"40":5801700},"5":{"1":3357700,"2":3412200,"3":3466800,"4":3521200,"5":3580700,"6":3635800,"7":3690400,"8":3800700,"9":3856500,"10":3914300,"11":3967900,"12":4023200,"13":4076700,"14":4139400,"15":4192000,"16":4253500,"17":4307800,"18":4370500,"19":4424200,"20":4486000,"21":4540500,"22":4603200,"23":4657000,"24":4720400,"25":4783500,"26":4845500,"27":4909400,"28":4973500,"29":5037200,"30":5100600,"31":5164200,"32":5227700,"33":5292100,"34":5356500,"35":5420500,"36":5467300,"37":5514700,"38":5561800,"39":5609200,"40":5656500},"6":{"1":2926900,"2":2981000,"3":3035700,"4":3090400,"5":3149500,"6":3204600,"7":3259500,"8":3369700,"9":3425600,"10":3483500,"11":3536900,"12":3592200,"13":3645800,"14":3707800,"15":3760000,"16":3821200,"17":3875300,"18":3937000,"19":3991100,"20":4051800,"21":4106600,"22":4168300,"23":4222000,"24":4284100,"25":4346600,"26":4407900,"27":4471100,"28":4534400,"29":4597000,"30":4659700,"31":4722000,"32":4784900,"33":4847400,"34":4910700,"35":4974000,"36":5010000,"37":5041800,"38":5070200,"39":5092900,"40":5115500},"7":{"1":2653800,"2":2708600,"3":2763100,"4":2818200,"5":2877700,"6":2932500,"7":2987600,"8":3098200,"9":3154100,"10":3211900,"11":3266300,"12":3321400,"13":3375200,"14":3430500,"15":3483300,"16":3537800,"17":3591800,"18":3646900,"19":3700800,"20":3754500,"21":3808700,"22":3863200,"23":3916800,"24":3971000,"25":4025600,"26":4078500,"27":4132900,"28":4187100,"29":4241100,"30":4294300,"31":4347500,"32":4400600,"33":4453600,"34":4507000,"35":4559100,"36":4582300,"37":4604200,"38":4626700,"39":4649100,"40":4671400}};
-    const TENURE_PAY_2025 = { '6': 192900, '7': 139300 };
-
-    function secToDecHours(sec) {
-      return Math.round(((sec || 0) / 3600) * 100) / 100;
-    }
+    // Official Pay Table (서울교통공사 보수규정 별표 1, 2026.05.21 개정)
+    const PAY_TABLE_2026 = {"1":{"1":4425400,"2":4479900,"3":4534600,"4":4589100,"5":4648500,"6":4703400,"7":4758000,"8":4868500,"9":4924200,"10":4982100,"11":5036000,"12":5091100,"13":5144300,"14":5209200,"15":5261700,"16":5325700,"17":5380200,"18":5444800,"19":5498700,"20":5561900,"21":5616800,"22":5681600,"23":5735500,"24":5800200,"25":5865800,"26":5930200,"27":5996700,"28":6062800,"29":6128600,"30":6194700,"31":6260700,"32":6326800,"33":6393100,"34":6458600,"35":6525000,"36":6572400,"37":6619500,"38":6666600,"39":6713900,"40":6761000},"2":{"1":4044200,"2":4098500,"3":4152700,"4":4207800,"5":4266700,"6":4321600,"7":4376700,"8":4486900,"9":4542700,"10":4600400,"11":4654200,"12":4709400,"13":4763200,"14":4826900,"15":4879400,"16":4942700,"17":4996900,"18":5060500,"19":5115000,"20":5177800,"21":5232500,"22":5296200,"23":5350300,"24":5413900,"25":5478600,"26":5542400,"27":5608200,"28":5673500,"29":5738700,"30":5804100,"31":5869000,"32":5934100,"33":6000400,"34":6065800,"35":6131500,"36":6178700,"37":6226200,"38":6273200,"39":6320400,"40":6367900},"3":{"1":3749700,"2":3803900,"3":3858400,"4":3913200,"5":3972400,"6":4027400,"7":4082300,"8":4192500,"9":4248500,"10":4306000,"11":4360200,"12":4415100,"13":4468400,"14":4531900,"15":4584600,"16":4647100,"17":4701300,"18":4764700,"19":4818800,"20":4880800,"21":4935400,"22":4999300,"23":5053100,"24":5116300,"25":5180400,"26":5243600,"27":5308400,"28":5373400,"29":5437700,"30":5502900,"31":5567100,"32":5631800,"33":5696100,"34":5761400,"35":5826200,"36":5873600,"37":5920800,"38":5968000,"39":6015200,"40":6062500},"4":{"1":3496600,"2":3550800,"3":3605200,"4":3660100,"5":3719600,"6":3774500,"7":3829300,"8":3939300,"9":3995000,"10":4053100,"11":4107100,"12":4161900,"13":4215500,"14":4278700,"15":4331300,"16":4393400,"17":4447100,"18":4510200,"19":4564300,"20":4626000,"21":4680700,"22":4743400,"23":4797300,"24":4860400,"25":4924100,"26":4986500,"27":5051100,"28":5115500,"29":5179500,"30":5243600,"31":5307700,"32":5372400,"33":5436100,"34":5500800,"35":5565700,"36":5612800,"37":5660000,"38":5707300,"39":5754600,"40":5801700},"5":{"1":3357700,"2":3412200,"3":3466800,"4":3521200,"5":3580700,"6":3635800,"7":3690400,"8":3800700,"9":3856500,"10":3914300,"11":3967900,"12":4023200,"13":4076700,"14":4139400,"15":4192000,"16":4253500,"17":4307800,"18":4370500,"19":4424200,"20":4486000,"21":4540500,"22":4603200,"23":4657000,"24":4720400,"25":4783500,"26":4845500,"27":4909400,"28":4973500,"29":5037200,"30":5100600,"31":5164200,"32":5227700,"33":5292100,"34":5356500,"35":5420500,"36":5467300,"37":5514700,"38":5561800,"39":5609200,"40":5656500},"6":{"1":2926900,"2":2981000,"3":3035700,"4":3090400,"5":3149500,"6":3204600,"7":3259500,"8":3369700,"9":3425600,"10":3483500,"11":3536900,"12":3592200,"13":3645800,"14":3707800,"15":3760000,"16":3821200,"17":3875300,"18":3937000,"19":3991100,"20":4051800,"21":4106600,"22":4168300,"23":4222000,"24":4284100,"25":4346600,"26":4407900,"27":4471100,"28":4534400,"29":4597000,"30":4659700,"31":4722000,"32":4784900,"33":4847400,"34":4910700,"35":4974000,"36":5010000,"37":5041800,"38":5070200,"39":5092900,"40":5115500},"7":{"1":2653800,"2":2708600,"3":2763100,"4":2818200,"5":2877700,"6":2932500,"7":2987600,"8":3098200,"9":3154100,"10":3211900,"11":3266300,"12":3321400,"13":3375200,"14":3430500,"15":3483300,"16":3537800,"17":3591800,"18":3646900,"19":3700800,"20":3754500,"21":3808700,"22":3863200,"23":3916800,"24":3971000,"25":4025600,"26":4078500,"27":4132900,"28":4187100,"29":4241100,"30":4294300,"31":4347500,"32":4400600,"33":4453600,"34":4507000,"35":4559100,"36":4582300,"37":4604200,"38":4626700,"39":4649100,"40":4671400}};
+    const TENURE_PAY_2026 = { '6': 192900, '7': 139300 };
 
     // 사내 실제 정산 규칙: 초 단위 절사(분 단위 환산) 후 소수 둘째 자리 반올림
     function secToPayDecHours(sec) {
@@ -5999,12 +6088,16 @@
       if (ch && ch.type === 'standby_done') {
         const origText = ch.orig || (cell ? String(cell.note || '').trim() : '대기');
         const nightHrs = Number.isFinite(ch.standbyNightHrs) ? round2(ch.standbyNightHrs) : (isNightDiaCode(origText) ? 4 : 0);
+        const isCover = Boolean(ch.fromCover);
+        const isDesignated = Boolean(ch.fromDesignated);
         return {
           status: 'standby_done',
           diaText: origText || '대기',
           isNight: nightHrs > 0 || isNightDiaCode(origText),
           nightHrs,
-          sourceTag: '대기완료'
+          isCover,
+          isDesignated,
+          sourceTag: isCover ? '충당·대기완료' : (isDesignated ? '지근·대기완료' : '대기완료')
         };
       }
 
@@ -6044,7 +6137,7 @@
         return { status: 'standby', diaText: rawDia, isNight: isNightDiaCode(rawDia), sourceTag, isCover, isDesignated };
       }
 
-      const numM = rawDia.match(/(\d{1,2})/);
+      const numM = rawDia.match(/^(\d{1,2})(?:\s*번|\s*\(|$)/);
       if (!numM) {
         return { status: 'unknown', diaText: rawDia, sourceTag };
       }
@@ -6052,6 +6145,7 @@
       const isNight = num >= 60;
       const mode = getShiftDayMode(y, m, d, isNight);
       const spec = lookupDiaTimeSpec(mode, num);
+      const isUnhyuInMode = Boolean(DIA_DB_P[mode] && Object.prototype.hasOwnProperty.call(DIA_DB_P[mode], String(num)) && DIA_DB_P[mode][String(num)] === null);
 
       return {
         status: 'work',
@@ -6063,6 +6157,7 @@
         sourceTag,
         isCover,
         isDesignated,
+        isUnhyuInMode,
         nightOverride,
         spec
       };
@@ -6104,8 +6199,10 @@
           standbyDoneCount++;
           if (info.isNight) nightDays++;
           else dayDays++;
+          if (info.isCover) coverDays++;
           if (info.nightHrs > 0) {
-            regularNightDec = round2(regularNightDec + info.nightHrs);
+            if (info.isCover) coverNightDec = round2(coverNightDec + info.nightHrs);
+            else regularNightDec = round2(regularNightDec + info.nightHrs);
             totalNightSec += Math.round(info.nightHrs * 3600);
           }
           items.push({ day: d, ...info });
@@ -6144,7 +6241,7 @@
             if (info.isCover) coverNightDec = round2(coverNightDec + nDec);
             else regularNightDec = round2(regularNightDec + nDec);
           }
-          if (info.mode === 'hol' && !info.isNight) holDayMissingCount++;
+          if (info.mode === 'hol' && !info.isNight && !info.isUnhyuInMode) holDayMissingCount++;
           if (info.isCover) coverDays++;
           items.push({ day: d, ...info, nightDec: nDec, workDec: 0 });
         }
@@ -6215,40 +6312,6 @@
       };
     }
 
-    function calcFromPayTable2025(grade, step, includeTenure, includeAddon4, includeCrewAux, extraFixed) {
-      const gKey = String(grade);
-      const sKey = String(step);
-      const stepPay = (PAY_TABLE_2025[gKey] && PAY_TABLE_2025[gKey][sKey]) || 0;
-      const tenurePay = (includeTenure && TENURE_PAY_2025[gKey]) ? TENURE_PAY_2025[gKey] : 0;
-      const basePay = stepPay + tenurePay;
-      const crewPay = parseInt(grade, 10) >= 3 ? 100000 : 0;
-      let longPay = 0;
-      const st = parseInt(step, 10);
-      if (st >= 25) longPay = 130000;
-      else if (st >= 20) longPay = 110000;
-      else if (st >= 15) longPay = 80000;
-      else if (st >= 10) longPay = 60000;
-      else if (st >= 5) longPay = 50000;
-
-      const g7Step1 = PAY_TABLE_2025['7']['1'] || 2653800;
-      const bojeonPay = ceilTo10Won(basePay * 0.087 + (includeAddon4 ? g7Step1 * 0.04 : 0));
-      let rankAux = 0;
-      if (gKey === '6') rankAux = 30000;
-      else if (gKey === '7') rankAux = includeTenure ? 30000 : 40000;
-
-      const crewAux = includeCrewAux ? 20000 : 0;
-      const extra = Math.max(0, extraFixed || 0);
-      const fixedTotal = basePay + crewPay + longPay + bojeonPay + rankAux + crewAux + extra;
-      const selfEval75Monthly = ceilTo10Won((basePay + bojeonPay + longPay) * 0.75 / 12);
-      const ordinaryWage = basePay + crewPay + longPay + bojeonPay + rankAux + crewAux + selfEval75Monthly;
-      const unionFee = floorTo10Won(basePay * 0.006);
-
-      return {
-        stepPay, tenurePay, basePay, crewPay, longPay, bojeonPay, rankAux, crewAux, extra,
-        fixedTotal, selfEval75Monthly, ordinaryWage, unionFee
-      };
-    }
-
     function calcFamilyAllowance(hasSpouse, childrenCount, otherCount) {
       const sp = hasSpouse ? 1 : 0;
       const ch = Math.max(0, parseInt(childrenCount, 10) || 0);
@@ -6261,11 +6324,14 @@
       else if (ch === 2) childrenPay = 130000;
       else if (ch >= 3) childrenPay = 130000 + (ch - 2) * 120000;
       const otherPay = ot * 20000;
-      return { spousePay, childrenPay, otherPay, total: spousePay + childrenPay + otherPay };
+      return { spousePay, childrenPay, otherPay, capped: ot < otRaw, total: spousePay + childrenPay + otherPay };
     }
 
     function calcAllowancesFromBasePay(basePay, step, rankMode, famObj) {
       const bp = Math.max(0, parseWageNumber(basePay));
+      if (!bp) {
+        return { basePay: 0, crewPay: 0, crewAux: 0, longPay: 0, rankAux: 0, bojeonPay: 0, familyPay: 0, fixedTotal: 0, selfEval75Monthly: 0, ordinaryWage: 0, unionFeeBase: 0, unionFeeCareTotal: 0 };
+      }
       const st = Math.max(1, parseInt(step, 10) || 1);
       const crewPay = 100000;
       const crewAux = 20000;
@@ -6278,14 +6344,15 @@
       let rankAux = 30000;
       if (rankMode === '7new') rankAux = 40000;
       else if (rankMode === '5up') rankAux = 0;
-      const g7Step1 = (PAY_TABLE_2025['7'] && PAY_TABLE_2025['7']['1']) || 2653800;
-      const bojeonPay = bp > 0 ? ceilTo10Won(bp * 0.087 + g7Step1 * 0.04) : 0;
+      const g7Step1 = (PAY_TABLE_2026['7'] && PAY_TABLE_2026['7']['1']) || 2653800;
+      const bojeonPay = ceilTo10Won(bp * 0.087 + g7Step1 * 0.04);
       const familyPay = famObj ? famObj.total : 0;
-      const fixedTotal = bp > 0 ? (bp + crewPay + longPay + bojeonPay + rankAux + crewAux + familyPay) : 0;
-      const selfEval75Monthly = bp > 0 ? ceilTo10Won((bp + bojeonPay + longPay) * 0.75 / 12) : 0;
-      const ordinaryWage = bp > 0 ? (bp + crewPay + longPay + bojeonPay + rankAux + crewAux + selfEval75Monthly) : 0;
-      const unionFee = bp > 0 ? floorTo10Won(bp * 0.006) : 0;
-      return { basePay: bp, crewPay, crewAux, longPay, rankAux, bojeonPay, familyPay, fixedTotal, selfEval75Monthly, ordinaryWage, unionFee };
+      const fixedTotal = bp + crewPay + longPay + bojeonPay + rankAux + crewAux + familyPay;
+      const selfEval75Monthly = ceilTo10Won((bp + bojeonPay + longPay) * 0.75 / 12);
+      const ordinaryWage = bp + crewPay + longPay + bojeonPay + rankAux + crewAux + selfEval75Monthly;
+      const unionFeeBase = floorTo10Won(bp * 0.006);
+      const unionFeeCareTotal = floorTo10Won(bp * 0.01);
+      return { basePay: bp, crewPay, crewAux, longPay, rankAux, bojeonPay, familyPay, fixedTotal, selfEval75Monthly, ordinaryWage, unionFeeBase, unionFeeCareTotal };
     }
 
     function syncAllowanceMonthControls() {
@@ -6293,7 +6360,7 @@
       const mSel = document.getElementById('alMonthSelect');
       if (!ySel || !mSel) return;
       if (!ySel.options.length) {
-        for (let y = 2024; y <= 2035; y++) {
+        for (let y = 2026; y <= 2035; y++) {
           const opt = document.createElement('option');
           opt.value = String(y);
           opt.textContent = `${y}년`;
@@ -6312,109 +6379,14 @@
       mSel.value = String(state.month);
     }
 
-    function estimateMonthlyDeductions(grossPay, basePay, taxFamily, unionRate, opts = {}) {
-      const floor10 = (v) => Math.floor(Math.max(0, v) / 10) * 10;
-      const g = Math.max(0, Math.round(grossPay || 0));
-      if (!g) return { incomeTax: 0, localTax: 0, pension: 0, health: 0, care: 0, emp: 0, unionFee: 0, total: 0, is2027: false, usedFixedPension: false, usedFixedHealth: false };
-
-      const yr = opts.year || state.year || 2026;
-      const is2027 = yr >= 2027;
-      const pensionRate = is2027 ? 0.05 : 0.0475;
-      const healthRate = 0.03595;
-      const careRate = is2027 ? 0.1390 : 0.1314;
-      const empRate = 0.009;
-
-      const fixedPension = Math.max(0, Math.round(opts.fixedPension || 0));
-      const fixedHealth = Math.max(0, Math.round(opts.fixedHealth || 0));
-      const usedFixedPension = fixedPension > 0;
-      const usedFixedHealth = fixedHealth > 0;
-
-      const pensionBase = Math.min(Math.max(g, 410000), 6590000);
-      const pension = usedFixedPension ? fixedPension : floor10(pensionBase * pensionRate);
-      const health = usedFixedHealth ? fixedHealth : floor10(g * healthRate);
-      const care = floor10(health * careRate);
-      const emp = floor10(g * empRate);
-
-      // 근로소득 간이세액표 산출 공식 (소득세법 시행령 별표 2 기준)
-      const fam = Math.max(1, parseInt(taxFamily, 10) || 1);
-      const child820 = Math.max(0, parseInt(opts.child820, 10) || 0);
-      const annual = g * 12;
-      let ded = 0;
-      if (annual <= 5000000) ded = annual * 0.7;
-      else if (annual <= 15000000) ded = 3500000 + (annual - 5000000) * 0.4;
-      else if (annual <= 45000000) ded = 7500000 + (annual - 15000000) * 0.15;
-      else if (annual <= 100000000) ded = 12000000 + (annual - 45000000) * 0.05;
-      else ded = 14750000 + (annual - 100000000) * 0.02;
-
-      const earned = annual - ded;
-      const personal = fam * 1500000;
-      const penDed = Math.min(Math.max(g, 400000), 6370000) * 0.045 * 12;
-      let special = 0;
-      if (annual <= 30000000) {
-        special = fam === 1 ? (3100000 + annual * 0.04) : (fam === 2 ? (3600000 + annual * 0.04) : (5000000 + annual * 0.07));
-      } else if (annual <= 45000000) {
-        special = fam === 1
-          ? (3100000 + annual * 0.04 - (annual - 30000000) * 0.05)
-          : (fam === 2
-            ? (3600000 + annual * 0.04 - (annual - 30000000) * 0.05)
-            : (5000000 + annual * 0.07 - (annual - 30000000) * 0.05 + Math.max(0, annual - 40000000) * 0.04));
-      } else if (annual <= 70000000) {
-        special = fam === 1 ? (3100000 + annual * 0.015) : (fam === 2 ? (3600000 + annual * 0.02) : (5000000 + annual * 0.05 + (annual - 40000000) * 0.04));
-      } else {
-        special = fam === 1 ? (3100000 + annual * 0.005) : (fam === 2 ? (3600000 + annual * 0.01) : (5000000 + annual * 0.03 + (annual - 40000000) * 0.04));
-      }
-      const taxBase = Math.max(0, earned - personal - penDed - special);
-      let calcTax = 0;
-      if (taxBase <= 14000000) calcTax = taxBase * 0.06;
-      else if (taxBase <= 50000000) calcTax = 840000 + (taxBase - 14000000) * 0.15;
-      else if (taxBase <= 88000000) calcTax = 6240000 + (taxBase - 50000000) * 0.24;
-      else if (taxBase <= 150000000) calcTax = 15360000 + (taxBase - 88000000) * 0.35;
-      else calcTax = 37060000 + (taxBase - 150000000) * 0.38;
-
-      let credit = calcTax <= 1300000 ? calcTax * 0.55 : 715000 + (calcTax - 1300000) * 0.30;
-      let creditCap = 740000;
-      if (annual > 120000000) creditCap = Math.max(200000, 500000 - (annual - 120000000) * 0.5);
-      else if (annual > 70000000) creditCap = Math.max(500000, 660000 - (annual - 70000000) * 0.5);
-      else if (annual > 33000000) creditCap = Math.max(660000, 740000 - (annual - 33000000) * 0.008);
-      credit = Math.min(credit, creditCap);
-
-      // 만 8~20세 자녀 추가공제 (2026.3.1 시행 간이세액표)
-      let childCredit = 0;
-      if (child820 === 1) childCredit = 20830;
-      else if (child820 === 2) childCredit = 45830;
-      else if (child820 >= 3) childCredit = 45830 + (child820 - 2) * 33330;
-
-      const rawIncomeTax = floor10(Math.max(0, calcTax - credit) / 12);
-      const incomeTax = floor10(Math.max(0, rawIncomeTax - childCredit));
-      const localTax = floor10(incomeTax * 0.1);
-      const uRate = Number.isFinite(parseFloat(unionRate)) ? Math.max(0, parseFloat(unionRate)) : 0.006;
-      const unionFee = floor10(Math.max(0, basePay || 0) * uRate);
-      const total = incomeTax + localTax + pension + health + care + emp + unionFee;
-      return { incomeTax, localTax, pension, health, care, emp, unionFee, total, is2027, usedFixedPension, usedFixedHealth, pensionRate, careRate };
-    }
-
     function renderAllowancePayOnly(stats) {
       const wageEl = document.getElementById('alBaseWage');
       const fixedEl = document.getElementById('alFixedPay');
-      const deductEl = document.getElementById('alDeductPay');
       const otEl = document.getElementById('alOvertimeHrs');
-      const qBaseEl = document.getElementById('alQuickBasePay');
-      const unionEl = document.getElementById('alUnionRate');
-      const taxFamEl = document.getElementById('alTaxFamily');
-      const child820El = document.getElementById('alTaxChild820');
-      const fixPenEl = document.getElementById('alFixedPension');
-      const fixHlthEl = document.getElementById('alFixedHealth');
 
       const baseWage = parseWageNumber(wageEl ? wageEl.value : '');
       const fixedPay = parseWageNumber(fixedEl ? fixedEl.value : '');
-      const manualDeduct = parseWageNumber(deductEl ? deductEl.value : '');
       const otHrs = Math.max(0, parseFloat(otEl ? otEl.value : '0') || 0);
-      const quickBase = parseWageNumber(qBaseEl ? qBaseEl.value : '');
-      const unionRate = unionEl ? parseFloat(unionEl.value) : 0.006;
-      const taxFam = taxFamEl ? parseInt(taxFamEl.value, 10) : 1;
-      const child820 = child820El ? parseInt(child820El.value, 10) : 0;
-      const fixedPension = parseWageNumber(fixPenEl ? fixPenEl.value : '');
-      const fixedHealth = parseWageNumber(fixHlthEl ? fixHlthEl.value : '');
 
       const res = computeAllowanceAmounts(baseWage, stats.totalNightDec, stats.coverWithin8Dec, stats.coverOver8Dec, otHrs);
       const fmtWon = (v) => `${v.toLocaleString('ko-KR')}원`;
@@ -6425,29 +6397,25 @@
       setTxt('alHourlyRateBadge', baseWage > 0 ? `시급 ${Math.round(res.hourly).toLocaleString('ko-KR')}원` : '통상임금 미입력');
 
       const gross = fixedPay > 0 ? (fixedPay + res.totalPay) : 0;
-      const estDed = gross > 0 ? estimateMonthlyDeductions(gross, quickBase, taxFam, unionRate, { year: payday.year, child820, fixedPension, fixedHealth }) : null;
-      const deductPay = manualDeduct > 0 ? manualDeduct : (estDed ? estDed.total : 0);
 
       setTxt('alHeroFixed', fixedPay > 0 ? fmtWon(fixedPay) : '미입력');
       setTxt('alHeroVar', fmtWon(res.totalPay));
-      setTxt('alHeroDeduct', deductPay > 0 ? (manualDeduct > 0 ? fmtWon(deductPay) : `약 ${fmtWon(deductPay)}`) : '미입력');
+      setTxt('alHeroOrd', baseWage > 0 ? fmtWon(baseWage) : '미입력');
 
       if (fixedPay > 0) {
-        const net = Math.max(0, gross - deductPay);
-        setTxt('alHeroTitle', `${payday.year}년 ${payday.month}월 ${payday.day}일 예상 실수령액`);
-        setTxt('alHeroAmount', fmtWon(net));
-        setTxt('alHeroSub', `${stats.month}월 실적 반영 · 세전 ${fmtWon(gross)} (식비·동호회·나눔 제외)`);
+        setTxt('alHeroTitle', `${payday.year}년 ${payday.month}월 ${payday.day}일 예상 세전 월급`);
+        setTxt('alHeroAmount', fmtWon(gross));
+        setTxt('alHeroSub', `${stats.month}월 실적 반영 · 세전 기준 (세금·4대보험·개인 공제 제외)`);
       } else {
         setTxt('alHeroTitle', `${payday.month}월 ${payday.day}일 예상 변동수당 (${stats.month}월분)`);
         setTxt('alHeroAmount', fmtWon(res.totalPay));
-        setTxt('alHeroSub', baseWage > 0 ? '월 고정급·공제를 입력하면 20일 예상 실수령액까지 계산됩니다.' : '아래에서 통상임금을 입력하거나 명세서 사진을 올려주세요.');
+        setTxt('alHeroSub', baseWage > 0 ? '기본급을 입력하면 20일 예상 세전 월급까지 계산됩니다.' : '아래 내 급여 설정에서 기본급을 입력해 주세요.');
       }
 
       const profParts = [];
       if (baseWage > 0) profParts.push(`통상 ${fmtWon(baseWage)}`);
       if (fixedPay > 0) profParts.push(`고정 ${fmtWon(fixedPay)}`);
-      if (deductPay > 0) profParts.push(`공제 ${fmtWon(deductPay)}`);
-      setTxt('alProfileSummary', profParts.length ? profParts.join(' · ') : '통상임금·고정급·공제를 직접 입력하거나 명세서 사진으로 채우세요.');
+      setTxt('alProfileSummary', profParts.length ? profParts.join(' · ') : '직급·호봉·기본급을 입력하면 예상 세전 월급이 자동 계산됩니다.');
 
       setTxt('alNightHoursTag', `${stats.totalNightDec.toFixed(2)}h`);
       setTxt('alNightPayVal', fmtWon(res.nightPay));
@@ -6512,15 +6480,17 @@
                 <div class="flex items-center gap-1.5 min-w-0 flex-wrap">
                   <span class="w-12 font-bold ${dowCls} shrink-0">${it.day}일(${DOW[dow]})</span>
                   <span class="font-extrabold text-amber-700">${it.diaText}</span>
+                  ${tagHtml}
                   <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200">미입력</span>
                 </div>
                 <div class="flex items-center gap-1 shrink-0">
                   <button type="button" data-st-done="${it.day}" data-st-hrs="${defHrs}" class="px-2 py-1 rounded-lg text-[10px] font-extrabold bg-indigo-600 hover:bg-indigo-500 text-white transition">${btnLbl}</button>
-                  <button type="button" data-st-swap="${it.day}" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 transition">교번입력</button>
+                  <button type="button" data-st-swap="${it.day}" data-st-cover="${it.isCover ? '1' : '0'}" data-st-desig="${it.isDesignated ? '1' : '0'}" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 transition">교번입력</button>
                 </div>
               </div>`;
             }
             if (it.status === 'standby_done') {
+              const escOrig = String(it.diaText || '').replace(/"/g, '&quot;');
               return `<div class="py-2 flex items-center justify-between gap-2">
                 <div class="flex items-center gap-1.5 min-w-0 flex-wrap">
                   <span class="w-12 font-bold ${dowCls} shrink-0">${it.day}일(${DOW[dow]})</span>
@@ -6528,8 +6498,8 @@
                   ${tagHtml}
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
-                  <span class="font-extrabold text-indigo-700">심야 ${it.nightHrs.toFixed(2)}h</span>
-                  <button type="button" data-st-edit="${it.day}" data-st-hrs="${it.nightHrs}" class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-600">변경</button>
+                  <span class="font-extrabold ${it.isCover ? 'text-orange-700' : 'text-indigo-700'}">${it.isCover ? '특근' : '심야'} ${it.nightHrs.toFixed(2)}h</span>
+                  <button type="button" data-st-edit="${it.day}" data-st-hrs="${it.nightHrs}" data-st-cover="${it.isCover ? '1' : '0'}" data-st-orig="${escOrig}" class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-600">변경</button>
                 </div>
               </div>`;
             }
@@ -6562,6 +6532,16 @@
                   <span class="font-bold text-slate-700">계 ${it.workDec.toFixed(2)}h</span>
                 </div>
               </div>`;
+            } else if (it.isUnhyuInMode) {
+              return `<div class="py-2 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5 min-w-0 flex-wrap">
+                  <span class="w-12 font-bold ${dowCls} shrink-0">${it.day}일(${DOW[dow]})</span>
+                  <span class="font-extrabold text-slate-500">${it.diaText}번</span>
+                  <span class="text-[10px] font-bold px-1.5 py-0.5 rounded border bg-slate-100 text-slate-500 border-slate-200">${it.modeKo}</span>
+                  ${tagHtml}
+                </div>
+                <span class="text-[10px] font-semibold text-slate-400">운휴(미운행)</span>
+              </div>`;
             } else {
               const refStr = (it.spec && it.spec.startStr) ? `${it.spec.startStr}~${it.spec.endStr}` : '';
               return `<div class="py-2 flex items-center justify-between gap-2">
@@ -6590,44 +6570,6 @@
       }
     }
 
-    function parsePaystubText(text) {
-      const norm = String(text || '').replace(/[|\t]+/g, ' ');
-      const extractMoneyNear = (patterns) => {
-        for (const pat of patterns) {
-          const m = norm.match(pat);
-          if (m && m[1]) {
-            const n = parseInt(m[1].replace(/[^\d]/g, ''), 10);
-            if (n >= 10000 && n <= 30000000) return n;
-          }
-        }
-        return 0;
-      };
-      const ordinary = extractMoneyNear([
-        /통\s*상\s*임\s*금[^\d]{0,25}([\d,]{6,10})/,
-        /통\s*상[^\d]{0,15}([\d,]{6,10})/
-      ]);
-      const base = extractMoneyNear([
-        /기\s*본\s*임\s*금[^\d]{0,25}([\d,]{6,10})/,
-        /기\s*본\s*급[^\d]{0,25}([\d,]{6,10})/
-      ]);
-      const gross = extractMoneyNear([
-        /지\s*급\s*총\s*액[^\d]{0,25}([\d,]{6,10})/
-      ]);
-      const deduct = extractMoneyNear([
-        /공\s*제\s*총\s*액[^\d]{0,25}([\d,]{5,10})/
-      ]);
-      const nightPay = extractMoneyNear([/야\s*간\s*근\s*무\s*수\s*당[^\d]{0,35}(?:[\d.]+\s+)?([\d,]{5,9})/]);
-      const otPay = extractMoneyNear([/시\s*간\s*외[^\d]{0,35}(?:[\d.]+\s+)?([\d,]{4,9})/]);
-      const holPay = extractMoneyNear([/휴\s*일\s*근\s*무\s*수\s*당[^\d]{0,35}(?:[\d.]+\s+)?([\d,]{5,9})/]);
-
-      let fixed = 0;
-      if (gross > 0 && (nightPay > 0 || otPay > 0 || holPay > 0)) {
-        const cand = gross - nightPay - otPay - holPay;
-        if (cand >= (base || 1000000) && cand <= gross) fixed = cand;
-      }
-      return { ordinary, base, gross, deduct, fixed };
-    }
-
     function initAllowanceModule() {
       const cfg = loadWageConfig();
       const gradeSel = document.getElementById('stepGradeSel');
@@ -6640,13 +6582,7 @@
       const famBadgeEl = document.getElementById('alFamilySumBadge');
       const wageEl = document.getElementById('alBaseWage');
       const fixedEl = document.getElementById('alFixedPay');
-      const deductEl = document.getElementById('alDeductPay');
       const otEl = document.getElementById('alOvertimeHrs');
-      const unionEl = document.getElementById('alUnionRate');
-      const taxFamEl = document.getElementById('alTaxFamily');
-      const child820El = document.getElementById('alTaxChild820');
-      const fixPenEl = document.getElementById('alFixedPension');
-      const fixHlthEl = document.getElementById('alFixedHealth');
       const sheetEl = document.getElementById('alPaySummarySheet');
 
       const setMoneyInput = (el, val) => {
@@ -6654,8 +6590,24 @@
         const n = parseWageNumber(val);
         if (el.type === 'hidden') {
           el.value = n > 0 ? String(n) : '';
-        } else {
-          el.value = n > 0 ? n.toLocaleString('ko-KR') : '';
+          return;
+        }
+        const formatted = n > 0 ? n.toLocaleString('ko-KR') : '';
+        if (el.value === formatted) return;
+        const isFocused = document.activeElement === el && typeof el.selectionStart === 'number';
+        let digitsBeforeCaret = 0;
+        if (isFocused) {
+          const prefix = el.value.slice(0, el.selectionStart);
+          digitsBeforeCaret = (prefix.match(/\d/g) || []).length;
+        }
+        el.value = formatted;
+        if (isFocused) {
+          let pos = 0, seen = 0;
+          while (pos < formatted.length && seen < digitsBeforeCaret) {
+            if (/\d/.test(formatted[pos])) seen++;
+            pos++;
+          }
+          try { el.setSelectionRange(pos, pos); } catch (_) {}
         }
       };
 
@@ -6668,11 +6620,6 @@
         }
       }
 
-      if (unionEl && cfg.unionRate !== undefined && cfg.unionRate !== '') unionEl.value = String(cfg.unionRate);
-      if (taxFamEl && cfg.taxFamily) taxFamEl.value = String(cfg.taxFamily);
-      if (child820El && cfg.taxChild820 !== undefined) child820El.value = String(cfg.taxChild820);
-      if (fixPenEl && cfg.fixedPension) setMoneyInput(fixPenEl, cfg.fixedPension);
-      if (fixHlthEl && cfg.fixedHealth) setMoneyInput(fixHlthEl, cfg.fixedHealth);
       if (gradeSel && cfg.quickGrade) gradeSel.value = String(cfg.quickGrade);
       if (stepSel) stepSel.value = cfg.quickStep ? String(cfg.quickStep) : '15';
       if (famSpEl && cfg.famSpouse !== undefined) famSpEl.value = String(cfg.famSpouse);
@@ -6681,7 +6628,6 @@
       setMoneyInput(qBaseEl, cfg.quickBasePay);
       setMoneyInput(wageEl, cfg.baseWage);
       setMoneyInput(fixedEl, cfg.fixedPay);
-      setMoneyInput(deductEl, cfg.deductPay);
       if (otEl && cfg.overtimeHrs !== undefined && cfg.overtimeHrs !== '') otEl.value = cfg.overtimeHrs;
 
       const setupBody = document.getElementById('alPaySetupBody');
@@ -6691,7 +6637,7 @@
         setupBody.classList.toggle('hidden', !open);
         chevron.textContent = open ? '접기 ▴' : '열기 ▾';
       };
-      setSetupOpen(!(cfg && parseWageNumber(cfg.quickBasePay) > 0));
+      setSetupOpen(!(cfg && (parseWageNumber(cfg.quickBasePay) > 0 || parseWageNumber(cfg.baseWage) > 0)));
 
       const btnToggle = document.getElementById('btnTogglePaySetup');
       if (btnToggle) btnToggle.addEventListener('click', () => {
@@ -6699,34 +6645,19 @@
         setSetupOpen(isHidden);
       });
 
-      const modes = [
-        { btn: 'btnPayModeInput', panel: 'payPanelInput' },
-        { btn: 'btnPayModeSummary', panel: 'payPanelSummary' }
-      ];
-      const switchPayMode = (targetIdx) => {
-        modes.forEach((m, idx) => {
-          const b = document.getElementById(m.btn);
-          const p = document.getElementById(m.panel);
-          const active = idx === targetIdx;
-          if (b) {
-            b.className = active
-              ? 'py-1.5 rounded-lg text-xs font-extrabold bg-white text-indigo-700 shadow-sm transition'
-              : 'py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
-          }
-          if (p) p.classList.toggle('hidden', !active);
-        });
-        if (targetIdx === 1) renderPaySummarySheet();
-      };
-      modes.forEach((m, idx) => {
-        const b = document.getElementById(m.btn);
-        if (b) b.addEventListener('click', () => switchPayMode(idx));
-      });
-
       const getFamObj = () => calcFamilyAllowance(
         famSpEl ? famSpEl.value === '1' : false,
         famChEl ? famChEl.value : 0,
         famOtEl ? famOtEl.value : 0
       );
+
+      const updateFamBadge = () => {
+        if (!famBadgeEl) return;
+        const fam = getFamObj();
+        famBadgeEl.textContent = fam.capped
+          ? `${fam.total.toLocaleString('ko-KR')}원 (배우자 포함 4명 한도)`
+          : `${fam.total.toLocaleString('ko-KR')}원`;
+      };
 
       const getRankMode = () => {
         const g = gradeSel ? String(gradeSel.value) : '6';
@@ -6739,9 +6670,9 @@
         const rawG = gradeSel ? String(gradeSel.value) : '6';
         const g = rawG === '7new' ? '7' : rawG;
         const s = stepSel ? String(stepSel.value) : '15';
-        const stepPay = (PAY_TABLE_2025[g] && PAY_TABLE_2025[g][s]) || 0;
+        const stepPay = (PAY_TABLE_2026[g] && PAY_TABLE_2026[g][s]) || 0;
         const includeTenure = rawG !== '7new';
-        const tenurePay = (includeTenure && TENURE_PAY_2025[g]) ? TENURE_PAY_2025[g] : 0;
+        const tenurePay = (includeTenure && TENURE_PAY_2026[g]) ? TENURE_PAY_2026[g] : 0;
         return stepPay + tenurePay;
       };
 
@@ -6751,17 +6682,23 @@
         return calcAllowancesFromBasePay(bp, st, getRankMode(), getFamObj());
       };
 
+      // 시작 시 기본급이 저장되어 있으면 통상임금·고정급을 최신 계산식과 동기화해 상단 카드·명세표 불일치 방지
+      if (parseWageNumber(qBaseEl ? qBaseEl.value : '') > 0) {
+        const initR = computeCurrentBreakdown();
+        setMoneyInput(wageEl, initR.ordinaryWage);
+        setMoneyInput(fixedEl, initR.fixedTotal);
+      }
+
       const renderPaySummarySheet = (freshStats) => {
         if (!sheetEl) return;
         const r = computeCurrentBreakdown();
         const ordWage = r.ordinaryWage || parseWageNumber(wageEl ? wageEl.value : '');
         const fixedTotal = r.fixedTotal || parseWageNumber(fixedEl ? fixedEl.value : '');
-        const deductPay = parseWageNumber(deductEl ? deductEl.value : '');
         const otHrs = Math.max(0, parseFloat(otEl ? otEl.value : '0') || 0);
         const f = (n) => `${Math.round(n || 0).toLocaleString('ko-KR')}원`;
 
         if (!ordWage) {
-          sheetEl.innerHTML = '<div class="py-4 text-center text-slate-400 font-semibold">위 <b>내 급여 설정</b>에서 기본급을 입력하면<br>예상 월급과 실수령액이 바로 계산됩니다.</div>';
+          sheetEl.innerHTML = '<div class="py-4 text-center text-slate-400 font-semibold">위 <b>내 급여 설정</b>에서 기본급을 입력하면<br>예상 세전 월급과 수당이 바로 계산됩니다.</div>';
           return;
         }
 
@@ -6773,15 +6710,9 @@
         const otPay = payRes.overtimePay;
         const varTotal = payRes.totalPay;
         const grossTotal = fixedTotal + varTotal;
-        const netTotal = deductPay > 0 ? Math.max(0, grossTotal - deductPay) : 0;
         const pd = getNextPaydayDate(state.year, state.month);
 
-        sheetEl.innerHTML = `
-          <div class="flex items-center justify-between pb-1.5 border-b border-slate-200">
-            <span class="font-extrabold text-slate-900">${pd.month}월 ${pd.day}일 예상 월급 (${state.month}월 실적)</span>
-            <span class="text-[10px] font-bold text-indigo-700">통상시급 ${f(hourly)}</span>
-          </div>
-          <div class="space-y-1 text-[11px]">
+        const fixedBreakdownHtml = r.basePay > 0 ? `
             <div class="flex justify-between"><span class="text-slate-600">기본급</span><span class="font-bold text-slate-900">${f(r.basePay)}</span></div>
             <div class="flex justify-between"><span class="text-slate-600">승무수당 · 승무보조비</span><span class="font-bold text-slate-900">${f(r.crewPay + r.crewAux)}</span></div>
             <div class="flex justify-between"><span class="text-slate-600">장기근속수당 (${stepSel ? stepSel.value : 15}호봉)</span><span class="font-bold text-slate-900">${f(r.longPay)}</span></div>
@@ -6790,76 +6721,56 @@
             ${r.familyPay > 0 ? `<div class="flex justify-between"><span class="text-slate-600">가족수당</span><span class="font-bold text-slate-900">${f(r.familyPay)}</span></div>` : ''}
             <div class="flex justify-between pt-1 border-t border-slate-200 font-extrabold text-slate-800"><span>월 고정급 소계</span><span>${f(fixedTotal)}</span></div>
             <div class="flex justify-between text-[10px] text-indigo-700"><span>통상임금 (자체평가급 75% 월할 포함)</span><span class="font-extrabold">${f(ordWage)}</span></div>
+        ` : `
+            ${fixedTotal > 0 ? `<div class="flex justify-between"><span class="text-slate-600">저장된 월 고정급</span><span class="font-bold text-slate-900">${f(fixedTotal)}</span></div>` : ''}
+            <div class="flex justify-between text-[10px] text-indigo-700"><span>저장된 통상임금</span><span class="font-extrabold">${f(ordWage)}</span></div>
+        `;
+
+        sheetEl.innerHTML = `
+          <div class="flex items-center justify-between pb-1.5 border-b border-slate-200">
+            <span class="font-extrabold text-slate-900">${pd.month}월 ${pd.day}일 예상 세전 월급 (${state.month}월 실적)</span>
+            <span class="text-[10px] font-bold text-indigo-700">통상시급 ${f(hourly)}</span>
+          </div>
+          <div class="space-y-1 text-[11px]">
+            ${fixedBreakdownHtml}
           </div>
           <div class="space-y-1 pt-2 border-t border-slate-200 text-[11px]">
             <div class="flex justify-between"><span class="text-slate-600">야간수당 (${stats.totalNightDec.toFixed(2)}h)</span><span class="font-bold text-indigo-700">${f(nightPay)}</span></div>
             <div class="flex justify-between"><span class="text-slate-600">휴일충당 (${stats.coverTotalDec.toFixed(2)}h)</span><span class="font-bold text-amber-700">${f(coverPay)}</span></div>
             ${otHrs > 0 ? `<div class="flex justify-between"><span class="text-slate-600">시간외수당 (${otHrs.toFixed(2)}h)</span><span class="font-bold text-emerald-700">${f(otPay)}</span></div>` : ''}
-            <div class="flex justify-between pt-1.5 border-t border-slate-300 text-sm font-extrabold text-slate-900"><span>세전 예상 월급</span><span class="text-indigo-700">${f(grossTotal)}</span></div>
+            <div class="flex justify-between pt-1.5 border-t border-slate-300 text-sm font-extrabold text-slate-900"><span>${fixedTotal > 0 ? '세전 예상 월급' : '예상 변동수당 합계'}</span><span class="text-indigo-700">${f(grossTotal)}</span></div>
           </div>
-          ${(() => {
-            const uRate = unionEl ? parseFloat(unionEl.value) : 0.006;
-            const uLabel = uRate === 0.01 ? '기본 0.6% + 올바른케어 0.4% = 1.0%' : (uRate === 0 ? '미가입' : '기본 0.6% · 올바른케어+ 시 +0.4%');
-            const tFam = taxFamEl ? parseInt(taxFamEl.value, 10) : 1;
-            const c820 = child820El ? parseInt(child820El.value, 10) : 0;
-            const fPen = parseWageNumber(fixPenEl ? fixPenEl.value : '');
-            const fHlth = parseWageNumber(fixHlthEl ? fixHlthEl.value : '');
-            const est = estimateMonthlyDeductions(grossTotal, r.basePay, tFam, uRate, { year: pd.year, child820: c820, fixedPension: fPen, fixedHealth: fHlth });
-            const effDed = deductPay > 0 ? deductPay : est.total;
-            const effNet = Math.max(0, grossTotal - effDed);
-            if (deductPay > 0) {
-              return `<div class="space-y-1 pt-2 border-t border-slate-200 text-[11px]">
-                <div class="flex justify-between text-rose-600 font-bold"><span>직접 입력 공제총액</span><span>-${f(deductPay)}</span></div>
-                <div class="flex justify-between pt-1 border-t border-slate-300 text-sm font-extrabold text-emerald-700"><span>예상 실수령액</span><span>${f(effNet)}</span></div>
-              </div>`;
-            }
-            const penTag = est.usedFixedPension ? '고정' : `${est.is2027 ? '5.0%' : '4.75%'} 추정`;
-            const hlthTag = est.usedFixedHealth ? `고정 · 장기 ${est.is2027 ? '13.9%' : '13.14%'}` : `${est.is2027 ? '2027' : '2026'} 추정`;
-            const taxTag = c820 > 0 ? `${tFam}인 · 8~20세 ${c820}명` : `${tFam}인 기준`;
-            return `<div class="space-y-1 pt-2 border-t border-slate-200 text-[11px]">
-              <div class="flex justify-between"><span class="text-slate-600">소득세 · 지방소득세 <span class="text-[9px] text-slate-400">(${taxTag})</span></span><span class="font-bold text-rose-600">-${f(est.incomeTax + est.localTax)}</span></div>
-              <div class="flex justify-between"><span class="text-slate-600">국민연금 <span class="text-[9px] text-slate-400">(${penTag})</span></span><span class="font-bold text-rose-600">-${f(est.pension)}</span></div>
-              <div class="flex justify-between"><span class="text-slate-600">건강보험 · 장기요양 <span class="text-[9px] text-slate-400">(${hlthTag})</span></span><span class="font-bold text-rose-600">-${f(est.health + est.care)}</span></div>
-              <div class="flex justify-between"><span class="text-slate-600">고용보험 <span class="text-[9px] text-slate-400">(0.9%)</span></span><span class="font-bold text-rose-600">-${f(est.emp)}</span></div>
-              ${est.unionFee > 0 ? `<div class="flex justify-between"><span class="text-slate-600">노조회비 <span class="text-[9px] text-slate-400">(${uLabel})</span></span><span class="font-bold text-rose-600">-${f(est.unionFee)}</span></div>` : ''}
-              <div class="flex justify-between text-rose-600 font-extrabold pt-1 border-t border-slate-200"><span>예상 공제 합계 <span class="text-[9px] font-normal text-slate-400">(식비·동호회·나눔 제외)</span></span><span>-${f(est.total)}</span></div>
-              <div class="flex justify-between pt-1 border-t border-slate-300 text-sm font-extrabold text-emerald-700"><span>예상 실수령액 (세후)</span><span>${f(effNet)}</span></div>
-            </div>`;
-          })()}
+          ${r.basePay > 0 ? `
+          <div class="space-y-1 pt-2 border-t border-slate-200 text-[11px]">
+            <div class="flex justify-between"><span class="text-slate-600">노조회비 <span class="text-[9px] text-slate-400">(기본급 0.6%)</span></span><span class="font-bold text-slate-800">${f(r.unionFeeBase)}</span></div>
+            <div class="flex justify-between"><span class="text-slate-600">올바른케어+ 가입 시 <span class="text-[9px] text-slate-400">(+0.4% · 총 1.0%)</span></span><span class="font-bold text-indigo-700">${f(r.unionFeeCareTotal)}</span></div>
+          </div>` : ''}
         `;
       };
 
       const persistAndRender = () => {
-        setMoneyInput(deductEl, deductEl ? deductEl.value : '');
         saveWageConfig({
           baseWage: wageEl ? String(parseWageNumber(wageEl.value) || '') : '',
           fixedPay: fixedEl ? String(parseWageNumber(fixedEl.value) || '') : '',
-          deductPay: deductEl ? String(parseWageNumber(deductEl.value) || '') : '',
           overtimeHrs: otEl ? otEl.value : '',
           quickBasePay: qBaseEl ? String(parseWageNumber(qBaseEl.value) || '') : '',
           quickGrade: gradeSel ? gradeSel.value : '6',
           quickStep: stepSel ? stepSel.value : '15',
           famSpouse: famSpEl ? famSpEl.value : '0',
           famChildren: famChEl ? famChEl.value : '0',
-          famOthers: famOtEl ? famOtEl.value : '0',
-          unionRate: unionEl ? unionEl.value : '0.006',
-          taxFamily: taxFamEl ? taxFamEl.value : '1',
-          taxChild820: child820El ? child820El.value : '0',
-          fixedPension: fixPenEl ? String(parseWageNumber(fixPenEl.value) || '') : '',
-          fixedHealth: fixHlthEl ? String(parseWageNumber(fixHlthEl.value) || '') : ''
+          famOthers: famOtEl ? famOtEl.value : '0'
         });
-        if (lastAllowanceStats) renderAllowancePayOnly(lastAllowanceStats);
-        renderPaySummarySheet(lastAllowanceStats);
+        const st = lastAllowanceStats || computeMonthlyAllowanceStats(state.year, state.month);
+        renderAllowancePayOnly(st);
+        renderPaySummarySheet(st);
       };
 
       const recalcFromInputs = (overwriteBaseFromTable) => {
-        const fam = getFamObj();
-        if (famBadgeEl) famBadgeEl.textContent = `${fam.total.toLocaleString('ko-KR')}원`;
+        updateFamBadge();
         if (overwriteBaseFromTable && qBaseEl) {
           setMoneyInput(qBaseEl, getStepTableBasePay());
         } else if (qBaseEl) {
-          const bp = parseWageNumber(qBaseEl.value);
-          if (bp > 0) setMoneyInput(qBaseEl, bp);
+          setMoneyInput(qBaseEl, parseWageNumber(qBaseEl.value));
         }
         const r = computeCurrentBreakdown();
         setMoneyInput(wageEl, r.ordinaryWage);
@@ -6867,7 +6778,7 @@
         persistAndRender();
       };
 
-      if (famBadgeEl) famBadgeEl.textContent = `${getFamObj().total.toLocaleString('ko-KR')}원`;
+      updateFamBadge();
       window.__refreshPaySummarySheet = renderPaySummarySheet;
       renderPaySummarySheet(lastAllowanceStats);
 
@@ -6879,15 +6790,7 @@
       });
       if (qBaseEl) qBaseEl.addEventListener('input', () => recalcFromInputs(false));
       [famSpEl, famChEl, famOtEl].forEach((el) => { if (el) el.addEventListener('change', () => recalcFromInputs(false)); });
-      [unionEl, taxFamEl, child820El].forEach((el) => { if (el) el.addEventListener('change', persistAndRender); });
-      [deductEl, otEl].forEach((el) => { if (el) el.addEventListener('input', persistAndRender); });
-      [fixPenEl, fixHlthEl].forEach((el) => {
-        if (el) el.addEventListener('input', () => {
-          const n = parseWageNumber(el.value);
-          if (n > 0) setMoneyInput(el, n);
-          persistAndRender();
-        });
-      });
+      if (otEl) otEl.addEventListener('input', persistAndRender);
 
       // Inline Quick-Actions in #alDailyList (Standby + Night Hour Override)
       const listEl = document.getElementById('alDailyList');
@@ -6898,16 +6801,25 @@
             const day = parseInt(doneBtn.getAttribute('data-st-done'), 10);
             const hrs = parseFloat(doneBtn.getAttribute('data-st-hrs') || '4');
             setDayChange(state.year, state.month, day, 'standby_done', hrs);
-            renderAllowanceView();
+            if (state.activeTab !== 'allowance') renderAllowanceView();
             return;
           }
           const swapBtn = e.target.closest('button[data-st-swap]');
           if (swapBtn) {
             const day = parseInt(swapBtn.getAttribute('data-st-swap'), 10);
+            const isCov = swapBtn.getAttribute('data-st-cover') === '1';
+            const isDesig = swapBtn.getAttribute('data-st-desig') === '1';
             const val = window.prompt(`${state.month}월 ${day}일 대기 → 투입된 다이아 번호를 입력하세요 (예: 82)`, '');
             if (val && val.trim()) {
-              setDayChange(state.year, state.month, day, 'swap', val.trim());
-              renderAllowanceView();
+              const cleanVal = val.trim();
+              if (isCov) {
+                setDayChange(state.year, state.month, day, 'cover', cleanVal);
+              } else if (isDesig) {
+                setDesignatedShiftDia(state.year, state.month, day, cleanVal);
+              } else {
+                setDayChange(state.year, state.month, day, 'swap', cleanVal);
+              }
+              if (state.activeTab !== 'allowance') renderAllowanceView();
             }
             return;
           }
@@ -6915,15 +6827,18 @@
           if (editBtn) {
             const day = parseInt(editBtn.getAttribute('data-st-edit'), 10);
             const curH = editBtn.getAttribute('data-st-hrs') || '4';
+            const isCov = editBtn.getAttribute('data-st-cover') === '1';
+            const origDia = editBtn.getAttribute('data-st-orig') || '';
             const val = window.prompt(`${state.month}월 ${day}일 대기 심야시간(h)을 수정하거나, 비우고 확인하면 대기완료 기록을 해제합니다.`, curH);
             if (val === null) return;
             if (!val.trim()) {
-              setDayChange(state.year, state.month, day, null);
+              if (isCov && origDia) setDayChange(state.year, state.month, day, 'cover', origDia);
+              else setDayChange(state.year, state.month, day, null);
             } else {
               const hrs = Math.max(0, parseFloat(val) || 0);
               setDayChange(state.year, state.month, day, 'standby_done', hrs);
             }
-            renderAllowanceView();
+            if (state.activeTab !== 'allowance') renderAllowanceView();
             return;
           }
           const ovBtn = e.target.closest('button[data-night-override]');
@@ -6936,6 +6851,10 @@
             if (!rec.nightOverrides) rec.nightOverrides = {};
             if (!val.trim()) {
               delete rec.nightOverrides[String(day)];
+              if (Object.keys(rec.nightOverrides).length === 0) delete rec.nightOverrides;
+              if (!rec.days && rec.baseRest === null && Object.keys(rec.shifts || {}).length === 0 && Object.keys(rec.changes || {}).length === 0 && !rec.nightOverrides) {
+                delete state.records[ymKey(state.year, state.month)];
+              }
             } else {
               const hrs = Math.max(0, parseFloat(val) || 0);
               rec.nightOverrides[String(day)] = round2(hrs);
@@ -6947,12 +6866,20 @@
         });
       }
 
+      const navigateAllowanceMonth = (y, m) => {
+        if (y < 2026 || y > 2035) {
+          showToast('2026년~2035년 범위 내에서 이동할 수 있습니다.');
+          syncAllowanceMonthControls();
+          return;
+        }
+        loadMonthIntoState(y, m);
+        if (typeof renderAll === 'function') renderAll();
+        if (state.activeTab !== 'allowance') renderAllowanceView();
+      };
+
       const jumpMonth = (dy, dm) => {
         const dt = new Date(state.year + dy, state.month - 1 + dm, 1);
-        state.year = dt.getFullYear();
-        state.month = dt.getMonth() + 1;
-        if (typeof renderAll === 'function') renderAll();
-        renderAllowanceView();
+        navigateAllowanceMonth(dt.getFullYear(), dt.getMonth() + 1);
       };
 
       const prevBtn = document.getElementById('alPrevMonth');
@@ -6962,14 +6889,10 @@
       if (prevBtn) prevBtn.addEventListener('click', () => jumpMonth(0, -1));
       if (nextBtn) nextBtn.addEventListener('click', () => jumpMonth(0, 1));
       if (ySel) ySel.addEventListener('change', () => {
-        state.year = parseInt(ySel.value, 10) || state.year;
-        if (typeof renderAll === 'function') renderAll();
-        renderAllowanceView();
+        navigateAllowanceMonth(parseInt(ySel.value, 10) || state.year, state.month);
       });
       if (mSel) mSel.addEventListener('change', () => {
-        state.month = parseInt(mSel.value, 10) || state.month;
-        if (typeof renderAll === 'function') renderAll();
-        renderAllowanceView();
+        navigateAllowanceMonth(state.year, parseInt(mSel.value, 10) || state.month);
       });
     }
 
@@ -6979,6 +6902,6 @@
 
 
 
-  <datalist id="diaPresetList"><option value="1"></option><option value="2"></option><option value="3"></option><option value="4"></option><option value="5"></option><option value="6"></option><option value="7"></option><option value="8"></option><option value="9"></option><option value="10"></option><option value="11"></option><option value="12"></option><option value="13"></option><option value="14"></option><option value="15"></option><option value="16"></option><option value="17"></option><option value="18"></option><option value="19"></option><option value="20"></option><option value="21"></option><option value="22"></option><option value="23"></option><option value="24"></option><option value="25"></option><option value="26"></option><option value="27"></option><option value="28"></option><option value="29"></option><option value="대1"></option><option value="대2"></option><option value="대3"></option><option value="대4"></option><option value="대5"></option><option value="대6"></option><option value="대7"></option><option value="61"></option><option value="62"></option><option value="63"></option><option value="64"></option><option value="65"></option><option value="66"></option><option value="67"></option><option value="68"></option><option value="69"></option><option value="70"></option><option value="71"></option><option value="72"></option><option value="73"></option><option value="74"></option><option value="75"></option><option value="76"></option><option value="77"></option><option value="78"></option><option value="79"></option><option value="80"></option><option value="대62"></option><option value="대63"></option><option value="대64"></option><option value="30"></option><option value="31"></option><option value="32"></option><option value="33"></option><option value="34"></option><option value="35"></option><option value="36"></option><option value="37"></option><option value="38"></option><option value="39"></option><option value="40"></option><option value="대8"></option><option value="51"></option><option value="52"></option><option value="53"></option><option value="54"></option><option value="81"></option><option value="82"></option><option value="83"></option><option value="84"></option><option value="85"></option><option value="86"></option><option value="87"></option><option value="대65"></option><option value="대66"></option></datalist>
+  <datalist id="diaPresetList"><option value="1"></option><option value="2"></option><option value="3"></option><option value="4"></option><option value="5"></option><option value="6"></option><option value="7"></option><option value="8"></option><option value="9"></option><option value="10"></option><option value="11"></option><option value="12"></option><option value="13"></option><option value="14"></option><option value="15"></option><option value="16"></option><option value="17"></option><option value="18"></option><option value="19"></option><option value="20"></option><option value="21"></option><option value="22"></option><option value="23"></option><option value="24"></option><option value="25"></option><option value="26"></option><option value="27"></option><option value="28"></option><option value="29"></option><option value="대1"></option><option value="대2"></option><option value="대3"></option><option value="대5"></option><option value="대6"></option><option value="대7"></option><option value="61"></option><option value="62"></option><option value="63"></option><option value="64"></option><option value="65"></option><option value="66"></option><option value="67"></option><option value="68"></option><option value="69"></option><option value="70"></option><option value="71"></option><option value="72"></option><option value="73"></option><option value="74"></option><option value="75"></option><option value="76"></option><option value="77"></option><option value="78"></option><option value="79"></option><option value="80"></option><option value="대62"></option><option value="대63"></option><option value="대64"></option><option value="30"></option><option value="31"></option><option value="32"></option><option value="33"></option><option value="34"></option><option value="35"></option><option value="36"></option><option value="37"></option><option value="38"></option><option value="39"></option><option value="40"></option><option value="대8"></option><option value="51"></option><option value="52"></option><option value="53"></option><option value="54"></option><option value="81"></option><option value="82"></option><option value="83"></option><option value="84"></option><option value="85"></option><option value="86"></option><option value="87"></option><option value="대65"></option><option value="대66"></option></datalist>
 </body>
 </html>
