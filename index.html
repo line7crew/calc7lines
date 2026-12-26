@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>올리가 챙겨줄게(7호선) v1.45 — 지정근무 · 연간 96일 · 야간·수당 · 휴가 계산</title>
+  <title>올리가 챙겨줄게(7호선) v1.46 — 지정근무 · 연간 96일 · 야간·수당 · 휴가 계산</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
@@ -85,7 +85,7 @@
         <div class="min-w-0">
           <h1 class="text-[13px] sm:text-base font-bold tracking-tight leading-tight flex items-center gap-1 truncate">
             <span class="truncate">올리가 챙겨줄게(7호선)</span>
-            <span class="text-[9px] sm:text-[10px] font-bold px-1.5 py-0.5 rounded-md whitespace-nowrap bg-lime-500/25 text-lime-200 border border-lime-400/40 shrink-0">v1.45</span>
+            <span class="text-[9px] sm:text-[10px] font-bold px-1.5 py-0.5 rounded-md whitespace-nowrap bg-lime-500/25 text-lime-200 border border-lime-400/40 shrink-0">v1.46</span>
           </h1>
           <p class="text-[10px] sm:text-xs text-slate-300 truncate">지정근무 · 연간 96일 · 야간·수당 · 휴가</p>
         </div>
@@ -305,12 +305,11 @@
               <span class="font-bold text-slate-700">근무 변경 (수동 기록 · 충당은 96일 미차감)</span>
               <button id="btnChangeClear" type="button" class="hidden font-bold text-rose-600 hover:underline">변경 삭제</button>
             </div>
-            <div class="grid grid-cols-5 gap-1">
+            <div class="grid grid-cols-4 gap-1.5">
               <button id="btnChgSwap" type="button" class="py-1.5 px-1 rounded-lg text-[11px] font-bold bg-sky-600 hover:bg-sky-500 text-white shadow-sm transition whitespace-nowrap">교번변경</button>
               <button id="btnChgCover" type="button" class="py-1.5 px-1 rounded-lg text-[11px] font-bold bg-orange-500 hover:bg-orange-400 text-white shadow-sm transition whitespace-nowrap">충당</button>
               <button id="btnChgStandby" type="button" class="py-1.5 px-1 rounded-lg text-[11px] font-bold bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm transition whitespace-nowrap">대기완료</button>
-              <button id="btnChgLeave" type="button" class="py-1.5 px-1 rounded-lg text-[11px] font-bold bg-teal-600 hover:bg-teal-500 text-white shadow-sm transition whitespace-nowrap">휴가</button>
-              <button id="btnChgOfficial" type="button" class="py-1.5 px-1 rounded-lg text-[11px] font-bold bg-violet-600 hover:bg-violet-500 text-white shadow-sm transition whitespace-nowrap">공가</button>
+              <button id="btnChgLeave" type="button" class="py-1.5 px-1 rounded-lg text-[11px] font-bold bg-teal-600 hover:bg-teal-500 text-white shadow-sm transition whitespace-nowrap">휴가·공가</button>
             </div>
             <div id="standbyEditor" class="hidden bg-white rounded-lg border border-indigo-200 p-2 space-y-1.5">
               <div class="flex items-center justify-between text-[10px]">
@@ -349,8 +348,11 @@
               <div class="grid grid-cols-2 gap-1">
                 <button type="button" data-leave-kind="petition" class="py-1.5 px-1 rounded-md text-[11px] font-bold bg-cyan-50 hover:bg-cyan-100 text-cyan-900 border border-cyan-200 whitespace-nowrap">청원휴가</button>
                 <button type="button" data-leave-kind="longservice" class="py-1.5 px-1 rounded-md text-[11px] font-bold bg-teal-50 hover:bg-teal-100 text-teal-900 border border-teal-200 whitespace-nowrap">장기재직</button>
+              </div>
+              <div class="grid grid-cols-3 gap-1">
                 <button type="button" data-leave-kind="sick" class="py-1.5 px-1 rounded-md text-[11px] font-bold bg-rose-50 hover:bg-rose-100 text-rose-900 border border-rose-200 whitespace-nowrap">사상병가</button>
                 <button type="button" data-leave-kind="comp" class="py-1.5 px-1 rounded-md text-[11px] font-bold bg-purple-50 hover:bg-purple-100 text-purple-900 border border-purple-200 whitespace-nowrap">공상병가</button>
+                <button id="btnChgOfficial" type="button" class="py-1.5 px-1 rounded-md text-[11px] font-extrabold bg-violet-600 hover:bg-violet-500 text-white shadow-sm whitespace-nowrap">공가</button>
               </div>
             </div>
           </div>
@@ -518,7 +520,7 @@
     </div>
 
     <!-- ===================== VIEW 3: LEAVE HUB (청원휴가 + 연차·장기재직) ===================== -->
-    <!-- ===================== VIEW 3: NIGHT HOURS & ALLOWANCE CALCULATOR (v1.45) ===================== -->
+    <!-- ===================== VIEW 3: NIGHT HOURS & ALLOWANCE CALCULATOR (v1.46) ===================== -->
     <div id="viewAllowance" class="hidden space-y-2.5">
       <!-- Compact Month Selector + Next Payday Pill (Zero Mobile Overflow) -->
       <section class="bg-white rounded-2xl px-2.5 py-2 border border-slate-200 shadow-sm flex items-center justify-between gap-1.5">
@@ -591,89 +593,113 @@
         </div>
       </section>
 
-      <!-- Collapsible My Pay Profile Card (Manual / Paystub Photo OCR / Grade-Step Helper) -->
+      <!-- Collapsible My Pay Profile Card (Ultra-Simple 2-Tab: 급여 입력 | 예상 월급·수당) -->
       <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <button id="btnTogglePaySetup" type="button" class="w-full px-3.5 py-2.5 flex items-center justify-between gap-2 text-left hover:bg-slate-50 transition">
           <div class="min-w-0">
             <div class="text-xs font-extrabold text-slate-900 flex items-center gap-1.5">
-              <span>내 급여 기준 설정</span>
-              <span class="text-[10px] font-semibold text-slate-400">(로컬 저장)</span>
+              <span>내 급여 입력 · 예상 월급</span>
+              <span class="text-[10px] font-semibold text-slate-400">(기기 저장)</span>
             </div>
-            <div id="alProfileSummary" class="text-[11px] text-slate-500 truncate mt-0.5">통상임금·고정급·공제를 직접 입력하거나 명세서 사진으로 채우세요.</div>
+            <div id="alProfileSummary" class="text-[11px] text-slate-500 truncate mt-0.5">직급 · 호봉 · 기본급만 넣으면 수당과 예상 월급이 자동 계산돼요.</div>
           </div>
-          <span id="alSetupChevron" class="text-xs font-bold text-indigo-600 shrink-0 whitespace-nowrap">펼치기 ▾</span>
+          <span id="alSetupChevron" class="text-xs font-bold text-indigo-600 shrink-0 whitespace-nowrap">접기 ▴</span>
         </button>
 
         <div id="alPaySetupBody" class="px-3.5 pb-3.5 pt-2 border-t border-slate-100 space-y-3">
-          <div class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-slate-100">
-            <button id="btnPayModeManual" type="button" class="py-1.5 rounded-lg text-[11px] font-extrabold bg-white text-indigo-700 shadow-sm transition">직접 입력</button>
-            <button id="btnPayModeOcr" type="button" class="py-1.5 rounded-lg text-[11px] font-bold text-slate-600 hover:text-slate-900 transition">명세서 사진</button>
-            <button id="btnPayModeStep" type="button" class="py-1.5 rounded-lg text-[11px] font-bold text-slate-600 hover:text-slate-900 transition">직급·호봉</button>
+          <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-slate-100">
+            <button id="btnPayModeInput" type="button" class="py-1.5 rounded-lg text-xs font-extrabold bg-white text-indigo-700 shadow-sm transition">급여 입력</button>
+            <button id="btnPayModeSummary" type="button" class="py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">예상 월급·수당</button>
           </div>
 
-          <div id="payPanelManual" class="space-y-2.5">
+          <!-- TAB 1: 초간단 급여 입력 (직급 · 호봉 · 기본급 + 가족수당) -->
+          <div id="payPanelInput" class="space-y-2.5">
             <div class="grid grid-cols-2 gap-2">
               <div>
-                <label for="alBaseWage" class="block text-[10px] font-bold text-slate-700 mb-0.5">통상임금 (수당 시급 기준)</label>
-                <input id="alBaseWage" type="text" inputmode="numeric" placeholder="예: 4,913,150" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-              </div>
-              <div>
-                <label for="alFixedPay" class="block text-[10px] font-bold text-slate-700 mb-0.5">월 고정지급액 (선택)</label>
-                <input id="alFixedPay" type="text" inputmode="numeric" placeholder="예: 4,632,960" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-              </div>
-              <div>
-                <label for="alDeductPay" class="block text-[10px] font-bold text-slate-700 mb-0.5">월 평균 공제총액 (선택)</label>
-                <input id="alDeductPay" type="text" inputmode="numeric" placeholder="예: 1,122,490" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-              </div>
-              <div>
-                <label for="alOvertimeHrs" class="block text-[10px] font-bold text-slate-700 mb-0.5">시간외 근무 (소수점 h)</label>
-                <input id="alOvertimeHrs" type="number" step="0.01" min="0" placeholder="예: 1.92" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-              </div>
-            </div>
-            <p class="text-[10px] text-slate-500 leading-snug">• 호봉 승급이나 임금협약이 바뀔 때 여기 숫자만 고치면 계속 맞게 계산됩니다.</p>
-          </div>
-
-          <div id="payPanelOcr" class="hidden space-y-2">
-            <label for="paystubPhotoInput" class="flex flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-indigo-300 bg-indigo-50/50 hover:bg-indigo-50 px-3 py-4 cursor-pointer transition text-center">
-              <span class="text-xs font-extrabold text-indigo-800">급여명세서 사진 선택 (자동 인식)</span>
-              <span class="text-[10px] text-slate-500">통상임금 · 기본급 · 고정급 · 공제총액을 기기 내에서 자동 추출합니다</span>
-              <input id="paystubPhotoInput" type="file" accept="image/*" class="hidden">
-            </label>
-            <div id="paystubOcrStatus" class="hidden text-[11px] font-semibold text-indigo-700 bg-indigo-50 border border-indigo-200 rounded-xl px-3 py-2"></div>
-            <p class="text-[10px] text-slate-500 leading-snug">• 사진은 기기 내에서만 처리됩니다. 인식 후 <b>직접 입력</b> 탭에서 언제든 수정할 수 있습니다.</p>
-          </div>
-
-          <div id="payPanelStep" class="hidden space-y-2.5">
-            <div class="grid grid-cols-3 gap-1.5">
-              <div>
-                <label for="stepGradeSel" class="block text-[10px] font-bold text-slate-600 mb-0.5">직급</label>
-                <select id="stepGradeSel" class="w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs font-bold text-slate-900">
-                  <option value="7">7급</option>
+                <label for="stepGradeSel" class="block text-[10px] font-bold text-slate-700 mb-0.5">직급</label>
+                <select id="stepGradeSel" class="w-full px-2 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-900">
+                  <option value="7new">7급 (2년 미만)</option>
+                  <option value="7">7급 (2년 이상)</option>
                   <option value="6" selected>6급</option>
                   <option value="5">5급</option>
                   <option value="4">4급</option>
-                  <option value="3">3급</option>
-                  <option value="2">2급</option>
-                  <option value="1">1급</option>
+                  <option value="3">3급 이하</option>
                 </select>
               </div>
               <div>
-                <label for="stepNumSel" class="block text-[10px] font-bold text-slate-600 mb-0.5">호봉</label>
-                <select id="stepNumSel" class="w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs font-bold text-slate-900"></select>
-              </div>
-              <div>
-                <label for="stepExtraFixed" class="block text-[10px] font-bold text-slate-600 mb-0.5">가족·기타수당</label>
-                <input id="stepExtraFixed" type="text" inputmode="numeric" value="0" placeholder="0" class="w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs font-bold text-slate-900">
+                <label for="stepNumSel" class="block text-[10px] font-bold text-slate-700 mb-0.5">호봉</label>
+                <select id="stepNumSel" class="w-full px-2 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-900"></select>
               </div>
             </div>
-            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-semibold text-slate-700">
-              <label class="inline-flex items-center gap-1 cursor-pointer"><input id="stepChkTenure" type="checkbox" checked class="rounded text-indigo-600"> <span>근속급 포함</span></label>
-              <label class="inline-flex items-center gap-1 cursor-pointer"><input id="stepChkAddon4" type="checkbox" checked class="rounded text-indigo-600"> <span>보전 가산금(4%)</span></label>
-              <label class="inline-flex items-center gap-1 cursor-pointer"><input id="stepChkCrewAux" type="checkbox" checked class="rounded text-indigo-600"> <span>승무보조비(2만)</span></label>
+
+            <div>
+              <div class="flex items-center justify-between mb-0.5">
+                <label for="alQuickBasePay" class="text-[10px] font-bold text-slate-700">내 기본급 (명세서 기본급 그대로 입력)</label>
+                <button id="btnResetBaseFromStep" type="button" class="text-[10px] font-bold text-indigo-600 hover:underline">호봉표 불러오기</button>
+              </div>
+              <input id="alQuickBasePay" type="text" inputmode="numeric" placeholder="기본급 입력" class="w-full px-2.5 py-2 rounded-xl border border-indigo-300 bg-indigo-50/30 text-xs font-extrabold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
             </div>
-            <div id="stepPreviewBox" class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2 text-[11px] text-slate-700 space-y-1"></div>
-            <button id="btnApplyStepCalc" type="button" class="w-full py-2 rounded-xl text-xs font-extrabold bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm transition">이 계산값으로 통상임금 · 고정급 적용</button>
-            <p class="text-[10px] text-slate-500">• 서울교통공사 보수규정(2025.1.1. 별표 1~3 · 2026.5.21. 개정) 교번근무 승무직 기준 시뮬레이션입니다.</p>
+
+            <!-- 가족수당 미니 입력창 -->
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 space-y-1.5">
+              <div class="flex items-center justify-between text-[10px]">
+                <span class="font-extrabold text-slate-700">가족수당 <span class="font-normal text-slate-400">(해당 시만 선택)</span></span>
+                <span id="alFamilySumBadge" class="font-extrabold text-indigo-700">0원</span>
+              </div>
+              <div class="grid grid-cols-3 gap-1.5">
+                <div>
+                  <label for="alFamSpouse" class="block text-[9px] font-bold text-slate-500 mb-0.5">배우자</label>
+                  <select id="alFamSpouse" class="w-full px-1.5 py-1.5 rounded-lg border border-slate-200 bg-white text-[11px] font-bold text-slate-800">
+                    <option value="0">없음</option>
+                    <option value="1">있음 (+4만)</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="alFamChildren" class="block text-[9px] font-bold text-slate-500 mb-0.5">자녀</label>
+                  <select id="alFamChildren" class="w-full px-1.5 py-1.5 rounded-lg border border-slate-200 bg-white text-[11px] font-bold text-slate-800">
+                    <option value="0">0명</option>
+                    <option value="1">1명 (+5만)</option>
+                    <option value="2">2명 (+13만)</option>
+                    <option value="3">3명 (+25만)</option>
+                    <option value="4">4명 (+37만)</option>
+                    <option value="5">5명 (+49만)</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="alFamOthers" class="block text-[9px] font-bold text-slate-500 mb-0.5">그 외 가족</label>
+                  <select id="alFamOthers" class="w-full px-1.5 py-1.5 rounded-lg border border-slate-200 bg-white text-[11px] font-bold text-slate-800">
+                    <option value="0">0명</option>
+                    <option value="1">1명 (+2만)</option>
+                    <option value="2">2명 (+4만)</option>
+                    <option value="3">3명 (+6만)</option>
+                    <option value="4">4명 (+8만)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- 선택 입력 (시간외 · 공제총액은 필요할 때만 열기) -->
+            <details class="rounded-xl bg-slate-50 border border-slate-200 px-2.5 py-2">
+              <summary class="text-[11px] font-bold text-slate-600 cursor-pointer select-none">추가 입력 (시간외 근무 · 공제총액)</summary>
+              <div class="grid grid-cols-2 gap-2 pt-2">
+                <div>
+                  <label for="alOvertimeHrs" class="block text-[10px] font-bold text-slate-600 mb-0.5">시간외 근무 (h)</label>
+                  <input id="alOvertimeHrs" type="number" step="0.01" min="0" placeholder="0" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold text-slate-900">
+                </div>
+                <div>
+                  <label for="alDeductPay" class="block text-[10px] font-bold text-slate-600 mb-0.5">월 평균 공제총액</label>
+                  <input id="alDeductPay" type="text" inputmode="numeric" placeholder="실수령액 참고용" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold text-slate-900">
+                </div>
+              </div>
+              <input id="alBaseWage" type="hidden" value="">
+              <input id="alFixedPay" type="hidden" value="">
+            </details>
+          </div>
+
+          <!-- TAB 2: 예상 월급·수당 -->
+          <div id="payPanelSummary" class="hidden space-y-2.5">
+            <div id="alPaySummarySheet" class="rounded-xl bg-slate-50 border border-slate-200 p-3 text-xs space-y-2"></div>
+            <p class="text-[10px] text-slate-500 leading-snug">※ 세전 예상액 기준 시뮬레이션입니다. (승무수당 10만·승무보조비 2만·업무보전 8.7%+4%·장기근속·자체평가급 75% 월할 자동 반영)</p>
           </div>
         </div>
       </section>
@@ -3196,7 +3222,7 @@
           const rel = maxIh > 0 ? (geom.ihRatio / maxIh) : 0;
           const asp = geom.iwRatio / Math.max(geom.ihRatio, 0.001);
           if (rel < 0.24 && asp >= 1.7) { state.days[d] = { baseType: 'off', note: '~' }; detectedCount++; continue; }
-          if (isTwoLineApp && rel >= 0.28 && rel <= 0.64 && asp >= 0.65 && asp <= 1.45) { state.days[d] = { baseType: 'rest', note: '휴' }; detectedCount++; continue; }
+          if (isTwoLineApp && rel >= 0.24 && rel <= 0.50 && geom.iwRatio <= 0.44 && geom.ihRatio <= 0.40 && asp >= 0.65 && asp <= 1.45) { state.days[d] = { baseType: 'rest', note: '휴' }; detectedCount++; continue; }
           ocrQueue.push(info);
         }
 
@@ -3234,7 +3260,7 @@
           } else if (parsedWebStar) {
             ocrWebStarred[String(d)] = parsedWebStar;
             state.days[d] = ocrTokenToBaseCell(parsedWebStar.next, isHol);
-          } else if (/휴/.test(joined)) {
+          } else if (/휴/.test(joined) && !timeMatch && !hasValidImplicitTime) {
             state.days[d] = { baseType: 'rest', note: '휴' };
           } else if (/[~∼]/.test(joined) && !timeMatch && !hasValidImplicitTime && !/\d/.test(joined)) {
             state.days[d] = { baseType: 'off', note: '~' };
@@ -6063,6 +6089,45 @@
       };
     }
 
+    function calcFamilyAllowance(hasSpouse, childrenCount, otherCount) {
+      const sp = hasSpouse ? 1 : 0;
+      const ch = Math.max(0, parseInt(childrenCount, 10) || 0);
+      const otRaw = Math.max(0, parseInt(otherCount, 10) || 0);
+      const otCap = Math.max(0, 4 - sp);
+      const ot = Math.min(otRaw, otCap);
+      const spousePay = sp * 40000;
+      let childrenPay = 0;
+      if (ch === 1) childrenPay = 50000;
+      else if (ch === 2) childrenPay = 130000;
+      else if (ch >= 3) childrenPay = 130000 + (ch - 2) * 120000;
+      const otherPay = ot * 20000;
+      return { spousePay, childrenPay, otherPay, total: spousePay + childrenPay + otherPay };
+    }
+
+    function calcAllowancesFromBasePay(basePay, step, rankMode, famObj) {
+      const bp = Math.max(0, parseWageNumber(basePay));
+      const st = Math.max(1, parseInt(step, 10) || 1);
+      const crewPay = 100000;
+      const crewAux = 20000;
+      let longPay = 0;
+      if (st >= 25) longPay = 130000;
+      else if (st >= 20) longPay = 110000;
+      else if (st >= 15) longPay = 80000;
+      else if (st >= 10) longPay = 60000;
+      else if (st >= 5) longPay = 50000;
+      let rankAux = 30000;
+      if (rankMode === '7new') rankAux = 40000;
+      else if (rankMode === '5up') rankAux = 0;
+      const g7Step1 = (PAY_TABLE_2025['7'] && PAY_TABLE_2025['7']['1']) || 2653800;
+      const bojeonPay = bp > 0 ? ceilTo10Won(bp * 0.087 + g7Step1 * 0.04) : 0;
+      const familyPay = famObj ? famObj.total : 0;
+      const fixedTotal = bp > 0 ? (bp + crewPay + longPay + bojeonPay + rankAux + crewAux + familyPay) : 0;
+      const selfEval75Monthly = bp > 0 ? ceilTo10Won((bp + bojeonPay + longPay) * 0.75 / 12) : 0;
+      const ordinaryWage = bp > 0 ? (bp + crewPay + longPay + bojeonPay + rankAux + crewAux + selfEval75Monthly) : 0;
+      const unionFee = bp > 0 ? floorTo10Won(bp * 0.006) : 0;
+      return { basePay: bp, crewPay, crewAux, longPay, rankAux, bojeonPay, familyPay, fixedTotal, selfEval75Monthly, ordinaryWage, unionFee };
+    }
+
     function syncAllowanceMonthControls() {
       const ySel = document.getElementById('alYearSelect');
       const mSel = document.getElementById('alMonthSelect');
@@ -6308,16 +6373,45 @@
 
     function initAllowanceModule() {
       const cfg = loadWageConfig();
+      const gradeSel = document.getElementById('stepGradeSel');
+      const stepSel = document.getElementById('stepNumSel');
+      const qBaseEl = document.getElementById('alQuickBasePay');
+      const btnResetBase = document.getElementById('btnResetBaseFromStep');
+      const famSpEl = document.getElementById('alFamSpouse');
+      const famChEl = document.getElementById('alFamChildren');
+      const famOtEl = document.getElementById('alFamOthers');
+      const famBadgeEl = document.getElementById('alFamilySumBadge');
       const wageEl = document.getElementById('alBaseWage');
       const fixedEl = document.getElementById('alFixedPay');
       const deductEl = document.getElementById('alDeductPay');
       const otEl = document.getElementById('alOvertimeHrs');
+      const sheetEl = document.getElementById('alPaySummarySheet');
 
       const setMoneyInput = (el, val) => {
         if (!el) return;
         const n = parseWageNumber(val);
-        el.value = n > 0 ? n.toLocaleString('ko-KR') : '';
+        if (el.type === 'hidden') {
+          el.value = n > 0 ? String(n) : '';
+        } else {
+          el.value = n > 0 ? n.toLocaleString('ko-KR') : '';
+        }
       };
+
+      if (stepSel && !stepSel.options.length) {
+        for (let s = 1; s <= 40; s++) {
+          const opt = document.createElement('option');
+          opt.value = String(s);
+          opt.textContent = `${s}호봉`;
+          stepSel.appendChild(opt);
+        }
+      }
+
+      if (gradeSel && cfg.quickGrade) gradeSel.value = String(cfg.quickGrade);
+      if (stepSel) stepSel.value = cfg.quickStep ? String(cfg.quickStep) : '15';
+      if (famSpEl && cfg.famSpouse !== undefined) famSpEl.value = String(cfg.famSpouse);
+      if (famChEl && cfg.famChildren !== undefined) famChEl.value = String(cfg.famChildren);
+      if (famOtEl && cfg.famOthers !== undefined) famOtEl.value = String(cfg.famOthers);
+      setMoneyInput(qBaseEl, cfg.quickBasePay);
       setMoneyInput(wageEl, cfg.baseWage);
       setMoneyInput(fixedEl, cfg.fixedPay);
       setMoneyInput(deductEl, cfg.deductPay);
@@ -6328,9 +6422,9 @@
       const setSetupOpen = (open) => {
         if (!setupBody || !chevron) return;
         setupBody.classList.toggle('hidden', !open);
-        chevron.textContent = open ? '접기 ▴' : '설정 ▾';
+        chevron.textContent = open ? '접기 ▴' : '열기 ▾';
       };
-      setSetupOpen(!parseWageNumber(cfg.baseWage));
+      setSetupOpen(true);
 
       const btnToggle = document.getElementById('btnTogglePaySetup');
       if (btnToggle) btnToggle.addEventListener('click', () => {
@@ -6339,9 +6433,8 @@
       });
 
       const modes = [
-        { btn: 'btnPayModeManual', panel: 'payPanelManual' },
-        { btn: 'btnPayModeOcr', panel: 'payPanelOcr' },
-        { btn: 'btnPayModeStep', panel: 'payPanelStep' }
+        { btn: 'btnPayModeInput', panel: 'payPanelInput' },
+        { btn: 'btnPayModeSummary', panel: 'payPanelSummary' }
       ];
       const switchPayMode = (targetIdx) => {
         modes.forEach((m, idx) => {
@@ -6350,128 +6443,142 @@
           const active = idx === targetIdx;
           if (b) {
             b.className = active
-              ? 'py-1.5 rounded-lg text-[11px] font-extrabold bg-white text-indigo-700 shadow-sm transition'
-              : 'py-1.5 rounded-lg text-[11px] font-bold text-slate-600 hover:text-slate-900 transition';
+              ? 'py-1.5 rounded-lg text-xs font-extrabold bg-white text-indigo-700 shadow-sm transition'
+              : 'py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
           }
           if (p) p.classList.toggle('hidden', !active);
         });
+        if (targetIdx === 1) renderPaySummarySheet();
       };
       modes.forEach((m, idx) => {
         const b = document.getElementById(m.btn);
         if (b) b.addEventListener('click', () => switchPayMode(idx));
       });
 
+      const getFamObj = () => calcFamilyAllowance(
+        famSpEl ? famSpEl.value === '1' : false,
+        famChEl ? famChEl.value : 0,
+        famOtEl ? famOtEl.value : 0
+      );
+
+      const getRankMode = () => {
+        const g = gradeSel ? String(gradeSel.value) : '6';
+        if (g === '7new') return '7new';
+        if (g === '7' || g === '6') return '67';
+        return '5up';
+      };
+
+      const getStepTableBasePay = () => {
+        const rawG = gradeSel ? String(gradeSel.value) : '6';
+        const g = rawG === '7new' ? '7' : rawG;
+        const s = stepSel ? String(stepSel.value) : '15';
+        const stepPay = (PAY_TABLE_2025[g] && PAY_TABLE_2025[g][s]) || 0;
+        const includeTenure = rawG !== '7new';
+        const tenurePay = (includeTenure && TENURE_PAY_2025[g]) ? TENURE_PAY_2025[g] : 0;
+        return stepPay + tenurePay;
+      };
+
+      const computeCurrentBreakdown = () => {
+        const bp = qBaseEl ? parseWageNumber(qBaseEl.value) : 0;
+        const st = stepSel ? parseInt(stepSel.value, 10) : 15;
+        return calcAllowancesFromBasePay(bp, st, getRankMode(), getFamObj());
+      };
+
+      const renderPaySummarySheet = () => {
+        if (!sheetEl) return;
+        const r = computeCurrentBreakdown();
+        const ordWage = r.ordinaryWage || parseWageNumber(wageEl ? wageEl.value : '');
+        const fixedTotal = r.fixedTotal || parseWageNumber(fixedEl ? fixedEl.value : '');
+        const deductPay = parseWageNumber(deductEl ? deductEl.value : '');
+        const otHrs = Math.max(0, parseFloat(otEl ? otEl.value : '0') || 0);
+        const f = (n) => `${Math.round(n || 0).toLocaleString('ko-KR')}원`;
+
+        if (!ordWage) {
+          sheetEl.innerHTML = '<div class="py-4 text-center text-slate-400 font-semibold">왼쪽 <b>급여 입력</b>에서 기본급을 입력하면<br>예상 월급과 수당이 자동으로 계산됩니다.</div>';
+          return;
+        }
+
+        const stats = lastAllowanceStats || computeMonthlyAllowanceStats(state.year, state.month);
+        const hourly = ordWage / 209;
+        const nightPay = ceilTo10Won(hourly * 0.5 * stats.totalNightDec);
+        const coverPay = ceilTo10Won(hourly * (stats.coverWithin8Dec * 1.5 + stats.coverOver8Dec * 2.0));
+        const otPay = ceilTo10Won(hourly * 1.5 * otHrs);
+        const varTotal = nightPay + coverPay + otPay;
+        const grossTotal = fixedTotal + varTotal;
+        const netTotal = deductPay > 0 ? Math.max(0, grossTotal - deductPay) : 0;
+        const pd = getNextPaydayDate(state.year, state.month);
+
+        sheetEl.innerHTML = `
+          <div class="flex items-center justify-between pb-1.5 border-b border-slate-200">
+            <span class="font-extrabold text-slate-900">${pd.month}월 ${pd.day}일 예상 월급 (${state.month}월 실적)</span>
+            <span class="text-[10px] font-bold text-indigo-700">통상시급 ${f(hourly)}</span>
+          </div>
+          <div class="space-y-1 text-[11px]">
+            <div class="flex justify-between"><span class="text-slate-600">기본급</span><span class="font-bold text-slate-900">${f(r.basePay)}</span></div>
+            <div class="flex justify-between"><span class="text-slate-600">승무수당 · 승무보조비</span><span class="font-bold text-slate-900">${f(r.crewPay + r.crewAux)}</span></div>
+            <div class="flex justify-between"><span class="text-slate-600">장기근속수당 (${stepSel ? stepSel.value : 15}호봉)</span><span class="font-bold text-slate-900">${f(r.longPay)}</span></div>
+            <div class="flex justify-between"><span class="text-slate-600">업무보전수당 (8.7%+4%)</span><span class="font-bold text-slate-900">${f(r.bojeonPay)}</span></div>
+            <div class="flex justify-between"><span class="text-slate-600">직급보조비</span><span class="font-bold text-slate-900">${f(r.rankAux)}</span></div>
+            ${r.familyPay > 0 ? `<div class="flex justify-between"><span class="text-slate-600">가족수당</span><span class="font-bold text-slate-900">${f(r.familyPay)}</span></div>` : ''}
+            <div class="flex justify-between pt-1 border-t border-slate-200 font-extrabold text-slate-800"><span>월 고정급 소계</span><span>${f(fixedTotal)}</span></div>
+            <div class="flex justify-between text-[10px] text-indigo-700"><span>통상임금 (자체평가급 75% 월할 포함)</span><span class="font-extrabold">${f(ordWage)}</span></div>
+          </div>
+          <div class="space-y-1 pt-2 border-t border-slate-200 text-[11px]">
+            <div class="flex justify-between"><span class="text-slate-600">야간수당 (${stats.totalNightDec.toFixed(2)}h)</span><span class="font-bold text-indigo-700">${f(nightPay)}</span></div>
+            <div class="flex justify-between"><span class="text-slate-600">휴일충당 (${stats.coverTotalDec.toFixed(2)}h)</span><span class="font-bold text-amber-700">${f(coverPay)}</span></div>
+            ${otHrs > 0 ? `<div class="flex justify-between"><span class="text-slate-600">시간외수당 (${otHrs.toFixed(2)}h)</span><span class="font-bold text-emerald-700">${f(otPay)}</span></div>` : ''}
+            <div class="flex justify-between pt-1.5 border-t border-slate-300 text-sm font-extrabold text-slate-900"><span>세전 예상 월급</span><span class="text-indigo-700">${f(grossTotal)}</span></div>
+            ${deductPay > 0 ? `<div class="flex justify-between text-rose-600 font-bold"><span>예상 공제</span><span>-${f(deductPay)}</span></div>
+            <div class="flex justify-between text-sm font-extrabold text-emerald-700"><span>예상 실수령액</span><span>${f(netTotal)}</span></div>` : ''}
+          </div>
+        `;
+      };
+
       const persistAndRender = () => {
-        setMoneyInput(wageEl, wageEl ? wageEl.value : '');
-        setMoneyInput(fixedEl, fixedEl ? fixedEl.value : '');
         setMoneyInput(deductEl, deductEl ? deductEl.value : '');
         saveWageConfig({
           baseWage: wageEl ? String(parseWageNumber(wageEl.value) || '') : '',
           fixedPay: fixedEl ? String(parseWageNumber(fixedEl.value) || '') : '',
           deductPay: deductEl ? String(parseWageNumber(deductEl.value) || '') : '',
-          overtimeHrs: otEl ? otEl.value : ''
+          overtimeHrs: otEl ? otEl.value : '',
+          quickBasePay: qBaseEl ? String(parseWageNumber(qBaseEl.value) || '') : '',
+          quickGrade: gradeSel ? gradeSel.value : '6',
+          quickStep: stepSel ? stepSel.value : '15',
+          famSpouse: famSpEl ? famSpEl.value : '0',
+          famChildren: famChEl ? famChEl.value : '0',
+          famOthers: famOtEl ? famOtEl.value : '0'
         });
         if (lastAllowanceStats) renderAllowancePayOnly(lastAllowanceStats);
+        renderPaySummarySheet();
       };
 
-      [wageEl, fixedEl, deductEl, otEl].forEach((el) => {
-        if (el) el.addEventListener('input', persistAndRender);
-      });
-
-      // Paystub Photo OCR
-      const ocrInput = document.getElementById('paystubPhotoInput');
-      const ocrStatus = document.getElementById('paystubOcrStatus');
-      if (ocrInput) {
-        ocrInput.addEventListener('change', async (e) => {
-          const file = e.target.files && e.target.files[0];
-          if (!file) return;
-          if (ocrStatus) {
-            ocrStatus.classList.remove('hidden');
-            ocrStatus.textContent = '급여명세서 사진을 인식하는 중입니다... (약 5~10초 소요)';
-          }
-          try {
-            if (typeof Tesseract === 'undefined') throw new Error('OCR 엔진이 아직 로드되지 않았습니다.');
-            const worker = await Tesseract.createWorker('kor+eng', 1);
-            const { data: { text } } = await worker.recognize(file);
-            await worker.terminate();
-            const parsed = parsePaystubText(text);
-            let applied = [];
-            if (parsed.ordinary > 0) { setMoneyInput(wageEl, parsed.ordinary); applied.push(`통상임금 ${parsed.ordinary.toLocaleString('ko-KR')}원`); }
-            if (parsed.fixed > 0) { setMoneyInput(fixedEl, parsed.fixed); applied.push(`고정급 ${parsed.fixed.toLocaleString('ko-KR')}원`); }
-            if (parsed.deduct > 0) { setMoneyInput(deductEl, parsed.deduct); applied.push(`공제총액 ${parsed.deduct.toLocaleString('ko-KR')}원`); }
-            persistAndRender();
-            if (ocrStatus) {
-              ocrStatus.textContent = applied.length
-                ? `인식 완료: ${applied.join(' · ')} (직접 입력 탭에서 확인·수정 가능)`
-                : '숫자를 자동으로 찾지 못했습니다. 사진이 선명한지 확인하거나 직접 입력해 주세요.';
-            }
-            if (applied.length) {
-              showToast('명세서 기준값이 반영되었습니다.');
-              switchPayMode(0);
-            }
-          } catch (err) {
-            if (ocrStatus) ocrStatus.textContent = `인식 오류: ${err.message || err}`;
-          } finally {
-            ocrInput.value = '';
-          }
-        });
-      }
-
-      // Grade-Step Calculator Helper
-      const gradeSel = document.getElementById('stepGradeSel');
-      const stepSel = document.getElementById('stepNumSel');
-      const extraEl = document.getElementById('stepExtraFixed');
-      const chkTenure = document.getElementById('stepChkTenure');
-      const chkAddon4 = document.getElementById('stepChkAddon4');
-      const chkCrewAux = document.getElementById('stepChkCrewAux');
-      const previewBox = document.getElementById('stepPreviewBox');
-
-      if (stepSel && !stepSel.options.length) {
-        for (let s = 1; s <= 40; s++) {
-          const opt = document.createElement('option');
-          opt.value = String(s);
-          opt.textContent = `${s}호봉`;
-          if (s === 15) opt.selected = true;
-          stepSel.appendChild(opt);
+      const recalcFromInputs = (overwriteBaseFromTable) => {
+        const fam = getFamObj();
+        if (famBadgeEl) famBadgeEl.textContent = `${fam.total.toLocaleString('ko-KR')}원`;
+        if (overwriteBaseFromTable && qBaseEl) {
+          setMoneyInput(qBaseEl, getStepTableBasePay());
+        } else if (qBaseEl) {
+          const bp = parseWageNumber(qBaseEl.value);
+          if (bp > 0) setMoneyInput(qBaseEl, bp);
         }
-      }
-
-      const updateStepPreview = () => {
-        if (!gradeSel || !stepSel || !previewBox) return null;
-        const r = calcFromPayTable2025(
-          gradeSel.value,
-          stepSel.value,
-          chkTenure ? chkTenure.checked : true,
-          chkAddon4 ? chkAddon4.checked : true,
-          chkCrewAux ? chkCrewAux.checked : true,
-          parseWageNumber(extraEl ? extraEl.value : '0')
-        );
-        const f = (n) => `${n.toLocaleString('ko-KR')}원`;
-        previewBox.innerHTML = `
-          <div class="flex justify-between"><span>기본급 (호봉+근속)</span><span class="font-bold text-slate-900">${f(r.basePay)}</span></div>
-          <div class="flex justify-between text-[10px] text-slate-500"><span>승무 ${f(r.crewPay)} · 장기 ${f(r.longPay)} · 보전 ${f(r.bojeonPay)} · 보조 ${f(r.rankAux + r.crewAux)}</span></div>
-          <div class="flex justify-between pt-1 border-t border-slate-200"><span>예상 월 고정지급액</span><span class="font-extrabold text-slate-900">${f(r.fixedTotal)}</span></div>
-          <div class="flex justify-between"><span>예상 통상임금 (자체평가급75% 포함)</span><span class="font-extrabold text-indigo-700">${f(r.ordinaryWage)}</span></div>
-          <div class="flex justify-between text-[10px] text-slate-500"><span>참고: 노조회비 (기본급 0.6% 절사)</span><span>${f(r.unionFee)}</span></div>
-        `;
-        return r;
-      };
-      [gradeSel, stepSel, extraEl, chkTenure, chkAddon4, chkCrewAux].forEach((el) => {
-        if (el) el.addEventListener('change', updateStepPreview);
-        if (el && el.tagName === 'INPUT' && el.type === 'text') el.addEventListener('input', updateStepPreview);
-      });
-      updateStepPreview();
-
-      const btnApplyStep = document.getElementById('btnApplyStepCalc');
-      if (btnApplyStep) btnApplyStep.addEventListener('click', () => {
-        const r = updateStepPreview();
-        if (!r) return;
+        const r = computeCurrentBreakdown();
         setMoneyInput(wageEl, r.ordinaryWage);
         setMoneyInput(fixedEl, r.fixedTotal);
         persistAndRender();
-        switchPayMode(0);
-        showToast(`통상임금 ${r.ordinaryWage.toLocaleString('ko-KR')}원 · 고정급 ${r.fixedTotal.toLocaleString('ko-KR')}원 적용됨`);
+      };
+
+      if (famBadgeEl) famBadgeEl.textContent = `${getFamObj().total.toLocaleString('ko-KR')}원`;
+      renderPaySummarySheet();
+
+      if (gradeSel) gradeSel.addEventListener('change', () => recalcFromInputs(true));
+      if (stepSel) stepSel.addEventListener('change', () => recalcFromInputs(true));
+      if (btnResetBase) btnResetBase.addEventListener('click', () => {
+        recalcFromInputs(true);
+        showToast('호봉표 기본급을 불러왔어요.');
       });
+      if (qBaseEl) qBaseEl.addEventListener('input', () => recalcFromInputs(false));
+      [famSpEl, famChEl, famOtEl].forEach((el) => { if (el) el.addEventListener('change', () => recalcFromInputs(false)); });
+      [deductEl, otEl].forEach((el) => { if (el) el.addEventListener('input', persistAndRender); });
 
       // Inline Quick-Actions in #alDailyList (Standby + Night Hour Override)
       const listEl = document.getElementById('alDailyList');
